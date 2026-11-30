@@ -54,9 +54,10 @@ Route::middleware(['auth:sanctum'])->group(function () {
     Route::post('admin/templates/{template}/toggle', [DesignTemplateController::class, 'toggleActive']);
     Route::apiResource('admin/settings', SiteSettingController::class)->except(['destroy']);
 
-    // Activity Logs
+    // Activity Logs & Cron Logs
     Route::get('admin/activity-logs', [ActivityLogController::class, 'index']);
     Route::delete('admin/activity-logs', [ActivityLogController::class, 'purge']);
+    Route::get('admin/cron-logs', [ActivityLogController::class, 'cronLogs']);
 });
 
 // Public Endpoints for CMS

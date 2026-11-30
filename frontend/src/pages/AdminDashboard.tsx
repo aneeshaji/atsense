@@ -236,6 +236,8 @@ function AdminDashboard() {
     const [autoRefresh, setAutoRefresh] = useState(false);
     const autoRefreshRef = useRef<ReturnType<typeof setInterval> | null>(null);
     const [expandedLog, setExpandedLog] = useState<number | null>(null);
+    const [cronLog, setCronLog] = useState<{ exists: boolean; path: string; updated_at: string | null; total_lines?: number; content: string } | null>(null);
+    const [cronLogLoading, setCronLogLoading] = useState(false);
 
     // Contact Enquiries & Newsletter state
     const [enquiries, setEnquiries] = useState<PaginatedLeads | null>(null);
@@ -644,9 +646,25 @@ function AdminDashboard() {
         } finally { setPurging(false); }
     };
 
+    const fetchCronLogs = useCallback(async () => {
+        const token = getToken(); if (!token) return;
+        setCronLogLoading(true);
+        try {
+            const res = await api.get('/admin/cron-logs', {
+                headers: { Authorization: `Bearer ${token}` }
+            });
+            setCronLog(res.data);
+        } catch {
+            // ignore
+        } finally {
+            setCronLogLoading(false);
+        }
+    }, []);
+
     useEffect(() => {
         if (view === 'activity_log') {
             fetchLogs(1, logLevel, logSearch, logDateFrom, logDateTo);
+            fetchCronLogs();
         }
     }, [view]);
 
@@ -1954,6 +1972,59 @@ function AdminDashboard() {
                     {/* ===== ACTIVITY LOG ===== */}
                     {view === 'activity_log' && (
                         <div className="space-y-4">
+                            {/* Cron File Log Viewer */}
+                            <div className="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-4 sm:p-5 space-y-3">
+                                <div className="flex flex-wrap items-center justify-between gap-2">
+                                    <div>
+                                        <h3 className="text-sm font-bold text-slate-900">Drip Cron Log File</h3>
+                                        <p className="text-[11px] text-slate-400">
+                                            {cronLog?.path || 'storage/logs/drip-cron.log'}
+                                            {cronLog?.updated_at && (
+                                                <> · Updated {new Date(cronLog.updated_at).toLocaleString('en-GB', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' })}</>
+                                            )}
+                                        </p>
+                                    </div>
+                                    <div className="flex items-center gap-2">
+                                        <button
+                                            onClick={() => handleRunDrip(true)}
+                                            disabled={runningDrip}
+                                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 disabled:opacity-50"
+                                        >
+                                            Preview (Dry Run)
+                                        </button>
+                                        <button
+                                            onClick={() => handleRunDrip(false)}
+                                            disabled={runningDrip}
+                                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50"
+                                        >
+                                            <Zap size={12} /> {runningDrip ? 'Running…' : 'Run Drip Now'}
+                                        </button>
+                                        <button
+                                            onClick={fetchCronLogs}
+                                            disabled={cronLogLoading}
+                                            className="p-1.5 text-slate-500 hover:text-indigo-600 rounded-xl border border-slate-200"
+                                            title="Refresh cron log file"
+                                        >
+                                            <RefreshCw size={14} className={cronLogLoading ? 'animate-spin' : ''} />
+                                        </button>
+                                    </div>
+                                </div>
+                                {dripResult && (
+                                    <pre className="text-[11px] bg-indigo-50/60 border border-indigo-200 rounded-xl p-3 text-slate-800 whitespace-pre-wrap font-mono max-h-48 overflow-y-auto">
+                                        {dripResult}
+                                    </pre>
+                                )}
+                                {cronLog?.exists ? (
+                                    <pre className="text-[11px] bg-slate-900 text-slate-100 rounded-xl p-3.5 whitespace-pre-wrap font-mono max-h-56 overflow-y-auto">
+                                        {cronLog.content || '(Log file is empty)'}
+                                    </pre>
+                                ) : (
+                                    <p className="text-xs text-slate-500 bg-slate-50 border border-slate-200/70 rounded-xl px-3.5 py-2.5">
+                                        No <code className="font-mono text-slate-700">drip-cron.log</code> file found yet. It will appear after the cPanel cron runs with logging enabled.
+                                    </p>
+                                )}
+                            </div>
+
                             <div className="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-4 sm:px-5 flex flex-wrap items-center gap-3">
                                 <div className="relative flex-1 min-w-[200px]">
                                     <Search size={13} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />

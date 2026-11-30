@@ -66,4 +66,32 @@ class ActivityLogController extends Controller
 
         return response()->json(['message' => "Purged {$count} log entries."]);
     }
+
+    /**
+     * GET /admin/cron-logs
+     * Returns the tail of storage/logs/drip-cron.log so admins can inspect cron output in the panel.
+     */
+    public function cronLogs()
+    {
+        $logPath = storage_path('logs/drip-cron.log');
+        if (!file_exists($logPath)) {
+            return response()->json([
+                'exists' => false,
+                'path' => 'storage/logs/drip-cron.log',
+                'updated_at' => null,
+                'content' => '',
+            ]);
+        }
+
+        $lines = @file($logPath, FILE_IGNORE_NEW_LINES) ?: [];
+        $tail = array_slice($lines, -150);
+
+        return response()->json([
+            'exists' => true,
+            'path' => 'storage/logs/drip-cron.log',
+            'updated_at' => date('c', filemtime($logPath)),
+            'total_lines' => count($lines),
+            'content' => implode("\n", $tail),
+        ]);
+    }
 }

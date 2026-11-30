@@ -51,6 +51,7 @@ class SendDripEmailsCommand extends Command
             ->unique(fn ($l) => strtolower(trim($l->email)));
 
         $day2Sent = 0;
+        $failures = [];
         $this->info("Found {$day2Candidates->count()} leads eligible for Day 2 Cover Letter drip.");
         foreach ($day2Candidates as $lead) {
             if (!$dryRun) {
@@ -60,6 +61,7 @@ class SendDripEmailsCommand extends Command
                     $day2Sent++;
                     $this->info("  ✓ Day 2 sent to: {$lead->email}");
                 } else {
+                    $failures[] = ['step' => 'day2', 'email' => $lead->email, 'error' => $result['error'] ?? 'Unknown error'];
                     $this->warn("  ✗ Day 2 failed for: {$lead->email}");
                 }
             } else {
@@ -89,6 +91,7 @@ class SendDripEmailsCommand extends Command
                     $day5Sent++;
                     $this->info("  ✓ Day 5 sent to: {$lead->email}");
                 } else {
+                    $failures[] = ['step' => 'day5', 'email' => $lead->email, 'error' => $result['error'] ?? 'Unknown error'];
                     $this->warn("  ✗ Day 5 failed for: {$lead->email}");
                 }
             } else {
@@ -118,6 +121,7 @@ class SendDripEmailsCommand extends Command
                     $day7Sent++;
                     $this->info("  ✓ Day 7 sent to: {$lead->email}");
                 } else {
+                    $failures[] = ['step' => 'day7', 'email' => $lead->email, 'error' => $result['error'] ?? 'Unknown error'];
                     $this->warn("  ✗ Day 7 failed for: {$lead->email}");
                 }
             } else {
@@ -126,11 +130,22 @@ class SendDripEmailsCommand extends Command
         }
 
         if (!$dryRun) {
+            $failCount = count($failures);
+            $level = $failCount > 0 ? 'warning' : 'info';
             ActivityLog::record(
                 'DRIP_CRON_RUN',
-                "Drip sequence completed: Day2={$day2Sent}, Day5={$day5Sent}, Day7={$day7Sent}.",
-                'info',
-                ['day2_sent' => $day2Sent, 'day5_sent' => $day5Sent, 'day7_sent' => $day7Sent]
+                "Drip sequence completed: Day2={$day2Sent}/{$day2Candidates->count()}, Day5={$day5Sent}/{$day5Candidates->count()}, Day7={$day7Sent}/{$day7Candidates->count()}" . ($failCount > 0 ? " ({$failCount} failed)" : '.'),
+                $level,
+                [
+                    'newsletter_mode' => $newsletterMode,
+                    'day2_eligible' => $day2Candidates->count(),
+                    'day2_sent' => $day2Sent,
+                    'day5_eligible' => $day5Candidates->count(),
+                    'day5_sent' => $day5Sent,
+                    'day7_eligible' => $day7Candidates->count(),
+                    'day7_sent' => $day7Sent,
+                    'failures' => $failures,
+                ]
             );
         }
 
