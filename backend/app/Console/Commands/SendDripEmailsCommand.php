@@ -38,11 +38,10 @@ class SendDripEmailsCommand extends Command
         $includeNewsletter = in_array($newsletterMode, ['drip', 'both'], true);
         $this->info("Starting Drip Sequence at {$now->toDateTimeString()} (Dry Run: " . ($dryRun ? 'YES' : 'NO') . ", Newsletter Drip: " . ($includeNewsletter ? 'ON' : 'OFF') . ")");
 
-        // Step 1: Day 2 (48h - 120h after lead capture) -> Cover Letter
+        // Step 1: Day 2 (48h+ after lead capture, no upper bound so stuck leads are never skipped)
         $day2Query = ResumeLead::whereNotNull('welcome_email_sent_at')
             ->whereNull('drip_day2_sent_at')
             ->where('created_at', '<=', $now->copy()->subHours(48))
-            ->where('created_at', '>=', $now->copy()->subHours(120))
             ->whereNotNull('email');
         if (!$includeNewsletter) {
             $day2Query->where('source', '!=', 'newsletter_subscriber');
@@ -68,11 +67,10 @@ class SendDripEmailsCommand extends Command
             }
         }
 
-        // Step 2: Day 5 (120h - 168h after lead capture) -> Interview Prep
+        // Step 2: Day 5 (120h+ after lead capture, no upper bound so stuck leads are never skipped)
         $day5Query = ResumeLead::whereNotNull('drip_day2_sent_at')
             ->whereNull('drip_day5_sent_at')
             ->where('created_at', '<=', $now->copy()->subHours(120))
-            ->where('created_at', '>=', $now->copy()->subHours(168))
             ->whereNotNull('email');
         if (!$includeNewsletter) {
             $day5Query->where('source', '!=', 'newsletter_subscriber');

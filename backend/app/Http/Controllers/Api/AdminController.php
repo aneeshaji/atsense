@@ -405,13 +405,16 @@ class AdminController extends Controller
 
     public function runDripNow(Request $request)
     {
+        $dryRun = filter_var($request->query('dry_run', false), FILTER_VALIDATE_BOOLEAN);
+
         try {
-            \Illuminate\Support\Facades\Artisan::call('drip:send');
+            $args = $dryRun ? ['--dry-run' => true] : [];
+            \Illuminate\Support\Facades\Artisan::call('drip:send', $args);
             $output = trim(\Illuminate\Support\Facades\Artisan::output());
 
             return response()->json([
-                'message' => 'Drip email sequence executed.',
-                'output' => $output,
+                'message' => $dryRun ? 'Dry-run preview completed (no emails sent).' : 'Drip email sequence executed.',
+                'output'  => $output,
             ]);
         } catch (\Throwable $e) {
             return response()->json([
