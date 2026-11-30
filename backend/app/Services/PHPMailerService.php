@@ -826,4 +826,53 @@ HTML;
             $altBody
         );
     }
+
+    /**
+     * Send a direct, bulk, or newsletter broadcast email to a lead/subscriber.
+     */
+    public function sendLeadEmail(string $email, string $name, string $subject, string $body): array
+    {
+        $safeSubject = htmlspecialchars($subject ?: 'Message from ATSense', ENT_QUOTES, 'UTF-8');
+        $safeBodyHtml = nl2br(htmlspecialchars($body, ENT_QUOTES, 'UTF-8'));
+
+        $html = <<<HTML
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"></head>
+<body style="margin:0;padding:0;background-color:#0b0f19;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#e2e8f0;">
+  <table width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#0b0f19;padding:32px 16px;">
+    <tr>
+      <td align="center">
+        <table width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px;background-color:#111827;border-radius:16px;border:1px solid #1e293b;overflow:hidden;">
+          <tr>
+            <td style="background:linear-gradient(135deg,#4f46e5,#06b6d4);padding:24px 32px;">
+              <h1 style="margin:0;color:#ffffff;font-size:19px;font-weight:800;">{$safeSubject}</h1>
+              <p style="margin:4px 0 0;color:#e0e7ff;font-size:12px;">ATSense Career &amp; Resume Platform</p>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:28px 32px;font-size:14px;color:#cbd5e1;line-height:1.7;">
+              {$safeBodyHtml}
+            </td>
+          </tr>
+          <tr>
+            <td style="background-color:#0b0f19;border-top:1px solid #1e293b;padding:16px 24px;text-align:center;font-size:11px;color:#64748b;">
+              <a href="https://atsense.online" style="color:#818cf8;text-decoration:none;">ATSense.online</a> &middot; <a href="https://atsense.online/builder" style="color:#94a3b8;text-decoration:none;">Resume Builder</a>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>
+HTML;
+
+        return $this->send(
+            ['email' => $email, 'name' => $name ?: 'Candidate'],
+            $subject,
+            $html,
+            $body
+        );
+    }
 }
