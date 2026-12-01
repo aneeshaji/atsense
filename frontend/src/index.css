@@ -355,5 +355,50 @@
   border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 28s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@keyframes shineSweep {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+  }
+}
+
+.animate-shine {
+  animation: shineSweep 3.5s ease-in-out infinite;
+}
+
+@keyframes scoreDash {
+  from {
+    stroke-dashoffset: 188.5;
+  }
+  to {
+    stroke-dashoffset: 7.5;
+  }
+}
+
+.animate-score-ring {
+  animation: scoreDash 1.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
 
 
