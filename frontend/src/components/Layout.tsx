@@ -34,6 +34,8 @@ const Layout = () => {
         '/templates',
         '/resume-grader',
         '/community',
+        '/tailor',
+        '/vs',
     ].some(path =>
         path === '/'
             ? location.pathname === '/'

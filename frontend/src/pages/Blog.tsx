@@ -159,8 +159,8 @@ const Blog = () => {
             />
 
             {/* Light SaaS Editorial Hero */}
-            <section className="relative pt-24 pb-14 sm:pt-28 sm:pb-16 overflow-hidden bg-gradient-to-b from-slate-50 via-indigo-50/30 to-white border-b border-slate-100">
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+            <section className="relative pt-14 pb-14 sm:pt-20 sm:pb-16 overflow-hidden bg-gradient-to-b from-slate-50 via-indigo-50/30 to-white border-b border-slate-100 w-full">
+                <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
                     <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-50 border border-indigo-200/80 text-indigo-700 font-bold text-xs mb-5">
                         <Sparkles size={13} className="text-indigo-600" />
                         2026 Career &amp; ATS Playbook · Updated Weekly
@@ -234,7 +234,7 @@ const Blog = () => {
                 </div>
             </section>
 
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+            <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
                 {/* Category Pills with Counts */}
                 <div className="flex items-center gap-2 overflow-x-auto pb-2 mb-10 scrollbar-hide justify-start sm:justify-center">
                     {CATEGORIES.map(cat => {

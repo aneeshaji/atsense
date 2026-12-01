@@ -593,14 +593,14 @@ const Landing = () => {
                 )}
 
                 {/* ANIMATED AURORA HERO */}
-                <section className="relative bg-[#060919] text-white pt-24 pb-20 sm:pt-32 sm:pb-28 overflow-hidden">
+                <section className="relative bg-[#060919] text-white pt-12 pb-16 sm:pt-16 sm:pb-24 overflow-hidden w-full">
                     {/* Moving Tech Dot Grid & Glowing Aurora Blobs */}
                     <div className="absolute inset-0 tech-grid-dark opacity-70 pointer-events-none" />
                     <div className="absolute -top-32 -left-24 w-[520px] h-[520px] bg-indigo-600/30 rounded-full blur-[140px] animate-aura pointer-events-none" />
                     <div className="absolute top-1/3 -right-24 w-[480px] h-[480px] bg-cyan-500/20 rounded-full blur-[140px] animate-float-slow pointer-events-none" />
                     <div className="absolute -bottom-32 left-1/3 w-[420px] h-[420px] bg-violet-600/25 rounded-full blur-[130px] animate-float pointer-events-none" />
 
-                    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                    <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
                         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-12 items-center">
                             {/* Hero Left */}
                             <div className="lg:col-span-6 space-y-6 text-center lg:text-left animate-fade-in-up">
@@ -689,9 +689,9 @@ const Landing = () => {
                     <div className="absolute bottom-0 inset-x-0 h-10 bg-gradient-to-t from-white to-transparent pointer-events-none" />
                 </section>
 
-                {/* ANIMATED STATS + INFINITE MARQUEE */}
-                <section className="py-10 bg-white border-b border-slate-100">
-                    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                {/* ANIMATED STATS + FULL-BLEED INFINITE MARQUEE */}
+                <section className="py-10 bg-white border-b border-slate-100 w-full">
+                    <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
                         <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center md:divide-x divide-slate-100 mb-10">
                             <div>
                                 <div className="text-3xl sm:text-4xl font-black text-indigo-600 tabular-nums">
@@ -718,28 +718,28 @@ const Landing = () => {
                                 <p className="text-xs sm:text-sm text-slate-500 font-semibold mt-1">Full Audit Speed</p>
                             </div>
                         </div>
+                    </div>
 
-                        {/* Smooth Infinite Logo Marquee */}
-                        <div className="relative overflow-hidden pt-6 border-t border-slate-100">
-                            <div className="absolute left-0 top-0 bottom-0 w-16 bg-gradient-to-r from-white to-transparent z-10 pointer-events-none" />
-                            <div className="absolute right-0 top-0 bottom-0 w-16 bg-gradient-to-l from-white to-transparent z-10 pointer-events-none" />
-                            <div className="animate-marquee items-center gap-12">
-                                {[...companies, ...companies].map((company, idx) => (
-                                    <span
-                                        key={`${company}-${idx}`}
-                                        className="text-slate-400 hover:text-indigo-600 font-black text-lg tracking-tight transition-colors whitespace-nowrap"
-                                    >
-                                        {company}
-                                    </span>
-                                ))}
-                            </div>
+                    {/* Full-Width Edge-to-Edge Infinite Logo Marquee */}
+                    <div className="relative overflow-hidden pt-6 border-t border-slate-100 w-full">
+                        <div className="absolute left-0 top-0 bottom-0 w-24 bg-gradient-to-r from-white to-transparent z-10 pointer-events-none" />
+                        <div className="absolute right-0 top-0 bottom-0 w-24 bg-gradient-to-l from-white to-transparent z-10 pointer-events-none" />
+                        <div className="animate-marquee items-center gap-16">
+                            {[...companies, ...companies, ...companies].map((company, idx) => (
+                                <span
+                                    key={`${company}-${idx}`}
+                                    className="text-slate-400 hover:text-indigo-600 font-black text-lg sm:text-xl tracking-tight transition-colors whitespace-nowrap"
+                                >
+                                    {company}
+                                </span>
+                            ))}
                         </div>
                     </div>
                 </section>
 
                 {/* ANIMATED 6-TOOL BENTO STUDIO */}
-                <section className="py-20 sm:py-24 bg-slate-50/70 relative">
-                    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <section className="py-20 sm:py-24 bg-slate-50/70 relative w-full">
+                    <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
                         <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
                             <div>
                                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 border border-indigo-200/80 text-indigo-700 text-xs font-extrabold uppercase tracking-wider mb-3">
@@ -846,8 +846,8 @@ const Landing = () => {
                 </section>
 
                 {/* INTERACTIVE STAR BULLET MORPH */}
-                <section className="py-20 bg-white">
-                    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <section className="py-20 bg-white w-full">
+                    <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
                         <Reveal>
                             <InteractiveDiffShowcase />
                         </Reveal>
@@ -855,8 +855,8 @@ const Landing = () => {
                 </section>
 
                 {/* CANDIDATE STORIES + LATEST BLOG GUIDES */}
-                <section className="py-20 bg-slate-50/70 border-t border-slate-100">
-                    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20">
+                <section className="py-20 bg-slate-50/70 border-t border-slate-100 w-full">
+                    <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 space-y-20">
                         <div>
                             <Reveal className="text-center max-w-2xl mx-auto mb-12">
                                 <span className="text-indigo-600 font-extrabold text-xs uppercase tracking-widest">Real Outcomes</span>
@@ -962,26 +962,31 @@ const Landing = () => {
                     </div>
                 </section>
 
-                {/* FAQ ACCORDION */}
-                <section className="py-20 bg-white border-t border-slate-100">
-                    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-                        <Reveal className="text-center mb-12">
-                            <span className="text-indigo-600 font-extrabold text-xs uppercase tracking-widest">FAQ</span>
-                            <h2 className="text-3xl font-black text-slate-950 mt-2 tracking-tight">Frequently Asked Questions</h2>
-                        </Reveal>
-                        <div className="space-y-3">
-                            {faqSchema.mainEntity.map((faq) => (
-                                <FAQItem key={faq.name} question={faq.name} answer={faq.acceptedAnswer.text} />
-                            ))}
+                {/* FAQ ACCORDION (Full-Width 2-Column) */}
+                <section className="py-20 bg-white border-t border-slate-100 w-full">
+                    <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
+                        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+                            <Reveal className="lg:col-span-4">
+                                <span className="text-indigo-600 font-extrabold text-xs uppercase tracking-widest">FAQ</span>
+                                <h2 className="text-3xl font-black text-slate-950 mt-2 tracking-tight">Frequently Asked Questions</h2>
+                                <p className="text-sm text-slate-600 mt-3 leading-relaxed">
+                                    Everything you need to know about ATS compliance, parsing, and ATSense tools.
+                                </p>
+                            </Reveal>
+                            <div className="lg:col-span-8 space-y-3">
+                                {faqSchema.mainEntity.map((faq) => (
+                                    <FAQItem key={faq.name} question={faq.name} answer={faq.acceptedAnswer.text} />
+                                ))}
+                            </div>
                         </div>
                     </div>
                 </section>
 
                 {/* LUMINOUS ANIMATED FINAL CTA */}
-                <section className="relative py-20 bg-[#060919] text-white overflow-hidden">
+                <section className="relative py-20 bg-[#060919] text-white overflow-hidden w-full">
                     <div className="absolute -left-24 top-0 w-96 h-96 bg-indigo-600/25 rounded-full blur-[130px] animate-aura pointer-events-none" />
                     <div className="absolute -right-24 bottom-0 w-96 h-96 bg-cyan-500/20 rounded-full blur-[130px] animate-float-slow pointer-events-none" />
-                    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10 space-y-6">
+                    <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10 space-y-6">
                         <Reveal>
                             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-pill text-xs font-bold text-cyan-200 mb-4">
                                 <Zap size={13} className="text-yellow-300" /> Free · Instant · All Tools Unlocked
