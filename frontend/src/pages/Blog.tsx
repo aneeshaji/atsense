@@ -1,13 +1,12 @@
 import { useState, useEffect, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import {
-    Search, ArrowRight, Sparkles, Target, Linkedin, FileText,
-    Briefcase, Clock, Calendar, MessageSquare, ChevronDown, CheckCircle2, FileCheck2
+    Search, ArrowRight, Sparkles, Clock, Calendar, ChevronDown, CheckCircle2, FileCheck2
 } from 'lucide-react';
 import SEO from '../components/SEO';
 import BlogLeadMagnet from '../components/BlogLeadMagnet';
 import api from '../services/api';
-import { estimateReadMinutes, formatBlogDate } from '../utils/blogUtils';
+import { estimateReadMinutes, formatBlogDate, getBlogCoverImage, getFallbackBlogImage } from '../utils/blogUtils';
 
 const CATEGORIES = ['All', 'ATS Tips', 'Resume Writing', 'LinkedIn', 'Cover Letters', 'Job Search', 'Interview Prep'];
 const QUICK_TOPICS = ['ATS', 'Fresher', 'LinkedIn', 'Naukri', 'Cover Letter', 'STAR'];
@@ -49,17 +48,6 @@ const faqSchema = {
             }
         }
     ]
-};
-
-const getCategoryIcon = (category?: string) => {
-    switch (category) {
-        case 'ATS Tips': return <Target size={24} />;
-        case 'LinkedIn': return <Linkedin size={24} />;
-        case 'Cover Letters': return <FileText size={24} />;
-        case 'Job Search': return <Briefcase size={24} />;
-        case 'Interview Prep': return <MessageSquare size={24} />;
-        default: return <FileCheck2 size={24} />;
-    }
 };
 
 const Blog = () => {
@@ -117,21 +105,19 @@ const Blog = () => {
             className="group flex flex-col bg-white border border-slate-200/80 rounded-3xl overflow-hidden hover:border-indigo-300 hover:shadow-xl hover:shadow-indigo-100/60 transition-all duration-300 hover:-translate-y-1 h-full"
         >
             <div className="h-44 bg-slate-100 flex items-center justify-center relative overflow-hidden shrink-0 border-b border-slate-100">
-                {post.cover_image ? (
-                    <img
-                        src={post.cover_image}
-                        alt={post.title}
-                        loading="lazy"
-                        className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500"
-                    />
-                ) : (
-                    <>
-                        <div className={`absolute inset-0 bg-gradient-to-br ${idx % 3 === 0 ? 'from-indigo-50 to-purple-50' : idx % 3 === 1 ? 'from-sky-50 to-indigo-50' : 'from-emerald-50 to-teal-50'}`} />
-                        <div className="relative z-10 w-14 h-14 rounded-2xl bg-white shadow-md border border-slate-100 flex items-center justify-center text-indigo-600 group-hover:scale-110 transition-transform duration-300">
-                            {getCategoryIcon(post.category)}
-                        </div>
-                    </>
-                )}
+                <img
+                    src={getBlogCoverImage(post, idx)}
+                    alt={post.title}
+                    loading="lazy"
+                    onError={(e) => {
+                        const img = e.currentTarget;
+                        if (img.dataset.fallbackApplied) return;
+                        img.dataset.fallbackApplied = '1';
+                        img.src = getFallbackBlogImage(idx);
+                    }}
+                    className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-900/20 via-transparent to-transparent pointer-events-none" />
                 <div className="absolute top-4 left-4">
                     <span className="bg-white/95 backdrop-blur-sm px-3 py-1 rounded-full text-[10px] font-extrabold text-slate-800 shadow-sm uppercase tracking-wider border border-slate-200/60">
                         {post.category || 'ATS Tips'}
@@ -288,17 +274,18 @@ const Blog = () => {
                                 className="group mb-12 grid grid-cols-1 lg:grid-cols-12 bg-white border border-slate-200/90 rounded-3xl overflow-hidden shadow-sm hover:shadow-2xl hover:shadow-indigo-100/60 hover:border-indigo-300 transition-all duration-300"
                             >
                                 <div className="lg:col-span-6 h-64 lg:h-auto min-h-[280px] bg-slate-100 relative overflow-hidden">
-                                    {spotlightPost.cover_image ? (
-                                        <img
-                                            src={spotlightPost.cover_image}
-                                            alt={spotlightPost.title}
-                                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                                        />
-                                    ) : (
-                                        <div className="w-full h-full bg-gradient-to-br from-indigo-50 to-purple-50 flex items-center justify-center text-indigo-600">
-                                            {getCategoryIcon(spotlightPost.category)}
-                                        </div>
-                                    )}
+                                    <img
+                                        src={getBlogCoverImage(spotlightPost, 0)}
+                                        alt={spotlightPost.title}
+                                        onError={(e) => {
+                                            const img = e.currentTarget;
+                                            if (img.dataset.fallbackApplied) return;
+                                            img.dataset.fallbackApplied = '1';
+                                            img.src = getFallbackBlogImage(0);
+                                        }}
+                                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                    />
+                                    <div className="absolute inset-0 bg-gradient-to-t from-slate-900/20 via-transparent to-transparent pointer-events-none" />
                                     <div className="absolute top-5 left-5 flex items-center gap-2">
                                         <span className="px-3 py-1 rounded-full bg-indigo-600 text-white text-[10px] font-black uppercase tracking-wider shadow-md">
                                             Featured Guide

@@ -8,7 +8,7 @@ import SEO from '../components/SEO';
 import BlogLeadMagnet from '../components/BlogLeadMagnet';
 import api from '../services/api';
 import parse from 'html-react-parser';
-import { estimateReadMinutes, formatBlogDate } from '../utils/blogUtils';
+import { estimateReadMinutes, formatBlogDate, getBlogCoverImage, getFallbackBlogImage } from '../utils/blogUtils';
 
 const BlogDetails = () => {
     const { id } = useParams();
@@ -202,11 +202,19 @@ const BlogDetails = () => {
                         </div>
                     </div>
 
-                    {post.cover_image && (
-                        <div className="w-full aspect-[21/9] rounded-3xl overflow-hidden shadow-lg border border-slate-200/70">
-                            <img src={post.cover_image} alt={post.title} className="w-full h-full object-cover" />
-                        </div>
-                    )}
+                    <div className="w-full aspect-[21/9] rounded-3xl overflow-hidden shadow-lg border border-slate-200/70 bg-slate-100">
+                        <img
+                            src={getBlogCoverImage(post, 0)}
+                            alt={post.title}
+                            onError={(e) => {
+                                const img = e.currentTarget;
+                                if (img.dataset.fallbackApplied) return;
+                                img.dataset.fallbackApplied = '1';
+                                img.src = getFallbackBlogImage(0);
+                            }}
+                            className="w-full h-full object-cover"
+                        />
+                    </div>
                 </div>
             </div>
 
@@ -314,17 +322,26 @@ const BlogDetails = () => {
                         </div>
 
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-7">
-                            {relatedPosts.map(related => (
+                            {relatedPosts.map((related, idx) => (
                                 <Link
                                     key={related.id}
                                     to={`/blog/${related.slug || related.id}`}
                                     className="group bg-white rounded-3xl border border-slate-200/80 overflow-hidden shadow-sm hover:shadow-xl hover:border-indigo-200 hover:-translate-y-1 transition-all duration-300 flex flex-col h-full"
                                 >
-                                    {related.cover_image && (
-                                        <div className="h-36 overflow-hidden bg-slate-100">
-                                            <img src={related.cover_image} alt={related.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                                        </div>
-                                    )}
+                                    <div className="h-36 overflow-hidden bg-slate-100">
+                                        <img
+                                            src={getBlogCoverImage(related, idx + 1)}
+                                            alt={related.title}
+                                            loading="lazy"
+                                            onError={(e) => {
+                                                const img = e.currentTarget;
+                                                if (img.dataset.fallbackApplied) return;
+                                                img.dataset.fallbackApplied = '1';
+                                                img.src = getFallbackBlogImage(idx + 1);
+                                            }}
+                                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                        />
+                                    </div>
                                     <div className="p-6 flex flex-col flex-1">
                                         <div className="flex items-center justify-between gap-2 mb-3">
                                             <span className="px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 text-[10px] font-extrabold uppercase tracking-wider">

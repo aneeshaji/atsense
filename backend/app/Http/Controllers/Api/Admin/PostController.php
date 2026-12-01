@@ -46,6 +46,19 @@ class PostController extends Controller
             'is_published' => 'boolean'
         ]);
 
+        // Auto-assign a related career cover image if omitted
+        if (empty($validated['cover_image'])) {
+            $fallbackCovers = [
+                'https://images.unsplash.com/photo-1586281380349-632531db7ed4?w=1200&q=80',
+                'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=1200&q=80',
+                'https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1200&q=80',
+                'https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?w=1200&q=80',
+                'https://images.unsplash.com/photo-1542626991-cbc4e32524cc?w=1200&q=80',
+                'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=1200&q=80',
+            ];
+            $validated['cover_image'] = $fallbackCovers[array_rand($fallbackCovers)];
+        }
+
         // Automatically assign admin user as author if available
         $validated['author_id'] = $request->user() ? $request->user()->id : null;
 
