@@ -1,9 +1,8 @@
 import { Link, useNavigate } from 'react-router-dom';
-import { 
-    CheckCircle, Zap, Star, Brain, FileText, Upload, 
-    Activity, Target, ChevronRight, ChevronDown, Sparkles, ShieldCheck, 
-    ArrowRight, Cpu, Layers, RefreshCw, Check, X, ArrowUpRight, 
-    Lock, FileCheck, Linkedin, MessageSquare, Briefcase, Clock
+import {
+    ArrowRight, ArrowUpRight, Briefcase, Check, CheckCircle2,
+    Clock, FileCheck2, FileText, Linkedin, MessageSquare,
+    Plus, RefreshCw, Sparkles, Target, Upload, Zap
 } from 'lucide-react';
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import SEO from '../components/SEO';
@@ -13,475 +12,300 @@ import { trackEvent, ANALYTICS_EVENTS } from '../services/analytics';
 import ExitIntentPopup from '../components/ExitIntentPopup';
 import { estimateReadMinutes, formatBlogDate, getBlogCoverImage, getFallbackBlogImage } from '../utils/blogUtils';
 
-// Smooth Scroll Reveal Component
-const FadeInSection = ({ children, delay = 0, className = "" }: { children: React.ReactNode, delay?: number, className?: string }) => {
-    const [isVisible, setVisible] = useState(false);
-    const domRef = useRef<HTMLDivElement>(null);
-
-    useEffect(() => {
-        const observer = new IntersectionObserver(
-            (entries) => {
-                if (entries[0].isIntersecting) {
-                    setVisible(true);
-                    if (domRef.current) observer.unobserve(domRef.current);
-                }
-            },
-            { threshold: 0.1 }
-        );
-
-        if (domRef.current) observer.observe(domRef.current);
-        return () => observer.disconnect();
-    }, []);
+const HeroPreviewCard = () => {
+    const [tab, setTab] = useState<'audit' | 'keywords' | 'rewrite'>('audit');
 
     return (
-        <div
-            ref={domRef}
-            className={`transition-all duration-700 ease-out transform ${
-                isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
-            } ${className}`}
-            style={{ transitionDelay: `${delay}ms` }}
-        >
-            {children}
-        </div>
-    );
-};
+        <div className="relative">
+            {/* Soft ambient radial wash behind card */}
+            <div className="absolute -inset-6 bg-gradient-to-tr from-indigo-100/80 via-sky-50/60 to-violet-100/70 rounded-[2rem] blur-2xl pointer-events-none" />
 
-// Animated Progress Bar Component
-const AnimatedBar = ({ value = 98 }: { value?: number }) => {
-    const [isVisible, setVisible] = useState(false);
-    const ref = useRef<HTMLDivElement>(null);
-
-    useEffect(() => {
-        const observer = new IntersectionObserver(([entry]) => {
-            if (entry.isIntersecting) setVisible(true);
-        }, { threshold: 0.5 });
-        if (ref.current) observer.observe(ref.current);
-        return () => observer.disconnect();
-    }, []);
-
-    return (
-        <div ref={ref} className="h-2.5 bg-slate-800 rounded-full overflow-hidden relative border border-slate-700/60 p-0.5">
-            <div 
-                className="h-full bg-gradient-to-r from-cyan-400 via-indigo-500 to-emerald-400 transition-all duration-[2000ms] ease-out rounded-full shadow-[0_0_12px_rgba(16,185,129,0.5)] relative" 
-                style={{ width: isVisible ? `${value}%` : '0%' }}
-            >
-                <div className="absolute inset-0 bg-white/30 w-1/2 -skew-x-12 translate-x-[-200%] animate-[shimmer_2s_infinite]"></div>
-            </div>
-        </div>
-    );
-};
-
-// Animated Counter Component
-const AnimatedCounter = ({ end, duration = 1800, suffix = '' }: { end: number; duration?: number; suffix?: string }) => {
-    const [count, setCount] = useState(0);
-    const [hasStarted, setHasStarted] = useState(false);
-    const ref = useRef<HTMLDivElement>(null);
-
-    useEffect(() => {
-        const observer = new IntersectionObserver(
-            ([entry]) => {
-                if (entry.isIntersecting && !hasStarted) {
-                    setHasStarted(true);
-                    const startTime = Date.now();
-                    const timer = setInterval(() => {
-                        const elapsed = Date.now() - startTime;
-                        const progress = Math.min(elapsed / duration, 1);
-                        setCount(Math.floor(progress * end));
-                        if (progress >= 1) clearInterval(timer);
-                    }, 16);
-                    return () => clearInterval(timer);
-                }
-            },
-            { threshold: 0.4 }
-        );
-
-        if (ref.current) observer.observe(ref.current);
-        return () => observer.disconnect();
-    }, [end, duration, hasStarted]);
-
-    return <span ref={ref}>{count.toLocaleString()}{suffix}</span>;
-};
-
-// Interactive Live Hero Simulator Window
-const InteractiveHeroSimulator = () => {
-    const [activeTab, setActiveTab] = useState<'scan' | 'keywords' | 'star'>('scan');
-
-    return (
-        <div className="relative mx-auto w-full select-none">
-            {/* Ambient Multi-Color Aura Glow */}
-            <div className="absolute -inset-2 bg-gradient-to-r from-indigo-500/20 via-purple-500/20 to-cyan-500/20 rounded-3xl blur-2xl pointer-events-none"></div>
-
-            {/* Main Window Shell */}
-            <div className="relative rounded-3xl bg-slate-950 text-white border border-slate-800 shadow-[0_25px_60px_rgba(15,23,42,0.3)] overflow-hidden">
-                
-                {/* Window Titlebar */}
-                <div className="px-5 py-3.5 bg-slate-900 border-b border-slate-800 flex items-center justify-between">
-                    <div className="flex items-center gap-2">
-                        <span className="w-3 h-3 rounded-full bg-rose-500/90 inline-block"></span>
-                        <span className="w-3 h-3 rounded-full bg-amber-500/90 inline-block"></span>
-                        <span className="w-3 h-3 rounded-full bg-emerald-500/90 inline-block"></span>
-                        <span className="ml-2.5 text-xs font-mono text-slate-400 hidden sm:flex items-center gap-1.5">
-                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                            atsense-engine v3.0 • live simulator
-                        </span>
+            <div className="relative bg-white rounded-2xl border border-slate-200/90 shadow-[0_24px_60px_-15px_rgba(15,23,42,0.12)] overflow-hidden">
+                {/* Clean Top Bar */}
+                <div className="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between gap-3 bg-slate-50/60">
+                    <div className="flex items-center gap-2 text-xs font-semibold text-slate-600 truncate">
+                        <span className="w-2 h-2 rounded-full bg-emerald-500 shrink-0" />
+                        <span className="truncate">Arjun_Menon_SDE_2026.pdf</span>
                     </div>
 
-                    {/* Interactive Tab Switcher */}
-                    <div className="flex items-center gap-1 bg-slate-950 p-1 rounded-xl border border-slate-800 text-xs">
-                        <button
-                            onClick={() => setActiveTab('scan')}
-                            className={`px-3 py-1 rounded-lg font-bold transition-all ${
-                                activeTab === 'scan' ? 'bg-indigo-600 text-white shadow-sm' : 'text-slate-400 hover:text-white'
-                            }`}
-                        >
-                            Live Scan
-                        </button>
-                        <button
-                            onClick={() => setActiveTab('keywords')}
-                            className={`px-3 py-1 rounded-lg font-bold transition-all ${
-                                activeTab === 'keywords' ? 'bg-indigo-600 text-white shadow-sm' : 'text-slate-400 hover:text-white'
-                            }`}
-                        >
-                            Keywords
-                        </button>
-                        <button
-                            onClick={() => setActiveTab('star')}
-                            className={`px-3 py-1 rounded-lg font-bold transition-all ${
-                                activeTab === 'star' ? 'bg-indigo-600 text-white shadow-sm' : 'text-slate-400 hover:text-white'
-                            }`}
-                        >
-                            STAR Polish
-                        </button>
+                    <div className="flex items-center bg-slate-200/60 p-0.5 rounded-lg text-[11px] font-semibold shrink-0">
+                        {[
+                            { id: 'audit', label: 'ATS Audit' },
+                            { id: 'keywords', label: 'Keywords' },
+                            { id: 'rewrite', label: 'STAR Rewrite' },
+                        ].map((item) => (
+                            <button
+                                key={item.id}
+                                type="button"
+                                onClick={() => setTab(item.id as 'audit' | 'keywords' | 'rewrite')}
+                                className={`px-2.5 py-1 rounded-md transition-all ${
+                                    tab === item.id
+                                        ? 'bg-white text-slate-900 shadow-xs'
+                                        : 'text-slate-500 hover:text-slate-800'
+                                }`}
+                            >
+                                {item.label}
+                            </button>
+                        ))}
                     </div>
                 </div>
 
-                {/* Window Body */}
-                <div className="p-5 sm:p-6 min-h-[380px] flex flex-col justify-between">
-                    {activeTab === 'scan' && (
-                        <div className="space-y-4 animate-in fade-in duration-300">
-                            {/* Top Status Header */}
-                            <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-800">
-                                <div className="flex items-center gap-2.5">
-                                    <div className="p-2 rounded-xl bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
-                                        <Activity size={18} className="animate-spin" style={{ animationDuration: '6s' }} />
+                {/* Card Body */}
+                <div className="p-6 min-h-[340px] flex flex-col justify-between">
+                    {tab === 'audit' && (
+                        <div className="space-y-5 animate-in fade-in duration-200">
+                            <div className="flex items-center justify-between gap-4 pb-5 border-b border-slate-100">
+                                <div className="flex items-center gap-4">
+                                    {/* Circular Score Gauge */}
+                                    <div className="relative w-16 h-16 shrink-0 flex items-center justify-center">
+                                        <svg className="w-16 h-16 -rotate-90" viewBox="0 0 64 64">
+                                            <circle cx="32" cy="32" r="27" stroke="#F1F5F9" strokeWidth="6" fill="none" />
+                                            <circle
+                                                cx="32"
+                                                cy="32"
+                                                r="27"
+                                                stroke="#4F46E5"
+                                                strokeWidth="6"
+                                                strokeDasharray="169.6"
+                                                strokeDashoffset="10.2"
+                                                strokeLinecap="round"
+                                                fill="none"
+                                            />
+                                        </svg>
+                                        <span className="absolute text-lg font-bold text-slate-900 tabular-nums">94</span>
                                     </div>
                                     <div>
-                                        <p className="text-sm font-bold text-white">
-                                            Parsing: Senior_Fullstack_Resume.pdf
-                                        </p>
-                                        <p className="text-xs text-slate-400">Target: Senior Software Engineer • Tier 1 Tech</p>
-                                    </div>
-                                </div>
-                                <div className="flex items-center gap-2 bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-black px-3 py-1 rounded-full">
-                                    <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-                                    ATS PASS RATE: 98%
-                                </div>
-                            </div>
-
-                            {/* Stylized Document Skeleton with Scanning Laser */}
-                            <div className="grid grid-cols-1 md:grid-cols-5 gap-4 items-center">
-                                <div className="md:col-span-3 relative bg-slate-900 rounded-2xl p-4 border border-slate-800 overflow-hidden shadow-inner">
-                                    {/* Laser Scan Line */}
-                                    <div className="absolute left-0 right-0 h-1 bg-gradient-to-r from-transparent via-cyan-400 to-transparent shadow-[0_0_15px_#22d3ee] animate-scanline pointer-events-none z-20"></div>
-
-                                    {/* Resume Structure Simulation */}
-                                    <div className="space-y-3 opacity-90">
-                                        <div className="flex justify-between items-start border-b border-slate-800 pb-2">
-                                            <div>
-                                                <div className="h-3 w-28 bg-white/90 rounded"></div>
-                                                <div className="h-2 w-44 bg-cyan-400/70 rounded mt-1.5"></div>
-                                            </div>
-                                            <span className="text-[10px] font-mono bg-indigo-500/20 text-indigo-300 px-2 py-0.5 rounded border border-indigo-500/30">
-                                                Verified Clean
-                                            </span>
+                                        <div className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md mb-1">
+                                            <CheckCircle2 size={12} /> Shortlist Ready
                                         </div>
-                                        
-                                        <div className="space-y-1.5">
-                                            <div className="h-2 w-20 bg-slate-400 rounded"></div>
-                                            <div className="h-2 w-full bg-slate-700 rounded"></div>
-                                            <div className="h-2 w-5/6 bg-slate-700 rounded"></div>
-                                        </div>
-
-                                        <div className="space-y-2 pt-1">
-                                            <div className="p-2 rounded-xl bg-slate-950/80 border border-emerald-500/30">
-                                                <div className="flex items-center gap-1.5 mb-1 text-[11px] text-emerald-400 font-bold">
-                                                    <Check size={12} /> Quantified Impact Found (+42% throughput)
-                                                </div>
-                                                <div className="h-1.5 w-full bg-slate-700 rounded"></div>
-                                            </div>
-                                            <div className="p-2 rounded-xl bg-slate-950/80 border border-cyan-500/30">
-                                                <div className="flex items-center gap-1.5 mb-1 text-[11px] text-cyan-400 font-bold">
-                                                    <Check size={12} /> 18 Critical Job Keywords Synced
-                                                </div>
-                                                <div className="h-1.5 w-4/5 bg-slate-700 rounded"></div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                {/* Right Stats Column */}
-                                <div className="md:col-span-2 space-y-3">
-                                    <div className="p-3.5 bg-gradient-to-br from-indigo-950/60 to-slate-900 rounded-2xl border border-indigo-500/30">
-                                        <div className="flex justify-between text-xs font-bold text-slate-300 mb-1.5">
-                                            <span>Workday & Taleo Score</span>
-                                            <span className="text-emerald-400 font-mono">98%</span>
-                                        </div>
-                                        <AnimatedBar value={98} />
-                                    </div>
-
-                                    <div className="p-3 bg-slate-900 rounded-2xl border border-slate-800 space-y-2 text-xs">
-                                        <div className="flex items-center justify-between text-slate-300">
-                                            <span className="flex items-center gap-1.5">
-                                                <CheckCircle size={14} className="text-emerald-400" /> Layout Formatting
-                                            </span>
-                                            <span className="text-emerald-400 font-semibold">100% Passed</span>
-                                        </div>
-                                        <div className="flex items-center justify-between text-slate-300">
-                                            <span className="flex items-center gap-1.5">
-                                                <CheckCircle size={14} className="text-emerald-400" /> Keyword Density
-                                            </span>
-                                            <span className="text-cyan-400 font-semibold">Optimal</span>
-                                        </div>
-                                        <div className="flex items-center justify-between text-slate-300">
-                                            <span className="flex items-center gap-1.5">
-                                                <CheckCircle size={14} className="text-emerald-400" /> Hidden Table Traps
-                                            </span>
-                                            <span className="text-emerald-400 font-semibold">0 Found</span>
-                                        </div>
+                                        <h3 className="text-base font-bold text-slate-900 tracking-tight">Strong ATS Match</h3>
+                                        <p className="text-xs text-slate-500">Cleared Workday, Naukri &amp; Greenhouse checks</p>
                                     </div>
                                 </div>
                             </div>
-                        </div>
-                    )}
 
-                    {activeTab === 'keywords' && (
-                        <div className="space-y-4 animate-in fade-in duration-300">
-                            <div className="flex items-center justify-between pb-3 border-b border-slate-800">
-                                <div>
-                                    <h4 className="text-sm font-bold text-white">Target Job Keywords Analysis</h4>
-                                    <p className="text-xs text-slate-400">Extracted from target vacancy posting</p>
-                                </div>
-                                <span className="text-xs font-mono text-cyan-400 bg-cyan-500/10 px-2.5 py-1 rounded-full border border-cyan-500/30">
-                                    18 of 18 Matched
-                                </span>
-                            </div>
-
-                            <div className="grid grid-cols-2 gap-2.5">
+                            {/* Metric Breakdown */}
+                            <div className="space-y-3">
                                 {[
-                                    { skill: "React.js & TypeScript", weight: "Critical" },
-                                    { skill: "System Architecture", weight: "Critical" },
-                                    { skill: "Cloud Services (AWS)", weight: "High" },
-                                    { skill: "CI/CD & Docker", weight: "High" },
-                                    { skill: "Team Mentorship", weight: "Medium" },
-                                    { skill: "Performance Optimization", weight: "High" },
-                                ].map((item, idx) => (
-                                    <div key={idx} className="p-2.5 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-between">
-                                        <div className="flex items-center gap-2">
-                                            <span className="w-2 h-2 rounded-full bg-emerald-400"></span>
-                                            <span className="text-xs font-medium text-slate-200">{item.skill}</span>
+                                    { label: 'Single-Column Structure & Parsing', pct: 100, status: 'Passed' },
+                                    { label: 'Job Description Keyword Match', pct: 92, status: '14 / 15 found' },
+                                    { label: 'Quantified Impact & Action Verbs', pct: 90, status: 'Strong' },
+                                ].map((row) => (
+                                    <div key={row.label} className="space-y-1.5">
+                                        <div className="flex justify-between text-xs">
+                                            <span className="font-medium text-slate-700">{row.label}</span>
+                                            <span className="font-semibold text-slate-900 tabular-nums">{row.status}</span>
                                         </div>
-                                        <span className="text-[10px] font-mono text-emerald-400 bg-emerald-400/10 px-1.5 py-0.5 rounded font-bold">
-                                            100%
-                                        </span>
+                                        <div className="h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                                            <div
+                                                className="h-full bg-indigo-600 rounded-full transition-all duration-500"
+                                                style={{ width: `${row.pct}%` }}
+                                            />
+                                        </div>
                                     </div>
                                 ))}
                             </div>
 
-                            <div className="p-3 bg-indigo-950/40 rounded-xl border border-indigo-500/30 text-xs text-indigo-200">
-                                ✨ <strong>AI Result:</strong> Zero critical keyword deficits. File is primed for recruiter algorithmic search.
+                            <div className="pt-2 grid grid-cols-2 gap-2.5 text-xs">
+                                <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/70">
+                                    <p className="text-slate-400 font-medium">Table / Image Traps</p>
+                                    <p className="font-bold text-slate-900 mt-0.5">0 detected</p>
+                                </div>
+                                <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/70">
+                                    <p className="text-slate-400 font-medium">Readability</p>
+                                    <p className="font-bold text-emerald-700 mt-0.5">Optimal (5.8s scan)</p>
+                                </div>
                             </div>
                         </div>
                     )}
 
-                    {activeTab === 'star' && (
-                        <div className="space-y-3.5 animate-in fade-in duration-300">
-                            <div className="flex items-center justify-between pb-2 border-b border-slate-800">
-                                <h4 className="text-sm font-bold text-white flex items-center gap-2">
-                                    <Sparkles size={16} className="text-amber-400" />
-                                    AI STAR Bullet Transformation
-                                </h4>
-                                <span className="text-xs font-mono text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-full border border-emerald-500/30 font-bold">
-                                    Score: 42 ➔ 99
+                    {tab === 'keywords' && (
+                        <div className="space-y-4 animate-in fade-in duration-200">
+                            <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+                                <div>
+                                    <h3 className="text-sm font-bold text-slate-900">Extracted JD Skill Matrix</h3>
+                                    <p className="text-xs text-slate-500">Comparing resume vs. Full-Stack Engineer JD</p>
+                                </div>
+                                <span className="text-xs font-semibold text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-md">
+                                    14 / 15 Matched
                                 </span>
                             </div>
 
-                            {/* Before Card */}
-                            <div className="p-3 rounded-xl bg-rose-950/30 border border-rose-500/30">
-                                <div className="flex items-center justify-between text-xs text-rose-400 font-bold mb-1">
-                                    <span className="flex items-center gap-1"><X size={14} /> Weak Generic Duty</span>
-                                    <span>ATS Score: 42/100</span>
-                                </div>
-                                <p className="text-xs text-slate-400 line-through">
-                                    "Responsible for maintaining backend APIs and fixing software bugs for web customers."
-                                </p>
+                            <div className="flex flex-wrap gap-2">
+                                {[
+                                    { term: 'React.js', matched: true },
+                                    { term: 'TypeScript', matched: true },
+                                    { term: 'Node.js', matched: true },
+                                    { term: 'PostgreSQL', matched: true },
+                                    { term: 'REST APIs', matched: true },
+                                    { term: 'Docker', matched: true },
+                                    { term: 'AWS Lambda', matched: true },
+                                    { term: 'CI/CD Pipelines', matched: true },
+                                    { term: 'Redis Caching', matched: false },
+                                ].map((k) => (
+                                    <span
+                                        key={k.term}
+                                        className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border ${
+                                            k.matched
+                                                ? 'bg-emerald-50/70 text-emerald-800 border-emerald-200/80'
+                                                : 'bg-amber-50 text-amber-800 border-amber-200'
+                                        }`}
+                                    >
+                                        {k.matched ? <Check size={12} /> : <Plus size={12} />}
+                                        {k.term}
+                                    </span>
+                                ))}
                             </div>
 
-                            {/* After Card */}
-                            <div className="p-3.5 rounded-xl bg-emerald-950/40 border border-emerald-500/40 shadow-[0_0_20px_rgba(16,185,129,0.15)]">
-                                <div className="flex items-center justify-between text-xs text-emerald-400 font-bold mb-1">
-                                    <span className="flex items-center gap-1"><CheckCircle size={14} /> ATSense Optimized Result</span>
-                                    <span className="bg-emerald-500/20 px-2 py-0.5 rounded font-mono font-bold">ATS Score: 99/100</span>
-                                </div>
-                                <p className="text-xs text-slate-100 font-medium leading-relaxed">
-                                    "Architected high-throughput REST APIs handling <strong className="text-emerald-300">2.4M daily requests</strong>, optimizing query execution to <strong className="text-emerald-300">reduce latency by 44%</strong> and saving $180K in annual AWS infrastructure."
-                                </p>
-                                <div className="flex flex-wrap gap-1.5 mt-2">
-                                    <span className="text-[10px] bg-indigo-500/20 text-indigo-300 px-2 py-0.5 rounded font-mono border border-indigo-500/30">
-                                        Action Verb: Architected
-                                    </span>
-                                    <span className="text-[10px] bg-cyan-500/20 text-cyan-300 px-2 py-0.5 rounded font-mono border border-cyan-500/30">
-                                        Metric: 2.4M daily
-                                    </span>
-                                    <span className="text-[10px] bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded font-mono border border-emerald-500/30">
-                                        ROI: $180K saved
-                                    </span>
-                                </div>
+                            <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 text-xs text-slate-600 leading-relaxed">
+                                <span className="font-semibold text-slate-900">1-Click Suggestion:</span> Add{' '}
+                                <code className="px-1.5 py-0.5 bg-white border border-slate-200 rounded text-indigo-700 font-semibold">Redis Caching</code>{' '}
+                                to your latest API experience bullet to reach a 98% keyword score.
                             </div>
                         </div>
                     )}
 
-                    {/* Bottom Status Ticker */}
-                    <div className="pt-3 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
-                        <span className="flex items-center gap-2">
-                            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-                            Algorithmic screening cleared
-                        </span>
-                        <Link to="/builder" className="text-cyan-400 hover:text-cyan-300 font-bold flex items-center gap-1 transition-colors">
-                            Launch Studio <ChevronRight size={14} />
+                    {tab === 'rewrite' && (
+                        <div className="space-y-4 animate-in fade-in duration-200">
+                            <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+                                <h3 className="text-sm font-bold text-slate-900">AI Impact Bullet Upgrade</h3>
+                                <span className="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md">
+                                    Impact +54 pts
+                                </span>
+                            </div>
+
+                            <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                                <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1">Before</p>
+                                <p className="text-xs text-slate-500 line-through">
+                                    &ldquo;Worked on backend APIs and fixed bugs for the web platform.&rdquo;
+                                </p>
+                            </div>
+
+                            <div className="p-4 rounded-xl bg-indigo-50/40 border border-indigo-200/80">
+                                <div className="flex items-center justify-between mb-1.5">
+                                    <p className="text-[11px] font-semibold uppercase tracking-wider text-indigo-600 flex items-center gap-1">
+                                        <Sparkles size={11} /> After STAR Optimization
+                                    </p>
+                                    <span className="text-[11px] font-semibold text-emerald-700">98 / 100</span>
+                                </div>
+                                <p className="text-xs sm:text-[13px] text-slate-800 font-medium leading-relaxed">
+                                    &ldquo;Architected Node.js REST APIs with Redis caching serving 1.2M monthly requests, cutting p95 response latency by 42%.&rdquo;
+                                </p>
+                            </div>
+                        </div>
+                    )}
+
+                    {/* Bottom Card Footer */}
+                    <div className="pt-4 mt-4 border-t border-slate-100 flex items-center justify-between text-xs">
+                        <span className="text-slate-400 font-medium">Instant PDF &amp; DOCX parser</span>
+                        <Link to="/resume-grader" className="font-semibold text-indigo-600 hover:text-indigo-700 inline-flex items-center gap-1">
+                            Scan your resume <ArrowRight size={13} />
                         </Link>
                     </div>
                 </div>
             </div>
-
-            {/* Floating Live Badges */}
-            <div className="hidden sm:flex absolute -top-3.5 right-6 bg-white text-slate-900 px-3.5 py-1.5 rounded-full shadow-lg items-center gap-1.5 text-[11px] font-extrabold border border-slate-200">
-                <ShieldCheck size={14} className="text-emerald-500" />
-                <span>Workday · Naukri · Greenhouse Ready</span>
-            </div>
         </div>
     );
 };
 
-// Interactive Live Bullet Playground Component
-const InteractiveBulletPlayground = () => {
-    const [selectedRole, setSelectedRole] = useState<'swe' | 'pm' | 'mkt'>('swe');
+const InteractiveDiffStudio = () => {
+    const [role, setRole] = useState<'swe' | 'pm' | 'mkt'>('swe');
 
-    const examples = {
+    const roles = {
         swe: {
-            role: "Software Engineer",
-            weak: "Helped write code for client web application and solved bugs when reported.",
-            weakScore: 36,
-            strong: "Engineered scalable GraphQL microservices serving 1.4M active users, slashing endpoint latency by 45% and reducing infrastructure costs by $120,000 annually.",
-            strongScore: 99,
-            tags: ["Action Verb: Engineered", "Metric: 1.4M users", "Latency: -45%", "ROI: $120K saved"]
+            label: 'Software Engineer',
+            weak: 'Helped build backend APIs and fixed production issues for the team.',
+            weakScore: 39,
+            strong: 'Engineered scalable Node.js & PostgreSQL microservices serving 1.4M monthly users, cutting API latency by 45% and eliminating 92% of timeout errors.',
+            strongScore: 98,
+            metrics: ['1.4M users', '-45% latency', '-92% timeouts'],
         },
         pm: {
-            role: "Product Manager",
-            weak: "Managed product roadmap and organized weekly sprint meetings with the engineering team.",
-            weakScore: 41,
-            strong: "Spearheaded end-to-end product redesign for checkout funnel across 4 cross-functional squads, lifting mobile conversion by 28% and driving $3.2M incremental ARR.",
-            strongScore: 98,
-            tags: ["Action Verb: Spearheaded", "Team: 4 squads", "Conversion: +28%", "ARR: +$3.2M"]
+            label: 'Product Manager',
+            weak: 'Managed product roadmap and ran weekly sprint meetings with engineering.',
+            weakScore: 42,
+            strong: 'Led checkout funnel redesign across 4 cross-functional squads, lifting mobile conversion by 28% and unlocking measurable retention gains in Q3.',
+            strongScore: 96,
+            metrics: ['4 squads', '+28% conversion', 'End-to-end launch'],
         },
         mkt: {
-            role: "Marketing Manager",
-            weak: "Created social media campaigns and sent marketing emails to prospective customers.",
-            weakScore: 38,
-            strong: "Orchestrated multi-channel acquisition campaign across paid search and email, acquiring 45,000+ qualified MQLs while cutting Customer Acquisition Cost (CAC) by 32%.",
-            strongScore: 97,
-            tags: ["Action Verb: Orchestrated", "Volume: 45K MQLs", "Efficiency: -32% CAC"]
-        }
+            label: 'Growth & Marketing',
+            weak: 'Created social media campaigns and sent newsletters to customers.',
+            weakScore: 37,
+            strong: 'Scaled multi-channel search and email acquisition funnels, generating 45,000+ qualified sign-ups while reducing blended CAC by 31%.',
+            strongScore: 95,
+            metrics: ['45K+ leads', '-31% CAC', 'Multi-channel'],
+        },
     };
 
-    const cur = examples[selectedRole];
+    const current = roles[role];
 
     return (
-        <div className="bg-slate-900 text-white rounded-3xl p-6 sm:p-10 border border-slate-800 shadow-2xl relative overflow-hidden">
-            <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 pb-8 border-b border-slate-800">
+        <div className="rounded-3xl bg-white border border-slate-200/90 shadow-sm overflow-hidden">
+            <div className="px-6 sm:px-8 py-5 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-slate-50/50">
                 <div>
-                    <span className="text-indigo-400 font-mono text-xs font-bold uppercase tracking-widest">
-                        Interactive STAR Playground
-                    </span>
-                    <h3 className="text-2xl sm:text-3xl font-black text-white mt-1">
-                        Watch Dull Bullet Points Transform into Offers
+                    <h3 className="text-base sm:text-lg font-bold text-slate-900 tracking-tight">
+                        See how AI upgrades weak duty bullets
                     </h3>
+                    <p className="text-xs sm:text-sm text-slate-500">Switch roles to compare an unoptimized draft vs. STAR impact phrasing.</p>
                 </div>
 
-                {/* Role Switcher */}
-                <div className="flex flex-wrap gap-2 bg-slate-950 p-1.5 rounded-2xl border border-slate-800">
-                    <button
-                        onClick={() => setSelectedRole('swe')}
-                        className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all ${
-                            selectedRole === 'swe' ? 'bg-indigo-600 text-white shadow-md' : 'text-slate-400 hover:text-white'
-                        }`}
-                    >
-                        Software Engineer
-                    </button>
-                    <button
-                        onClick={() => setSelectedRole('pm')}
-                        className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all ${
-                            selectedRole === 'pm' ? 'bg-indigo-600 text-white shadow-md' : 'text-slate-400 hover:text-white'
-                        }`}
-                    >
-                        Product Manager
-                    </button>
-                    <button
-                        onClick={() => setSelectedRole('mkt')}
-                        className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all ${
-                            selectedRole === 'mkt' ? 'bg-indigo-600 text-white shadow-sm' : 'text-slate-400 hover:text-white'
-                        }`}
-                    >
-                        Marketing Lead
-                    </button>
+                <div className="inline-flex bg-slate-200/60 p-1 rounded-xl self-start sm:self-auto">
+                    {(['swe', 'pm', 'mkt'] as const).map((key) => (
+                        <button
+                            key={key}
+                            type="button"
+                            onClick={() => setRole(key)}
+                            className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+                                role === key
+                                    ? 'bg-white text-slate-900 shadow-xs'
+                                    : 'text-slate-600 hover:text-slate-900'
+                            }`}
+                        >
+                            {roles[key].label}
+                        </button>
+                    ))}
                 </div>
             </div>
 
-            {/* Side-by-Side Comparison */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
-                {/* Traditional Weak Card */}
-                <div className="p-6 rounded-2xl bg-rose-950/20 border border-rose-500/30 flex flex-col justify-between">
+            <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-slate-100">
+                <div className="p-6 sm:p-8 flex flex-col justify-between bg-slate-50/30">
                     <div>
                         <div className="flex items-center justify-between mb-4">
-                            <span className="px-3 py-1 rounded-full bg-rose-500/20 text-rose-300 text-xs font-bold flex items-center gap-1.5 border border-rose-500/30">
-                                <X size={14} /> Unoptimized Draft
-                            </span>
-                            <span className="text-rose-400 font-mono font-bold text-sm">
-                                ATS Score: {cur.weakScore}/100
+                            <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Before · Generic Duty</span>
+                            <span className="text-xs font-bold text-rose-600 bg-rose-50 px-2.5 py-0.5 rounded-md border border-rose-200/70 tabular-nums">
+                                Score {current.weakScore}/100
                             </span>
                         </div>
-                        <p className="text-slate-400 text-base leading-relaxed italic">
-                            "{cur.weak}"
+                        <p className="text-base text-slate-500 leading-relaxed line-through decoration-slate-300">
+                            &ldquo;{current.weak}&rdquo;
                         </p>
                     </div>
-                    <div className="mt-6 pt-4 border-t border-rose-500/20 text-xs text-rose-300/80 font-medium">
-                        ⚠️ Lacks quantifiable impact, action verbs, and core algorithmic keywords.
-                    </div>
+                    <p className="mt-6 text-xs text-slate-400">
+                        Missing strong action verbs, domain stack terms, and measurable business outcomes.
+                    </p>
                 </div>
 
-                {/* ATSense Optimized Card */}
-                <div className="p-6 rounded-2xl bg-gradient-to-br from-indigo-950/50 to-slate-900 border border-emerald-500/40 shadow-[0_0_30px_rgba(16,185,129,0.15)] flex flex-col justify-between">
+                <div className="p-6 sm:p-8 flex flex-col justify-between bg-white">
                     <div>
                         <div className="flex items-center justify-between mb-4">
-                            <span className="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold flex items-center gap-1.5 border border-emerald-500/30">
-                                <CheckCircle size={14} /> ATSense Enhanced Result
+                            <span className="text-xs font-semibold text-indigo-600 uppercase tracking-wider flex items-center gap-1.5">
+                                <Sparkles size={13} /> After · ATSense Rewrite
                             </span>
-                            <span className="bg-emerald-500/20 text-emerald-300 font-mono font-bold text-sm px-2.5 py-0.5 rounded-lg border border-emerald-500/30">
-                                ATS Score: {cur.strongScore}/100
+                            <span className="text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-md border border-emerald-200/70 tabular-nums">
+                                Score {current.strongScore}/100
                             </span>
                         </div>
-                        <p className="text-slate-100 text-base leading-relaxed font-medium">
-                            "{cur.strong}"
+                        <p className="text-base text-slate-900 font-medium leading-relaxed">
+                            &ldquo;{current.strong}&rdquo;
                         </p>
-                        <div className="flex flex-wrap gap-2 mt-4">
-                            {cur.tags.map((tag, i) => (
-                                <span key={i} className="text-xs bg-indigo-500/20 text-indigo-200 px-2.5 py-1 rounded-lg border border-indigo-500/30 font-mono">
-                                    {tag}
-                                </span>
-                            ))}
-                        </div>
                     </div>
-                    <div className="mt-6 pt-4 border-t border-emerald-500/20 text-xs text-emerald-400 font-bold flex items-center gap-1.5">
-                        <Check size={14} /> Result: Instant recruiter callbacks & algorithmic clearance.
+                    <div className="mt-6 flex flex-wrap gap-2">
+                        {current.metrics.map((m) => (
+                            <span key={m} className="text-[11px] font-semibold text-indigo-700 bg-indigo-50/80 border border-indigo-100 px-2.5 py-1 rounded-md">
+                                {m}
+                            </span>
+                        ))}
                     </div>
                 </div>
             </div>
@@ -489,24 +313,26 @@ const InteractiveBulletPlayground = () => {
     );
 };
 
-// FAQ Accordion Item
-const FAQItem = ({ question, answer }: { question: string; answer: string }) => {
-    const [isOpen, setIsOpen] = useState(false);
+const FAQRow = ({ question, answer }: { question: string; answer: string }) => {
+    const [open, setOpen] = useState(false);
 
     return (
-        <div className="border border-slate-200 rounded-2xl bg-white shadow-sm overflow-hidden transition-all duration-200 hover:border-indigo-300">
+        <div className="border-b border-slate-200/90 last:border-b-0">
             <button
-                onClick={() => setIsOpen(!isOpen)}
-                className="w-full text-left px-6 py-5 flex items-center justify-between gap-4 font-bold text-slate-900 hover:text-indigo-600 transition-colors"
-                aria-expanded={isOpen}
+                type="button"
+                onClick={() => setOpen(!open)}
+                className="w-full py-5 flex items-center justify-between gap-4 text-left group"
+                aria-expanded={open}
             >
-                <span className="text-base sm:text-lg">{question}</span>
-                <div className={`p-1.5 rounded-full bg-slate-100 text-slate-600 transition-transform duration-300 ${isOpen ? 'rotate-180 bg-indigo-50 text-indigo-600' : ''}`}>
-                    <ChevronDown size={18} />
-                </div>
+                <span className="text-base font-semibold text-slate-900 group-hover:text-indigo-600 transition-colors">
+                    {question}
+                </span>
+                <span className={`p-1 rounded-lg text-slate-400 group-hover:text-slate-700 transition-transform duration-200 ${open ? 'rotate-45 text-indigo-600' : ''}`}>
+                    <Plus size={18} />
+                </span>
             </button>
-            {isOpen && (
-                <div className="px-6 pb-6 pt-1 text-slate-600 leading-relaxed font-normal text-sm sm:text-base border-t border-slate-100 animate-in fade-in duration-200">
+            {open && (
+                <div className="pb-5 pr-8 text-sm text-slate-600 leading-relaxed animate-in fade-in duration-150">
                     {answer}
                 </div>
             )}
@@ -524,7 +350,7 @@ const Landing = () => {
 
     useEffect(() => {
         api.get('/posts')
-            .then(res => {
+            .then((res) => {
                 if (Array.isArray(res.data)) setRecentPosts(res.data.slice(0, 3));
             })
             .catch(() => {});
@@ -545,7 +371,6 @@ const Landing = () => {
             showToast('Resume imported and parsed successfully!', 'success');
             navigate('/builder');
         } catch (err: any) {
-            console.error(err);
             showToast(err.response?.data?.message || 'Failed to import resume. Starting with fresh template.', 'error');
             navigate('/builder');
         } finally {
@@ -556,16 +381,14 @@ const Landing = () => {
 
     const handleUploadProcess = async (file: File) => {
         const allowedTypes = [
-            'application/pdf', 
+            'application/pdf',
             'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-            'application/msword'
+            'application/msword',
         ];
-        
         if (!allowedTypes.includes(file.type) && !file.name.endsWith('.pdf') && !file.name.endsWith('.docx')) {
             showToast('Please upload a PDF or DOCX file.', 'error');
             return;
         }
-
         await doUpload(file);
     };
 
@@ -577,148 +400,140 @@ const Landing = () => {
     const handleDrag = (e: React.DragEvent) => {
         e.preventDefault();
         e.stopPropagation();
-        if (e.type === "dragenter" || e.type === "dragover") {
-            setDragActive(true);
-        } else if (e.type === "dragleave") {
-            setDragActive(false);
-        }
+        if (e.type === 'dragenter' || e.type === 'dragover') setDragActive(true);
+        else if (e.type === 'dragleave') setDragActive(false);
     };
 
     const handleDrop = (e: React.DragEvent) => {
         e.preventDefault();
         e.stopPropagation();
         setDragActive(false);
-        if (e.dataTransfer.files && e.dataTransfer.files[0]) {
-            handleUploadProcess(e.dataTransfer.files[0]);
-        }
+        if (e.dataTransfer.files?.[0]) handleUploadProcess(e.dataTransfer.files[0]);
     };
 
     const faqSchema = {
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        "mainEntity": [
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: [
             {
-                "@type": "Question",
-                "name": "Is this resume builder really free to start?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Yes, ATSense is a guest-first platform. You can access our professional resume builder and ATS workspace immediately without any registration or credit card."
-                }
+                '@type': 'Question',
+                name: 'Is ATSense completely free to use?',
+                acceptedAnswer: {
+                    '@type': 'Answer',
+                    text: 'Yes. Every tool on ATSense—including ATS Resume Grader, Resume Builder, Job Matcher, Cover Letter Generator, LinkedIn Optimizer, and Interview Prep—is completely free and unlocked with no paywalls.',
+                },
             },
             {
-                "@type": "Question",
-                "name": "What exactly is a modern hiring document?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "A modern hiring document is a file specifically built to pass the automated filters used by large companies."
-                }
-            }
-        ]
+                '@type': 'Question',
+                name: 'How does the ATS Resume Checker work?',
+                acceptedAnswer: {
+                    '@type': 'Answer',
+                    text: 'It parses your PDF or DOCX the same way Workday, Naukri, Greenhouse, and Taleo extract text, scoring your formatting, headings, keyword alignment, and measurable impact.',
+                },
+            },
+            {
+                '@type': 'Question',
+                name: 'Why do two-column resumes fail ATS screening?',
+                acceptedAnswer: {
+                    '@type': 'Answer',
+                    text: 'Many enterprise parsers read text strictly left-to-right. Multi-column tables, skill bars, and icons often scramble experience dates and skills, dropping your match score.',
+                },
+            },
+            {
+                '@type': 'Question',
+                name: 'Can I tailor my resume for different job postings?',
+                acceptedAnswer: {
+                    '@type': 'Answer',
+                    text: 'Yes. Paste any job description into Job Matcher to spot missing skills immediately and update your resume before applying.',
+                },
+            },
+        ],
     };
-
-    const companyLogos = [
-        "Google", "Amazon", "Microsoft", "TCS", "Zoho", "Infosys", "Stripe", "Atlassian"
-    ];
 
     return (
         <>
-        <ExitIntentPopup />
-        <main id="main-content" className="font-sans bg-slate-50 overflow-hidden text-slate-900">
-            <SEO
-                title="ATSense — Next-Gen AI Resume Builder & ATS Intelligence"
-                description="Bypass automated recruiter filters with algorithm-compliant resumes. Instant ATS scoring, STAR bullet point generator, and 1-click job tailoring."
-                keywords="ats resume checker, free cv maker, resume score optimizer, career intelligence, pass applicant tracking systems"
-                schemas={[faqSchema]}
-            />
-
-            {/* HERO SECTION - Clean Light SaaS Canvas */}
-            <section 
-                className="relative flex items-center bg-gradient-to-b from-white via-indigo-50/40 to-slate-50 overflow-hidden border-b border-slate-200/70"
+            <ExitIntentPopup />
+            <main
+                id="main-content"
+                className="font-sans bg-white text-slate-900 overflow-hidden"
                 onDragEnter={handleDrag}
             >
-                {/* Full-Page Drag and Drop Active Overlay */}
+                <SEO
+                    title="ATSense — Free AI Resume Builder & ATS Score Checker"
+                    description="Audit your resume against Workday, Naukri, and Greenhouse ATS filters. Build clean resumes, match job keywords, write cover letters, and prep for interviews—100% free."
+                    keywords="ats resume checker, free cv maker, resume builder india, pass applicant tracking systems, ai cover letter"
+                    schemas={[faqSchema]}
+                />
+
                 {dragActive && (
-                    <div 
-                        onDragEnter={handleDrag} 
-                        onDragLeave={handleDrag} 
-                        onDragOver={handleDrag} 
+                    <div
+                        onDragEnter={handleDrag}
+                        onDragLeave={handleDrag}
+                        onDragOver={handleDrag}
                         onDrop={handleDrop}
-                        className="fixed inset-0 z-50 bg-indigo-950/90 backdrop-blur-xl flex flex-col items-center justify-center border-4 border-dashed border-indigo-400 p-8"
+                        className="fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md flex flex-col items-center justify-center border-2 border-dashed border-indigo-400 p-8"
                     >
-                        <Upload size={64} className="text-indigo-300 animate-bounce mb-4" />
-                        <h3 className="text-3xl font-black text-white mb-2">Drop Your Resume Here</h3>
-                        <p className="text-slate-200">We'll auto-extract your content and run the ATS compliance scan instantly.</p>
+                        <Upload size={48} className="text-indigo-300 animate-bounce mb-4" />
+                        <h3 className="text-2xl font-bold text-white mb-1">Drop your resume to import</h3>
+                        <p className="text-sm text-slate-300">Supports PDF &amp; DOCX — parsed in seconds.</p>
                     </div>
                 )}
 
-                {/* Subtle Ambient Background Glow */}
-                <div className="absolute inset-0 overflow-hidden pointer-events-none">
-                    <div className="absolute -top-24 left-[8%] w-[480px] h-[480px] bg-indigo-200/35 rounded-full blur-[120px]" />
-                    <div className="absolute top-20 right-[6%] w-[420px] h-[420px] bg-violet-200/30 rounded-full blur-[120px]" />
-                </div>
+                {/* HERO */}
+                <section className="relative pt-24 pb-16 sm:pt-32 sm:pb-24 border-b border-slate-100">
+                    {/* Subtle architectural dot pattern */}
+                    <div
+                        className="absolute inset-0 pointer-events-none opacity-60"
+                        style={{
+                            backgroundImage: 'radial-gradient(#cbd5e1 1px, transparent 1px)',
+                            backgroundSize: '28px 28px',
+                            maskImage: 'radial-gradient(ellipse 80% 70% at 50% 25%, #000 50%, transparent 100%)',
+                        }}
+                    />
 
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full py-12 md:py-16 lg:py-20">
-                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
-                        
-                        {/* Left Column: Hero Copy & Upload */}
-                        <div className="lg:col-span-6 space-y-6 text-center lg:text-left">
-                            
-                            {/* Pill Badge */}
-                            <FadeInSection delay={0} className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-50 border border-indigo-200/80 text-xs font-bold text-indigo-700 shadow-xs">
-                                <span className="flex h-2 w-2 relative">
-                                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75"></span>
-                                    <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-                                </span>
-                                <span>100% Free &amp; Open Access · Updated for 2026</span>
-                            </FadeInSection>
-
-                            {/* Main Headline */}
-                            <FadeInSection delay={100}>
-                                <h1 className="text-4xl sm:text-5xl lg:text-[3.35rem] font-black leading-[1.08] tracking-tight text-slate-900">
-                                    Beat Hiring Bots.{' '}
-                                    <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 via-violet-600 to-purple-600">
-                                        Land 3x More
-                                    </span>
-                                    <br />
-                                    <span className="text-slate-700">Interviews Faster.</span>
-                                </h1>
-                            </FadeInSection>
-
-                            {/* Subtitle */}
-                            <FadeInSection delay={200}>
-                                <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl mx-auto lg:mx-0">
-                                    75% of resumes are filtered out by Naukri, Workday, Taleo &amp; Greenhouse before a recruiter ever reads them. Audit your CV, match job keywords, and tailor in seconds—completely free.
-                                </p>
-                            </FadeInSection>
-
-                            {/* Upload Card */}
-                            <FadeInSection delay={300} className="pt-1">
-                                <div 
-                                    onClick={() => fileInputRef.current?.click()}
-                                    className="group relative p-4 sm:p-5 rounded-2xl bg-white border-2 border-dashed border-indigo-200 hover:border-indigo-500 shadow-lg shadow-indigo-500/5 hover:shadow-xl hover:shadow-indigo-500/10 transition-all duration-200 cursor-pointer flex flex-col sm:flex-row items-center gap-4"
+                    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+                            {/* Hero Copy */}
+                            <div className="lg:col-span-6 space-y-6 text-center lg:text-left">
+                                <Link
+                                    to="/resume-grader"
+                                    className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 hover:bg-indigo-50 border border-slate-200/80 text-xs font-semibold text-slate-700 transition-colors"
                                 >
-                                    <div className="w-12 h-12 rounded-xl bg-indigo-50 border border-indigo-100 text-indigo-600 flex items-center justify-center shrink-0 group-hover:scale-105 group-hover:bg-indigo-600 group-hover:text-white transition-all duration-200">
-                                        {importing ? (
-                                            <RefreshCw size={22} className="animate-spin" />
-                                        ) : (
-                                            <Upload size={22} />
-                                        )}
-                                    </div>
-                                    <div className="flex-1 text-center sm:text-left">
-                                        <p className="font-extrabold text-slate-900 text-sm sm:text-base group-hover:text-indigo-700 transition-colors">
-                                            {importing ? 'Analyzing your resume with AI…' : 'Upload & Audit Your Resume Free'}
-                                        </p>
-                                        <p className="text-xs text-slate-500 mt-0.5">
-                                            Drop PDF or DOCX here, or click to browse
-                                        </p>
-                                    </div>
-                                    <button 
+                                    <Sparkles size={13} className="text-indigo-600" />
+                                    <span>All 6 AI Career Tools Free &amp; Unlocked</span>
+                                    <ArrowRight size={12} className="text-slate-400" />
+                                </Link>
+
+                                <h1 className="text-4xl sm:text-5xl lg:text-[3.5rem] font-bold tracking-[-0.035em] leading-[1.06] text-slate-950">
+                                    Resumes engineered to clear{' '}
+                                    <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-cyan-600">
+                                        hiring filters.
+                                    </span>
+                                </h1>
+
+                                <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl mx-auto lg:mx-0">
+                                    Audit your PDF against Naukri, Workday &amp; Greenhouse parsers, uncover missing job keywords, and generate STAR impact bullets in seconds—with zero paywalls.
+                                </p>
+
+                                {/* Primary Action Buttons */}
+                                <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-3">
+                                    <button
                                         type="button"
                                         disabled={importing}
-                                        className="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs tracking-wide shrink-0 shadow-md shadow-indigo-600/20 transition-all"
+                                        onClick={() => fileInputRef.current?.click()}
+                                        className="px-6 py-3.5 rounded-xl bg-slate-950 hover:bg-indigo-600 text-white text-sm font-semibold shadow-sm transition-all inline-flex items-center justify-center gap-2 disabled:opacity-60 cursor-pointer"
                                     >
-                                        Browse File
+                                        {importing ? <RefreshCw size={16} className="animate-spin" /> : <Upload size={16} />}
+                                        <span>{importing ? 'Importing Resume…' : 'Upload Resume Free (PDF/DOCX)'}</span>
                                     </button>
+
+                                    <Link
+                                        to="/builder"
+                                        className="px-6 py-3.5 rounded-xl bg-white hover:bg-slate-50 text-slate-900 border border-slate-200 text-sm font-semibold transition-all inline-flex items-center justify-center gap-2"
+                                    >
+                                        <span>Open Resume Studio</span>
+                                        <ArrowRight size={15} />
+                                    </Link>
                                 </div>
 
                                 <input
@@ -730,767 +545,377 @@ const Landing = () => {
                                     aria-label="Choose resume file"
                                     onChange={handleFileChange}
                                 />
-                            </FadeInSection>
 
-                            {/* Secondary Links & Trust */}
-                            <FadeInSection delay={400} className="flex flex-wrap items-center justify-center lg:justify-start gap-x-5 gap-y-2 text-xs sm:text-sm">
-                                <Link
-                                    to="/resume-grader"
-                                    className="inline-flex items-center gap-1.5 text-indigo-600 hover:text-indigo-800 font-bold transition-colors"
-                                >
-                                    <Target size={15} /> Free ATS Grader →
-                                </Link>
-                                <Link
-                                    to="/builder"
-                                    className="inline-flex items-center gap-1.5 text-slate-600 hover:text-slate-900 font-semibold transition-colors"
-                                >
-                                    Start from Scratch
-                                </Link>
-                                <span className="hidden sm:inline text-slate-300">|</span>
-                                <span className="flex items-center gap-1.5 text-slate-500 font-medium text-xs">
-                                    <CheckCircle size={14} className="text-emerald-500" /> Free &amp; No Credit Card
-                                </span>
-                                <span className="flex items-center gap-1.5 text-slate-500 font-medium text-xs">
-                                    <Lock size={14} className="text-indigo-500" /> Encrypted
-                                </span>
-                            </FadeInSection>
-
-                            {/* Social Proof */}
-                            <FadeInSection delay={500} className="flex items-center justify-center lg:justify-start gap-3 pt-1">
-                                <div className="flex -space-x-2 overflow-hidden">
-                                    <div className="inline-flex h-7 w-7 rounded-full ring-2 ring-white bg-gradient-to-tr from-indigo-500 to-purple-500 text-[9px] font-bold text-white items-center justify-center">AK</div>
-                                    <div className="inline-flex h-7 w-7 rounded-full ring-2 ring-white bg-gradient-to-tr from-cyan-500 to-blue-500 text-[9px] font-bold text-white items-center justify-center">MS</div>
-                                    <div className="inline-flex h-7 w-7 rounded-full ring-2 ring-white bg-gradient-to-tr from-emerald-500 to-teal-500 text-[9px] font-bold text-white items-center justify-center">JD</div>
-                                    <div className="inline-flex h-7 w-7 rounded-full ring-2 ring-white bg-gradient-to-tr from-rose-500 to-pink-500 text-[9px] font-bold text-white items-center justify-center">SL</div>
-                                    <div className="inline-flex h-7 w-7 rounded-full ring-2 ring-white bg-gradient-to-tr from-amber-500 to-orange-500 text-[9px] font-bold text-white items-center justify-center">VT</div>
+                                <div className="flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-2 pt-1 text-xs text-slate-500 font-medium">
+                                    <span className="inline-flex items-center gap-1.5">
+                                        <CheckCircle2 size={14} className="text-emerald-600" /> No sign-up required
+                                    </span>
+                                    <span className="inline-flex items-center gap-1.5">
+                                        <CheckCircle2 size={14} className="text-emerald-600" /> 100% ATS-safe templates
+                                    </span>
+                                    <Link to="/resume-grader" className="text-indigo-600 hover:text-indigo-700 font-semibold inline-flex items-center gap-1">
+                                        Quick score check <ArrowUpRight size={13} />
+                                    </Link>
                                 </div>
-                                <div className="flex items-center gap-2 text-xs text-slate-500 font-medium">
-                                    <div className="flex text-amber-400">
-                                        {[...Array(5)].map((_, i) => (
-                                            <Star key={i} size={13} className="fill-current" />
-                                        ))}
+                            </div>
+
+                            {/* Hero Product Preview */}
+                            <div className="lg:col-span-6">
+                                <HeroPreviewCard />
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                {/* BENCHMARKS & HIRING ORGANIZATIONS */}
+                <section className="py-10 bg-slate-50/70 border-b border-slate-100">
+                    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+                        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:divide-x divide-slate-200/80 text-center">
+                            {[
+                                { value: '45,000+', label: 'Resumes Audited' },
+                                { value: '98.2%', label: 'Parser Compatibility' },
+                                { value: '3.4x', label: 'More Recruiter Callbacks' },
+                                { value: '< 15s', label: 'Instant ATS Score' },
+                            ].map((stat) => (
+                                <div key={stat.label} className="px-2">
+                                    <div className="text-2xl sm:text-3xl font-bold text-slate-950 tracking-tight tabular-nums">
+                                        {stat.value}
                                     </div>
-                                    <span className="font-bold text-slate-800">4.9/5</span>
-                                    <span>trusted by 42,000+ job seekers</span>
+                                    <p className="text-xs text-slate-500 font-medium mt-1">{stat.label}</p>
                                 </div>
-                            </FadeInSection>
+                            ))}
                         </div>
 
-                        {/* Right Column: Live Interactive ATS Simulator */}
-                        <FadeInSection delay={200} className="lg:col-span-6">
-                            <InteractiveHeroSimulator />
-                        </FadeInSection>
-                    </div>
-                </div>
-            </section>
-
-
-            {/* FULL-WIDTH METRIC STATS TICKER */}
-            <section className="py-8 bg-white border-b border-slate-200/80">
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center divide-y md:divide-y-0 md:divide-x divide-slate-100">
-                        <div className="pt-2 md:pt-0">
-                            <div className="text-2xl sm:text-3xl font-black text-indigo-600 tabular-nums">
-                                <AnimatedCounter end={45000} suffix="+" />
-                            </div>
-                            <p className="text-xs sm:text-sm text-slate-500 mt-1 font-semibold">Resumes Optimized</p>
-                        </div>
-                        <div className="pt-2 md:pt-0">
-                            <div className="text-2xl sm:text-3xl font-black text-emerald-600 tabular-nums">
-                                98.2%
-                            </div>
-                            <p className="text-xs sm:text-sm text-slate-500 mt-1 font-semibold">ATS Pass Rate</p>
-                        </div>
-                        <div className="pt-4 md:pt-0">
-                            <div className="text-2xl sm:text-3xl font-black text-violet-600 tabular-nums">
-                                3.4x
-                            </div>
-                            <p className="text-xs sm:text-sm text-slate-500 mt-1 font-semibold">More Interview Invites</p>
-                        </div>
-                        <div className="pt-4 md:pt-0">
-                            <div className="text-2xl sm:text-3xl font-black text-amber-600 tabular-nums">
-                                &lt; 15s
-                            </div>
-                            <p className="text-xs sm:text-sm text-slate-500 mt-1 font-semibold">Instant ATS Score</p>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            {/* ALL 6 FREE AI CAREER TOOLS SHOWCASE */}
-            <section className="py-16 md:py-22 bg-white border-b border-slate-200/80">
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <FadeInSection className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
-                        <div>
-                            <span className="text-emerald-700 font-extrabold text-xs uppercase tracking-[0.2em] bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200">
-                                100% Free &amp; Unlocked Toolkit
+                        <div className="pt-6 border-t border-slate-200/70 flex flex-wrap items-center justify-center gap-x-10 gap-y-3">
+                            <span className="text-[11px] font-semibold uppercase tracking-widest text-slate-400">
+                                Tuned for teams at
                             </span>
-                            <h2 className="text-3xl md:text-4xl font-black text-slate-900 mt-3 tracking-tight">
-                                Every AI Tool You Need to Get Hired
-                            </h2>
-                            <p className="text-slate-600 mt-2 max-w-2xl text-sm sm:text-base">
-                                No paywalls, no hidden unlocks, no watermarks. Use every feature free from first draft to final interview.
-                            </p>
+                            {['Google', 'Amazon', 'Microsoft', 'Zoho', 'TCS', 'Infosys', 'Stripe', 'Atlassian'].map((co) => (
+                                <span key={co} className="text-sm font-bold text-slate-400 hover:text-slate-700 transition-colors">
+                                    {co}
+                                </span>
+                            ))}
                         </div>
-                        <Link
-                            to="/templates"
-                            className="inline-flex items-center gap-1.5 text-sm font-extrabold text-indigo-600 hover:text-indigo-800 shrink-0"
-                        >
-                            Browse ATS Templates <ArrowRight size={16} />
-                        </Link>
-                    </FadeInSection>
+                    </div>
+                </section>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-                        {[
-                            {
-                                to: '/resume-grader',
-                                title: 'ATS Resume Grader',
-                                desc: 'Instant 100-point diagnostic score checking parsing accuracy, formatting traps, and section hierarchy.',
-                                icon: <Target size={22} />,
-                                color: 'bg-indigo-50 text-indigo-600 border-indigo-100',
-                                badge: 'Most Popular',
-                            },
-                            {
-                                to: '/builder',
-                                title: 'AI Resume Builder',
-                                desc: 'Build crisp single-column resumes with live preview, AI summary generation, and STAR bullet rewrites.',
-                                icon: <FileCheck size={22} />,
-                                color: 'bg-violet-50 text-violet-600 border-violet-100',
-                                badge: 'Clean PDF Export',
-                            },
-                            {
-                                to: '/job-matcher',
-                                title: 'Smart Job Matcher',
-                                desc: 'Compare your resume side-by-side against any job description to spot and fix missing keywords.',
-                                icon: <Briefcase size={22} />,
-                                color: 'bg-sky-50 text-sky-600 border-sky-100',
-                                badge: 'JD Gap Scan',
-                            },
-                            {
-                                to: '/cover-letters',
-                                title: 'AI Cover Letter Generator',
-                                desc: 'Generate concise, tailored 3-paragraph cover letters calibrated to the company and role in seconds.',
-                                icon: <FileText size={22} />,
-                                color: 'bg-emerald-50 text-emerald-600 border-emerald-100',
-                                badge: 'Instant Copy',
-                            },
-                            {
-                                to: '/linkedin-optimizer',
-                                title: 'LinkedIn Optimizer',
-                                desc: 'Turn your resume into recruiter-magnet headlines, About summaries, and top pinned search keywords.',
-                                icon: <Linkedin size={22} />,
-                                color: 'bg-blue-50 text-blue-600 border-blue-100',
-                                badge: 'More InMails',
-                            },
-                            {
-                                to: '/interview-prep',
-                                title: 'AI Interview Simulator',
-                                desc: 'Practice role-specific technical and behavioral questions with instant scoring and STAR sample answers.',
-                                icon: <MessageSquare size={22} />,
-                                color: 'bg-amber-50 text-amber-600 border-amber-100',
-                                badge: 'Live Practice',
-                            },
-                        ].map((tool, idx) => (
-                            <FadeInSection key={tool.to} delay={idx * 60}>
+                {/* BENTO TOOLKIT: ALL 6 FREE AI TOOLS */}
+                <section className="py-20 sm:py-24 bg-white">
+                    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+                            <div className="max-w-2xl">
+                                <p className="text-xs font-bold uppercase tracking-widest text-indigo-600 mb-2">
+                                    Complete Career Suite
+                                </p>
+                                <h2 className="text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-slate-950">
+                                    One workspace. Six unlocked AI tools.
+                                </h2>
+                                <p className="text-slate-600 mt-3 text-base">
+                                    No locked results or surprise subscriptions. Audit, tailor, write, and practice free.
+                                </p>
+                            </div>
+                            <Link
+                                to="/templates"
+                                className="inline-flex items-center gap-1.5 text-sm font-semibold text-indigo-600 hover:text-indigo-700 shrink-0"
+                            >
+                                Browse Resume Templates <ArrowRight size={15} />
+                            </Link>
+                        </div>
+
+                        {/* 2 + 4 Bento Grid */}
+                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-5">
+                            {/* Featured Tool 1 */}
+                            <Link
+                                to="/resume-grader"
+                                className="lg:col-span-6 group p-7 rounded-2xl bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-indigo-300 hover:shadow-lg transition-all flex flex-col justify-between"
+                            >
+                                <div>
+                                    <div className="flex items-center justify-between mb-5">
+                                        <div className="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center">
+                                            <Target size={20} />
+                                        </div>
+                                        <span className="text-[11px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">
+                                            Free Instant Scan
+                                        </span>
+                                    </div>
+                                    <h3 className="text-xl font-bold text-slate-950 group-hover:text-indigo-600 transition-colors">
+                                        ATS Resume Grader
+                                    </h3>
+                                    <p className="text-sm text-slate-600 mt-2 leading-relaxed">
+                                        Upload any PDF or Word resume for a 100-point diagnostic score checking layout traps, section hierarchy, and keyword readiness.
+                                    </p>
+                                </div>
+                                <div className="mt-6 pt-4 border-t border-slate-200/70 flex items-center justify-between text-xs font-semibold text-indigo-600">
+                                    <span>Check your ATS score</span>
+                                    <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
+                                </div>
+                            </Link>
+
+                            {/* Featured Tool 2 */}
+                            <Link
+                                to="/builder"
+                                className="lg:col-span-6 group p-7 rounded-2xl bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-indigo-300 hover:shadow-lg transition-all flex flex-col justify-between"
+                            >
+                                <div>
+                                    <div className="flex items-center justify-between mb-5">
+                                        <div className="w-10 h-10 rounded-xl bg-slate-900 text-white flex items-center justify-center">
+                                            <FileCheck2 size={20} />
+                                        </div>
+                                        <span className="text-[11px] font-semibold text-slate-600 bg-white border border-slate-200 px-2.5 py-0.5 rounded-full">
+                                            Clean PDF Export
+                                        </span>
+                                    </div>
+                                    <h3 className="text-xl font-bold text-slate-950 group-hover:text-indigo-600 transition-colors">
+                                        AI Resume Studio
+                                    </h3>
+                                    <p className="text-sm text-slate-600 mt-2 leading-relaxed">
+                                        Import your existing CV or start fresh with single-column ATS layouts, AI executive summary writer, and 1-click STAR bullet upgrades.
+                                    </p>
+                                </div>
+                                <div className="mt-6 pt-4 border-t border-slate-200/70 flex items-center justify-between text-xs font-semibold text-indigo-600">
+                                    <span>Open Resume Builder</span>
+                                    <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
+                                </div>
+                            </Link>
+
+                            {/* Secondary 4 Tools */}
+                            {[
+                                {
+                                    to: '/job-matcher',
+                                    title: 'Smart Job Matcher',
+                                    desc: 'Compare your resume against any job description to catch missing keywords.',
+                                    icon: <Briefcase size={18} className="text-sky-600" />,
+                                },
+                                {
+                                    to: '/cover-letters',
+                                    title: 'Cover Letter AI',
+                                    desc: 'Generate concise 3-paragraph cover letters tailored to each role.',
+                                    icon: <FileText size={18} className="text-emerald-600" />,
+                                },
+                                {
+                                    to: '/linkedin-optimizer',
+                                    title: 'LinkedIn Optimizer',
+                                    desc: 'Upgrade headlines, About summaries, and recruiter search keywords.',
+                                    icon: <Linkedin size={18} className="text-blue-600" />,
+                                },
+                                {
+                                    to: '/interview-prep',
+                                    title: 'Interview Simulator',
+                                    desc: 'Practice role questions and get instant AI scoring with sample answers.',
+                                    icon: <MessageSquare size={18} className="text-violet-600" />,
+                                },
+                            ].map((tool) => (
                                 <Link
+                                    key={tool.to}
                                     to={tool.to}
-                                    className="group p-6 rounded-2xl bg-slate-50/70 hover:bg-white border border-slate-200/80 hover:border-indigo-300 hover:shadow-xl hover:shadow-indigo-100/50 transition-all duration-200 flex flex-col justify-between h-full"
+                                    className="lg:col-span-3 group p-6 rounded-2xl bg-white border border-slate-200/90 hover:border-indigo-300 hover:shadow-md transition-all flex flex-col justify-between"
                                 >
                                     <div>
-                                        <div className="flex items-center justify-between mb-4">
-                                            <div className={`w-11 h-11 rounded-xl border flex items-center justify-center ${tool.color} group-hover:scale-105 transition-transform`}>
-                                                {tool.icon}
-                                            </div>
-                                            <span className="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-white border border-slate-200 text-slate-600">
-                                                {tool.badge}
-                                            </span>
+                                        <div className="w-9 h-9 rounded-lg bg-slate-50 border border-slate-200/70 flex items-center justify-center mb-4">
+                                            {tool.icon}
                                         </div>
-                                        <h3 className="text-lg font-black text-slate-900 mb-2 group-hover:text-indigo-600 transition-colors">
+                                        <h3 className="text-base font-bold text-slate-950 group-hover:text-indigo-600 transition-colors">
                                             {tool.title}
                                         </h3>
-                                        <p className="text-sm text-slate-600 leading-relaxed">
+                                        <p className="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
                                             {tool.desc}
                                         </p>
                                     </div>
-                                    <div className="mt-5 pt-4 border-t border-slate-200/60 flex items-center justify-between text-xs font-extrabold text-indigo-600">
-                                        <span>Open Free Tool</span>
-                                        <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
-                                    </div>
-                                </Link>
-                            </FadeInSection>
-                        ))}
-                    </div>
-                </div>
-            </section>
-
-            {/* COMPANY LOGOS RIBBON */}
-            <section className="py-7 bg-slate-50 border-b border-slate-200/80">
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <p className="text-center text-[11px] font-bold text-slate-400 uppercase tracking-widest mb-4">
-                        Candidates hired at world-class organizations
-                    </p>
-                    <div className="flex flex-wrap items-center justify-center gap-8 md:gap-14 opacity-80">
-                        {companyLogos.map((company, index) => (
-                            <span 
-                                key={index} 
-                                className="text-slate-400 hover:text-slate-800 font-black text-lg md:text-xl tracking-tight transition-colors duration-200 cursor-default"
-                            >
-                                {company}
-                            </span>
-                        ))}
-                    </div>
-                </div>
-            </section>
-
-            {/* INTERACTIVE STAR PLAYGROUND SECTION */}
-            <section className="py-20 md:py-28 bg-slate-50 relative">
-                <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <FadeInSection className="text-center max-w-3xl mx-auto mb-14">
-                        <span className="text-indigo-600 font-extrabold text-xs uppercase tracking-[0.25em] bg-indigo-50 px-3.5 py-1.5 rounded-full border border-indigo-100">
-                            Live Interactive Experience
-                        </span>
-                        <h2 className="text-3xl md:text-5xl font-black text-slate-900 mt-4 tracking-tight">
-                            See How AI Turns Generic Bullets into Job Offers
-                        </h2>
-                        <p className="text-slate-600 text-lg mt-3 font-normal">
-                            Recruiters and automated filters scan for metrics, tools, and STAR structure. Test different sample career roles below:
-                        </p>
-                    </FadeInSection>
-
-                    <InteractiveBulletPlayground />
-                </div>
-            </section>
-
-            {/* 3-STEP INTUITIVE WORKFLOW */}
-            <section className="py-20 md:py-28 bg-white border-t border-slate-200/80 relative">
-                <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <FadeInSection className="text-center max-w-3xl mx-auto mb-16">
-                        <span className="text-indigo-600 font-extrabold text-xs uppercase tracking-[0.25em] bg-indigo-50 px-3.5 py-1.5 rounded-full border border-indigo-100">
-                            Effortless 3-Minute Workflow
-                        </span>
-                        <h2 className="text-3xl md:text-5xl font-black text-slate-900 mt-4 tracking-tight">
-                            Build an Interview-Ready CV in 3 Simple Steps
-                        </h2>
-                        <p className="text-slate-600 text-lg mt-4 font-normal">
-                            No complex menus or formatting headaches. ATSense handles all algorithmic parameters so you focus on telling your story.
-                        </p>
-                    </FadeInSection>
-
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
-                        {[
-                            {
-                                step: "01",
-                                title: "Upload or Start Fresh",
-                                desc: "Import your current resume in PDF or Word. Our parser maps your career chronology with zero data loss in 3 seconds.",
-                                icon: <Upload size={24} className="text-indigo-600" />,
-                                badge: "Instant 3s Import"
-                            },
-                            {
-                                step: "02",
-                                title: "AI Optimization & Matching",
-                                desc: "Paste your target job post. The engine cross-references keywords, rewrites weak bullets into STAR metrics, and verifies ATS compatibility.",
-                                icon: <Cpu size={24} className="text-purple-600" />,
-                                badge: "Real-time Scoring"
-                            },
-                            {
-                                step: "03",
-                                title: "Export & Apply Confidently",
-                                desc: "Download single-column, verified machine-readable PDF or DOCX files designed to pass Workday, Taleo, and Greenhouse with ease.",
-                                icon: <FileCheck size={24} className="text-emerald-600" />,
-                                badge: "98% Pass Rate"
-                            }
-                        ].map((item, i) => (
-                            <FadeInSection key={i} delay={i * 150} className="group">
-                                <div className="p-8 rounded-3xl bg-slate-50 border border-slate-200/90 shadow-sm hover:border-indigo-300 hover:bg-white hover:shadow-xl transition-all duration-300 relative h-full flex flex-col justify-between">
-                                    <div>
-                                        <div className="flex items-center justify-between mb-6">
-                                            <div className="w-14 h-14 rounded-2xl bg-white shadow-sm border border-slate-200 flex items-center justify-center group-hover:scale-110 transition-all duration-300">
-                                                {item.icon}
-                                            </div>
-                                            <span className="font-mono text-3xl font-black text-slate-300 group-hover:text-indigo-600 transition-colors">
-                                                {item.step}
-                                            </span>
-                                        </div>
-                                        <div className="inline-block text-[11px] font-bold text-indigo-700 bg-indigo-50 px-2.5 py-0.5 rounded-full mb-3 border border-indigo-100">
-                                            {item.badge}
-                                        </div>
-                                        <h3 className="text-xl font-black text-slate-900 mb-3 group-hover:text-indigo-600 transition-colors">
-                                            {item.title}
-                                        </h3>
-                                        <p className="text-slate-600 leading-relaxed text-sm font-normal">
-                                            {item.desc}
-                                        </p>
-                                    </div>
-                                    <div className="pt-6 mt-6 border-t border-slate-200/80 flex items-center text-xs font-bold text-indigo-600 group-hover:translate-x-1 transition-transform">
-                                        <span>Learn more</span>
-                                        <ChevronRight size={14} className="ml-1" />
-                                    </div>
-                                </div>
-                            </FadeInSection>
-                        ))}
-                    </div>
-                </div>
-            </section>
-
-            {/* BENTO GRID: REVOLUTIONARY FEATURES */}
-            <section className="py-20 md:py-28 bg-slate-50 border-t border-slate-200/80 relative">
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-                    <FadeInSection className="text-center max-w-3xl mx-auto mb-16">
-                        <span className="text-indigo-600 font-extrabold text-xs uppercase tracking-[0.25em] bg-indigo-50 px-3.5 py-1.5 rounded-full border border-indigo-100">
-                            Algorithmic Superpowers
-                        </span>
-                        <h2 className="text-3xl md:text-5xl font-black text-slate-900 mt-4 tracking-tight">
-                            Engineered Specifically to Beat Candidate Screening Bots
-                        </h2>
-                        <p className="text-slate-600 text-lg mt-4 font-normal">
-                            Traditional templates look nice to human eyes, but appear as scrambled errors to automated hiring software. ATSense bridges the gap.
-                        </p>
-                    </FadeInSection>
-
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                        {/* Big Bento Card 1 */}
-                        <FadeInSection delay={100} className="md:col-span-2 group">
-                            <div className="p-8 md:p-10 rounded-3xl bg-white border border-slate-200/90 shadow-sm hover:border-indigo-300 hover:shadow-xl transition-all duration-300 relative overflow-hidden h-full flex flex-col justify-between">
-                                <div>
-                                    <div className="p-3 w-fit rounded-2xl bg-indigo-50 text-indigo-600 border border-indigo-100 mb-6">
-                                        <Target size={28} />
-                                    </div>
-                                    <span className="text-xs font-mono text-indigo-600 uppercase tracking-widest font-bold">Smart Keyword Alignment</span>
-                                    <h3 className="text-2xl md:text-3xl font-black text-slate-900 mt-2 mb-4">
-                                        Reverse-Engineer Any Job Description URL
-                                    </h3>
-                                    <p className="text-slate-600 leading-relaxed text-base max-w-xl font-normal">
-                                        Paste any job vacancy link or text. ATSense extracts the exact semantic keywords, certifications, and hard skills recruiters configured their filter for, highlighting missing terms in your profile.
-                                    </p>
-                                </div>
-                                <div className="mt-8 pt-6 border-t border-slate-100 flex flex-wrap gap-2">
-                                    <span className="text-xs bg-slate-50 text-slate-700 px-3 py-1 rounded-lg border border-slate-200 font-semibold">Workday Parser</span>
-                                    <span className="text-xs bg-slate-50 text-slate-700 px-3 py-1 rounded-lg border border-slate-200 font-semibold">Taleo Compliance</span>
-                                    <span className="text-xs bg-slate-50 text-slate-700 px-3 py-1 rounded-lg border border-slate-200 font-semibold">Greenhouse Verified</span>
-                                    <span className="text-xs bg-slate-50 text-slate-700 px-3 py-1 rounded-lg border border-slate-200 font-semibold">Lever Ready</span>
-                                </div>
-                            </div>
-                        </FadeInSection>
-
-                        {/* Bento Card 2 */}
-                        <FadeInSection delay={200} className="group">
-                            <div className="p-8 rounded-3xl bg-white border border-slate-200/90 shadow-sm hover:border-purple-300 hover:shadow-xl transition-all duration-300 relative overflow-hidden h-full flex flex-col justify-between">
-                                <div>
-                                    <div className="p-3 w-fit rounded-2xl bg-purple-50 text-purple-600 border border-purple-100 mb-6">
-                                        <Brain size={28} />
-                                    </div>
-                                    <span className="text-xs font-mono text-purple-600 uppercase tracking-widest font-bold">STAR AI Polish</span>
-                                    <h3 className="text-2xl font-black text-slate-900 mt-2 mb-3">
-                                        Quantified Impact Generator
-                                    </h3>
-                                    <p className="text-slate-600 leading-relaxed text-sm font-normal">
-                                        Turn passive task descriptions into quantified achievements using the STAR methodology (Situation, Task, Action, Result).
-                                    </p>
-                                </div>
-                                <div className="mt-6 p-3 rounded-xl bg-purple-50 border border-purple-200 text-xs text-purple-800 font-medium">
-                                    "Increased delivery velocity by 35% through containerization."
-                                </div>
-                            </div>
-                        </FadeInSection>
-
-                        {/* Bento Card 3 */}
-                        <FadeInSection delay={300} className="group">
-                            <div className="p-8 rounded-3xl bg-white border border-slate-200/90 shadow-sm hover:border-indigo-300 hover:shadow-xl transition-all duration-300 relative overflow-hidden h-full flex flex-col justify-between">
-                                <div>
-                                    <div className="p-3 w-fit rounded-2xl bg-indigo-50 text-indigo-600 border border-indigo-100 mb-6">
-                                        <Layers size={28} />
-                                    </div>
-                                    <span className="text-xs font-mono text-indigo-600 uppercase tracking-widest font-bold">Layout Integrity</span>
-                                    <h3 className="text-2xl font-black text-slate-900 mt-2 mb-3">
-                                        Zero Broken Tables
-                                    </h3>
-                                    <p className="text-slate-600 leading-relaxed text-sm font-normal">
-                                        Two-column templates and graphic icons cause 40% of ATS parsing errors. ATSense strictly generates clean single-column layouts that never glitch.
-                                    </p>
-                                </div>
-                                <div className="mt-6 flex items-center gap-2 text-xs text-indigo-700 font-bold">
-                                    <CheckCircle size={16} className="text-emerald-600" /> 100% Parsing Accuracy
-                                </div>
-                            </div>
-                        </FadeInSection>
-
-                        {/* Big Bento Card 4 */}
-                        <FadeInSection delay={400} className="md:col-span-2 group">
-                            <div className="p-8 md:p-10 rounded-3xl bg-white border border-slate-200/90 shadow-sm hover:border-emerald-300 hover:shadow-xl transition-all duration-300 relative overflow-hidden h-full flex flex-col justify-between">
-                                <div>
-                                    <div className="p-3 w-fit rounded-2xl bg-emerald-50 text-emerald-600 border border-emerald-100 mb-6">
-                                        <Zap size={28} />
-                                    </div>
-                                    <span className="text-xs font-mono text-emerald-600 uppercase tracking-widest font-bold">Guest-First Philosophy</span>
-                                    <h3 className="text-2xl md:text-3xl font-black text-slate-900 mt-2 mb-4">
-                                        Instant Studio Access — Zero Paywalls
-                                    </h3>
-                                    <p className="text-slate-600 leading-relaxed text-base max-w-xl font-normal">
-                                        We believe top-tier career software should be democratized. Jump straight into building, auditing, and exporting without entering credit cards, creating passwords, or hitting sudden paywalls.
-                                    </p>
-                                </div>
-                                <div className="mt-8 flex flex-wrap items-center gap-4">
-                                    <Link
-                                        to="/builder"
-                                        className="px-6 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-black text-sm uppercase tracking-wider transition-all inline-flex items-center gap-2"
-                                    >
-                                        Open Studio Directly <ArrowUpRight size={16} />
-                                    </Link>
-                                    <span className="text-xs text-slate-500 font-medium">Zero account setup required</span>
-                                </div>
-                            </div>
-                        </FadeInSection>
-                    </div>
-                </div>
-            </section>
-
-            {/* COMPARISON MATRIX: TRADITIONAL VS ATSENSE */}
-            <section className="py-20 md:py-28 bg-white border-t border-slate-200/80 relative">
-                <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <FadeInSection className="text-center max-w-3xl mx-auto mb-16">
-                        <span className="text-indigo-600 font-extrabold text-xs uppercase tracking-[0.25em] bg-indigo-50 px-3.5 py-1.5 rounded-full border border-indigo-100">
-                            The Brutal Reality
-                        </span>
-                        <h2 className="text-3xl md:text-5xl font-black text-slate-900 mt-4 tracking-tight">
-                            Why Ordinary Resumes Fail Algorithmic Screening
-                        </h2>
-                    </FadeInSection>
-
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
-                        {/* Red / Failing Card */}
-                        <FadeInSection delay={100}>
-                            <div className="p-8 md:p-10 rounded-3xl bg-rose-50/60 border-2 border-rose-200 h-full flex flex-col justify-between">
-                                <div>
-                                    <div className="flex items-center justify-between mb-6">
-                                        <span className="px-3.5 py-1 rounded-full bg-rose-100 text-rose-700 font-black text-xs uppercase tracking-wider">
-                                            Traditional Resume
-                                        </span>
-                                        <span className="text-rose-600 font-mono font-bold text-sm">74% Rejection Risk</span>
-                                    </div>
-                                    <h3 className="text-2xl font-black text-slate-900 mb-6">The Old-Fashioned Way</h3>
-                                    
-                                    <ul className="space-y-4">
-                                        {[
-                                            "Multi-column tables confuse parsers, turning work history into scrambled text",
-                                            "Fancy graphics, rating stars, and icons are completely invisible to software",
-                                            "Lacks exact keyword tokens from the employer's specific job description",
-                                            "Generic bullet points list daily duties rather than quantified outcomes",
-                                            "Exported fonts often decode as corrupt characters in recruiter terminals"
-                                        ].map((item, idx) => (
-                                            <li key={idx} className="flex items-start gap-3 text-sm text-slate-700 font-medium">
-                                                <div className="p-1 rounded-full bg-rose-200/70 text-rose-700 mt-0.5 shrink-0">
-                                                    <X size={14} />
-                                                </div>
-                                                <span>{item}</span>
-                                            </li>
-                                        ))}
-                                    </ul>
-                                </div>
-                                <div className="mt-8 pt-6 border-t border-rose-200 text-xs font-semibold text-rose-700">
-                                    Result: Rejected within 5 seconds by automated screening filters.
-                                </div>
-                            </div>
-                        </FadeInSection>
-
-                        {/* Green / Winning Card */}
-                        <FadeInSection delay={200}>
-                            <div className="p-8 md:p-10 rounded-3xl bg-white text-slate-900 border-2 border-indigo-600 shadow-xl relative overflow-hidden h-full flex flex-col justify-between">
-                                <div>
-                                    <div className="flex items-center justify-between mb-6">
-                                        <span className="px-3.5 py-1 rounded-full bg-emerald-50 text-emerald-700 font-black text-xs uppercase tracking-wider border border-emerald-200">
-                                            ATSense Optimized
-                                        </span>
-                                        <span className="text-emerald-600 font-mono font-bold text-sm">98% Pass Rate</span>
-                                    </div>
-                                    <h3 className="text-2xl font-black text-slate-900 mb-6">The Algorithmic Edge</h3>
-                                    
-                                    <ul className="space-y-4">
-                                        {[
-                                            "Standardized hierarchy validated against Workday, Taleo, and Greenhouse parsers",
-                                            "Automated semantic keyword alignment tuned to your specific target position",
-                                            "STAR method achievement generator with quantified percentage & revenue impact",
-                                            "Clean universal typography recognized by every ATS and OCR reader",
-                                            "Live instant compatibility score with prioritized recommendations"
-                                        ].map((item, idx) => (
-                                            <li key={idx} className="flex items-start gap-3 text-sm text-slate-800 font-medium">
-                                                <div className="p-1 rounded-full bg-emerald-100 text-emerald-700 mt-0.5 shrink-0">
-                                                    <Check size={14} />
-                                                </div>
-                                                <span>{item}</span>
-                                            </li>
-                                        ))}
-                                    </ul>
-                                </div>
-                                <div className="mt-8 pt-6 border-t border-slate-100 text-xs font-bold text-emerald-700 flex items-center gap-1.5">
-                                    <CheckCircle size={16} /> Result: Document surfaces to the top of recruiter search queues.
-                                </div>
-                            </div>
-                        </FadeInSection>
-                    </div>
-                </div>
-            </section>
-
-            {/* LIVE SCORECARD FEATURE BANNER */}
-            <section className="py-16 md:py-20 bg-gradient-to-r from-indigo-600 via-indigo-700 to-purple-700 relative overflow-hidden text-white">
-                <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-                    <div className="flex flex-col md:flex-row items-center justify-between gap-8">
-                        <div className="space-y-3 max-w-2xl">
-                            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/20 text-white font-bold text-xs uppercase tracking-widest backdrop-blur-sm">
-                                <Sparkles size={14} className="text-yellow-300" /> Instant Free Diagnostic
-                            </div>
-                            <h2 className="text-2xl md:text-4xl font-black text-white leading-tight">
-                                Is Your Current CV Clearing Hiring Algorithms?
-                            </h2>
-                            <p className="text-indigo-100 text-base sm:text-lg leading-relaxed font-normal">
-                                Upload your existing PDF or Word file to run an instant 100-point compatibility diagnostic. Discover hidden errors and missing keywords in under 15 seconds.
-                            </p>
-                        </div>
-                        <div className="shrink-0 flex flex-col sm:flex-row gap-4 w-full md:w-auto">
-                            <Link
-                                to="/resume-grader"
-                                className="px-8 py-4.5 bg-white text-indigo-900 hover:bg-slate-50 font-black rounded-2xl text-base uppercase tracking-wider transition-all shadow-xl hover:-translate-y-0.5 inline-flex items-center justify-center gap-2.5 active:scale-95"
-                            >
-                                <Target size={20} className="text-indigo-600" />
-                                <span>Check Match Score Free</span>
-                                <ChevronRight size={18} />
-                            </Link>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            {/* CANDIDATE TESTIMONIALS */}
-            <section className="py-20 md:py-28 bg-white border-t border-slate-200/80 relative">
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <FadeInSection className="text-center max-w-3xl mx-auto mb-16">
-                        <span className="text-indigo-600 font-extrabold text-xs uppercase tracking-[0.25em] bg-indigo-50 px-3.5 py-1.5 rounded-full border border-indigo-100">
-                            Real Candidate Results
-                        </span>
-                        <h2 className="text-3xl md:text-5xl font-black text-slate-900 mt-4 tracking-tight">
-                            From 0 Callbacks to Multiple Offers
-                        </h2>
-                    </FadeInSection>
-
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                        {[
-                            {
-                                quote: "I applied to 60+ roles on Naukri and LinkedIn with barely any callbacks. After matching missing backend keywords with ATSense, my shortlist rate completely turned around.",
-                                name: "Arjun Menon",
-                                role: "Senior Backend Engineer · Bengaluru",
-                                company: "Hired at Amazon",
-                                score: "Score jumped 51% → 96%"
-                            },
-                            {
-                                quote: "The STAR achievement rewriter helped me turn plain internship tasks into crisp quantified metrics—and the Interview Simulator prepped me for every behavioral round.",
-                                name: "Priya Nair",
-                                role: "Product Analyst · Kochi",
-                                company: "Hired at Zoho",
-                                score: "3 Offers Received"
-                            },
-                            {
-                                quote: "My Canva two-column CV looked great visually but failed Workday text extraction completely. Switching to an ATSense single-column layout got me instant recruiter calls.",
-                                name: "David Adebayo",
-                                role: "Fullstack Developer · Remote",
-                                company: "Hired at Stripe",
-                                score: "Passed Workday & Greenhouse"
-                            }
-                        ].map((t, i) => (
-                            <FadeInSection key={i} delay={i * 150}>
-                                <div className="p-8 rounded-3xl bg-slate-50 border border-slate-200/90 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 h-full flex flex-col justify-between">
-                                    <div>
-                                        <div className="flex text-amber-400 mb-4">
-                                            {[...Array(5)].map((_, idx) => (
-                                                <Star key={idx} size={16} className="fill-current" />
-                                            ))}
-                                        </div>
-                                        <p className="text-slate-700 leading-relaxed text-sm italic mb-6">
-                                            "{t.quote}"
-                                        </p>
-                                    </div>
-                                    <div className="pt-4 border-t border-slate-200">
-                                        <div className="font-black text-slate-900">{t.name}</div>
-                                        <div className="text-xs text-slate-500">{t.role} • <strong className="text-indigo-600">{t.company}</strong></div>
-                                        <div className="mt-2 inline-block text-[11px] font-mono text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded font-bold">
-                                            ✓ {t.score}
-                                        </div>
-                                    </div>
-                                </div>
-                            </FadeInSection>
-                        ))}
-                    </div>
-                </div>
-            </section>
-
-            {/* INTERACTIVE FAQ ACCORDION */}
-            <section className="py-20 md:py-28 bg-slate-50 border-t border-slate-200/80">
-                <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <FadeInSection className="text-center mb-14">
-                        <span className="text-indigo-600 font-extrabold text-xs uppercase tracking-[0.25em] bg-indigo-50 px-3.5 py-1.5 rounded-full border border-indigo-100">
-                            Clear Answers
-                        </span>
-                        <h2 className="text-3xl md:text-4xl font-black text-slate-900 mt-4 tracking-tight">
-                            Frequently Asked Questions
-                        </h2>
-                    </FadeInSection>
-
-                    <div className="space-y-4">
-                        <FAQItem
-                            question="What is an Applicant Tracking System (ATS) and why does it matter?"
-                            answer="An Applicant Tracking System is recruitment software used by over 95% of Fortune 500 organizations to filter and rank resumes before a human recruiter ever sees them. It parses text, checks for matching keywords from the job description, and rejects files with conflicting formatting, multi-column tables, or unreadable fonts."
-                        />
-                        <FAQItem
-                            question="How does the free ATSense resume grader work?"
-                            answer="Our diagnostic engine analyzes your file using the exact parsing logic of top enterprise systems like Workday, Taleo, iCIMS, and Greenhouse. It calculates a compatibility score out of 100 based on layout clarity, section hierarchy, keyword density, and quantified achievement metrics."
-                        />
-                        <FAQItem
-                            question="Is ATSense really free to use with no hidden fees?"
-                            answer="Yes! ATSense operates as a guest-first, community-accessible platform. You can build, edit, test, and export your resumes without entering credit cards, paying monthly subscription fees, or dealing with watermarks."
-                        />
-                        <FAQItem
-                            question="Why do two-column and graphic templates cause rejection?"
-                            answer="Many resume parsing engines read text strictly from left-to-right across the entire page width. When a two-column template is scanned, text from disparate columns gets merged into a single jumbled sentence, causing the parser to fail to identify your work experience, job titles, or dates."
-                        />
-                        <FAQItem
-                            question="Can I customize and tailor multiple resumes for different job postings?"
-                            answer="Absolutely. Tailoring your resume for each specific role increases your interview callback rate by up to 340%. With ATSense's Job Matcher tool, you can paste the target vacancy URL and immediately align your keywords for that specific position."
-                        />
-                    </div>
-                </div>
-            </section>
-
-            {/* LATEST CAREER PLAYBOOK GUIDES (BLOG FUNNEL) */}
-            <section className="py-20 bg-white border-t border-slate-200/80">
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
-                        <div>
-                            <span className="text-indigo-600 font-extrabold text-xs uppercase tracking-[0.2em] bg-indigo-50 px-3 py-1 rounded-full border border-indigo-100">
-                                2026 Career Playbook
-                            </span>
-                            <h2 className="text-3xl md:text-4xl font-black text-slate-900 mt-3 tracking-tight">
-                                Latest ATS &amp; Interview Guides
-                            </h2>
-                            <p className="text-slate-600 mt-2 text-sm sm:text-base">
-                                Proven tactics for passing Naukri, Workday, and Greenhouse filters.
-                            </p>
-                        </div>
-                        <Link
-                            to="/blog"
-                            className="inline-flex items-center gap-1.5 text-sm font-extrabold text-indigo-600 hover:text-indigo-800 shrink-0"
-                        >
-                            Read All Playbooks <ArrowRight size={16} />
-                        </Link>
-                    </div>
-
-                    {recentPosts.length > 0 ? (
-                        <div className="grid grid-cols-1 md:grid-cols-3 gap-7">
-                            {recentPosts.map((post, idx) => (
-                                <Link
-                                    key={post.id || post.slug}
-                                    to={`/blog/${post.slug || post.id}`}
-                                    className="group bg-white rounded-3xl border border-slate-200/80 overflow-hidden shadow-sm hover:shadow-xl hover:border-indigo-300 hover:-translate-y-1 transition-all duration-300 flex flex-col h-full"
-                                >
-                                    <div className="h-44 overflow-hidden bg-slate-100 relative">
-                                        <img
-                                            src={getBlogCoverImage(post, idx)}
-                                            alt={post.title}
-                                            loading="lazy"
-                                            onError={(e) => {
-                                                const img = e.currentTarget;
-                                                if (img.dataset.fallbackApplied) return;
-                                                img.dataset.fallbackApplied = '1';
-                                                img.src = getFallbackBlogImage(idx);
-                                            }}
-                                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                                        />
-                                        <span className="absolute top-3.5 left-3.5 bg-white/95 px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider text-slate-800 shadow-sm">
-                                            {post.category || 'ATS Tips'}
-                                        </span>
-                                    </div>
-                                    <div className="p-6 flex flex-col flex-1">
-                                        <div className="flex items-center gap-2 text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2.5">
-                                            <span>{formatBlogDate(post.created_at)}</span>
-                                            <span>·</span>
-                                            <span className="inline-flex items-center gap-1"><Clock size={11} /> {estimateReadMinutes(post.content)} min read</span>
-                                        </div>
-                                        <h3 className="text-lg font-black text-slate-900 mb-2 group-hover:text-indigo-600 transition-colors leading-snug line-clamp-2">
-                                            {post.title}
-                                        </h3>
-                                        <p className="text-slate-600 text-sm line-clamp-2 mb-5 flex-1">{post.excerpt}</p>
-                                        <div className="flex items-center gap-1.5 text-indigo-600 font-extrabold text-xs mt-auto">
-                                            Read Full Guide <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
-                                        </div>
+                                    <div className="mt-5 flex items-center gap-1 text-xs font-semibold text-indigo-600">
+                                        <span>Open free</span>
+                                        <ArrowRight size={13} className="group-hover:translate-x-0.5 transition-transform" />
                                     </div>
                                 </Link>
                             ))}
                         </div>
-                    ) : (
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                            <div className="bg-slate-50 p-8 rounded-3xl border border-slate-200 space-y-3">
-                                <h3 className="text-xl font-black text-slate-900">Mastering Algorithmic ATS Optimization</h3>
-                                <p className="text-slate-600 text-sm leading-relaxed">
-                                    Cross-reference job postings for recurring competencies and weave keywords naturally into quantified STAR bullets inside a clean single-column layout.
+                    </div>
+                </section>
+
+                {/* INTERACTIVE BEFORE / AFTER STUDIO */}
+                <section className="py-20 bg-slate-50/70 border-y border-slate-100">
+                    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                        <InteractiveDiffStudio />
+                    </div>
+                </section>
+
+                {/* SOCIAL PROOF + BLOG PLAYBOOK */}
+                <section className="py-20 sm:py-24 bg-white">
+                    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20">
+                        {/* Candidate Stories */}
+                        <div>
+                            <div className="max-w-xl mb-10">
+                                <p className="text-xs font-bold uppercase tracking-widest text-indigo-600 mb-2">
+                                    Candidate Outcomes
                                 </p>
+                                <h2 className="text-3xl font-bold tracking-[-0.03em] text-slate-950">
+                                    Built for real shortlists, not vanity scores.
+                                </h2>
                             </div>
-                            <div className="bg-slate-50 p-8 rounded-3xl border border-slate-200 space-y-3">
-                                <h3 className="text-xl font-black text-slate-900">Recruiter Discovery &amp; Clean Parsing</h3>
-                                <p className="text-slate-600 text-sm leading-relaxed">
-                                    Universal typography and standard headings ensure instant machine readability across Workday, Naukri RMS, Greenhouse, and Taleo.
-                                </p>
+
+                            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                                {[
+                                    {
+                                        quote: 'Applied to 60+ backend roles on Naukri with barely any replies. Fixing missing system keywords lifted my callbacks inside two weeks.',
+                                        name: 'Arjun Menon',
+                                        meta: 'Senior Backend Engineer · Bengaluru · Amazon',
+                                    },
+                                    {
+                                        quote: 'Turned plain internship tasks into quantified bullets and used the Interview Simulator to rehearse every behavioral round.',
+                                        name: 'Priya Nair',
+                                        meta: 'Product Analyst · Kochi · Zoho',
+                                    },
+                                    {
+                                        quote: 'My two-column Canva CV looked clean to me but failed Workday extraction. Switching to an ATSense single-column template fixed it immediately.',
+                                        name: 'David Adebayo',
+                                        meta: 'Fullstack Developer · Remote · Stripe',
+                                    },
+                                ].map((item) => (
+                                    <div key={item.name} className="p-6 rounded-2xl bg-slate-50/60 border border-slate-200/80 flex flex-col justify-between">
+                                        <p className="text-sm text-slate-700 leading-relaxed mb-6">
+                                            &ldquo;{item.quote}&rdquo;
+                                        </p>
+                                        <div className="pt-4 border-t border-slate-200/70">
+                                            <p className="text-sm font-bold text-slate-950">{item.name}</p>
+                                            <p className="text-xs text-slate-500 mt-0.5">{item.meta}</p>
+                                        </div>
+                                    </div>
+                                ))}
                             </div>
                         </div>
-                    )}
-                </div>
-            </section>
 
-            {/* FINAL HIGH-CONVERTING BOTTOM CTA */}
-            <section className="py-20 bg-slate-900 text-white text-center overflow-hidden relative">
-                <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-6">
-                    <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-indigo-300 text-xs font-bold uppercase tracking-widest mb-2">
-                        <Sparkles size={16} className="text-yellow-400" />
-                        Next-Gen Algorithmic Optimization
+                        {/* Latest Career Playbook Articles */}
+                        {recentPosts.length > 0 && (
+                            <div className="pt-16 border-t border-slate-100">
+                                <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+                                    <div>
+                                        <p className="text-xs font-bold uppercase tracking-widest text-indigo-600 mb-2">
+                                            2026 Career Playbook
+                                        </p>
+                                        <h2 className="text-3xl font-bold tracking-[-0.03em] text-slate-950">
+                                            Latest ATS &amp; job search guides
+                                        </h2>
+                                    </div>
+                                    <Link to="/blog" className="text-sm font-semibold text-indigo-600 hover:text-indigo-700 inline-flex items-center gap-1">
+                                        View all guides <ArrowRight size={15} />
+                                    </Link>
+                                </div>
+
+                                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                                    {recentPosts.map((post, idx) => (
+                                        <Link
+                                            key={post.id || post.slug}
+                                            to={`/blog/${post.slug || post.id}`}
+                                            className="group rounded-2xl border border-slate-200/80 bg-white overflow-hidden hover:border-indigo-300 hover:shadow-lg transition-all flex flex-col h-full"
+                                        >
+                                            <div className="h-44 overflow-hidden bg-slate-100 relative">
+                                                <img
+                                                    src={getBlogCoverImage(post, idx)}
+                                                    alt={post.title}
+                                                    loading="lazy"
+                                                    onError={(e) => {
+                                                        const img = e.currentTarget;
+                                                        if (img.dataset.fallbackApplied) return;
+                                                        img.dataset.fallbackApplied = '1';
+                                                        img.src = getFallbackBlogImage(idx);
+                                                    }}
+                                                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                                />
+                                            </div>
+                                            <div className="p-6 flex flex-col flex-1">
+                                                <div className="flex items-center gap-2 text-[11px] font-semibold text-slate-400 mb-2">
+                                                    <span className="text-indigo-600">{post.category || 'ATS Tips'}</span>
+                                                    <span>·</span>
+                                                    <span>{formatBlogDate(post.created_at)}</span>
+                                                    <span>·</span>
+                                                    <span className="inline-flex items-center gap-1"><Clock size={11} /> {estimateReadMinutes(post.content)} min</span>
+                                                </div>
+                                                <h3 className="text-base font-bold text-slate-950 group-hover:text-indigo-600 transition-colors line-clamp-2 mb-2">
+                                                    {post.title}
+                                                </h3>
+                                                <p className="text-xs text-slate-600 line-clamp-2 flex-1">{post.excerpt}</p>
+                                            </div>
+                                        </Link>
+                                    ))}
+                                </div>
+                            </div>
+                        )}
                     </div>
-                    <h2 className="text-3xl md:text-5xl font-black text-white tracking-tight">
-                        Ready to Land Your Next Big Career Move?
-                    </h2>
-                    <p className="text-slate-300 text-base md:text-lg max-w-xl mx-auto leading-relaxed">
-                        Join over 42,000 candidates who stopped getting rejected by bots and started receiving direct recruiter interview calls.
-                    </p>
-                    <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
-                        <Link
-                            to="/builder"
-                            className="w-full sm:w-auto px-10 py-4.5 bg-gradient-to-r from-indigo-500 to-purple-600 text-white font-black rounded-2xl text-lg hover:shadow-2xl hover:shadow-indigo-500/40 hover:-translate-y-0.5 transition-all inline-flex items-center justify-center gap-2"
-                        >
-                            <span>Open Resume Studio Free</span>
-                            <ArrowRight size={20} />
-                        </Link>
-                        <Link
-                            to="/resume-grader"
-                            className="w-full sm:w-auto px-8 py-4.5 bg-slate-800 hover:bg-slate-700 text-slate-200 hover:text-white font-bold rounded-2xl text-lg border border-slate-700 transition-all inline-flex items-center justify-center gap-2"
-                        >
-                            <Target size={20} className="text-indigo-400" />
-                            <span>Run Free Scan</span>
-                        </Link>
+                </section>
+
+                {/* CLEAN HAIRLINE FAQ */}
+                <section className="py-20 bg-slate-50/60 border-t border-slate-100">
+                    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
+                            <div className="lg:col-span-4">
+                                <p className="text-xs font-bold uppercase tracking-widest text-indigo-600 mb-2">FAQ</p>
+                                <h2 className="text-3xl font-bold tracking-[-0.03em] text-slate-950">
+                                    Common questions
+                                </h2>
+                                <p className="text-sm text-slate-600 mt-3 leading-relaxed">
+                                    Everything you need to know about ATS compliance and ATSense tools.
+                                </p>
+                            </div>
+                            <div className="lg:col-span-8 bg-white rounded-2xl border border-slate-200/80 px-6 sm:px-8">
+                                {faqSchema.mainEntity.map((faq) => (
+                                    <FAQRow key={faq.name} question={faq.name} answer={faq.acceptedAnswer.text} />
+                                ))}
+                            </div>
+                        </div>
                     </div>
+                </section>
+
+                {/* CRISP FINAL CTA CARD */}
+                <section className="py-16 sm:py-20 bg-white">
+                    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                        <div className="rounded-3xl bg-slate-950 text-white px-6 py-12 sm:px-14 sm:py-16 flex flex-col lg:flex-row lg:items-center justify-between gap-8 relative overflow-hidden">
+                            <div className="absolute -right-24 -top-24 w-80 h-80 rounded-full bg-indigo-600/20 blur-3xl pointer-events-none" />
+                            <div className="relative z-10 max-w-2xl">
+                                <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-300 mb-3">
+                                    <Zap size={13} /> Free · Instant · No Credit Card
+                                </div>
+                                <h2 className="text-3xl sm:text-4xl font-bold tracking-[-0.03em]">
+                                    Ready to see your real ATS score?
+                                </h2>
+                                <p className="text-slate-400 mt-3 text-sm sm:text-base leading-relaxed">
+                                    Upload your resume for an instant diagnostic or craft an ATS-compliant CV in minutes.
+                                </p>
+                            </div>
+                            <div className="relative z-10 flex flex-col sm:flex-row gap-3 shrink-0">
+                                <Link
+                                    to="/resume-grader"
+                                    className="px-6 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold transition-all inline-flex items-center justify-center gap-2"
+                                >
+                                    <Target size={16} /> Check ATS Score Free
+                                </Link>
+                                <Link
+                                    to="/builder"
+                                    className="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white text-sm font-semibold transition-all inline-flex items-center justify-center gap-2"
+                                >
+                                    Open Studio <ArrowRight size={15} />
+                                </Link>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                {/* Sticky Mobile Bottom CTA Bar */}
+                <div className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 px-4 py-2.5 shadow-[0_-8px_24px_rgba(15,23,42,0.08)] flex items-center gap-2.5">
+                    <Link
+                        to="/resume-grader"
+                        className="flex-1 py-2.5 px-3 rounded-xl bg-slate-950 text-white font-semibold text-xs text-center flex items-center justify-center gap-1.5"
+                    >
+                        <Target size={14} />
+                        <span>Free ATS Score</span>
+                    </Link>
+                    <Link
+                        to="/builder"
+                        className="py-2.5 px-3.5 rounded-xl bg-indigo-600 text-white font-semibold text-xs flex items-center justify-center gap-1"
+                    >
+                        <span>Builder</span>
+                        <ArrowRight size={13} />
+                    </Link>
                 </div>
-            </section>
-            {/* Sticky Mobile Bottom CTA Bar */}
-            <div className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 px-4 py-2.5 shadow-[0_-8px_24px_rgba(15,23,42,0.08)] flex items-center gap-2.5">
-                <Link
-                    to="/resume-grader"
-                    className="flex-1 py-2.5 px-3 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-extrabold text-xs text-center flex items-center justify-center gap-1.5 shadow-md shadow-indigo-600/20"
-                >
-                    <Target size={14} />
-                    <span>Free ATS Score</span>
-                </Link>
-                <Link
-                    to="/builder"
-                    className="py-2.5 px-3.5 rounded-xl bg-slate-900 text-white font-bold text-xs flex items-center justify-center gap-1"
-                >
-                    <span>Studio</span>
-                    <ArrowRight size={13} />
-                </Link>
-            </div>
-        </main>
+            </main>
         </>
     );
 };
