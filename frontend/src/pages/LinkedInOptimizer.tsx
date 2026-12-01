@@ -141,7 +141,7 @@ const LinkedInOptimizer = () => {
                 description="Transform your resume into a recruiter-magnet LinkedIn profile. AI viral headlines, persuasive About section, and optimized skills." 
             />
 
-            <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-24">
+            <div className="max-w-[1680px] mx-auto px-4 sm:px-8 lg:px-12 pt-10 pb-24">
                 
                 {/* Header */}
                 <div className="text-center max-w-3xl mx-auto mb-10">

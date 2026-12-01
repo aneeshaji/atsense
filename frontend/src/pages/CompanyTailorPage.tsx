@@ -35,7 +35,7 @@ export const CompanyTailorPage: React.FC = () => {
                 canonical={`https://atsense.online/tailor/${preset.slug}`}
             />
 
-            <div className="relative max-w-5xl mx-auto px-4 sm:px-6 pt-12 sm:pt-20">
+            <div className="relative max-w-[1680px] mx-auto px-4 sm:px-8 lg:px-12 pt-10 sm:pt-14">
                 {/* Breadcrumb */}
                 <div className="flex items-center gap-2 text-xs font-semibold text-slate-500 mb-6">
                     <Link to="/" className="hover:text-indigo-600 transition-colors">Home</Link>

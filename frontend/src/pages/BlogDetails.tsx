@@ -131,7 +131,7 @@ const BlogDetails = () => {
 
             {/* Sticky Reading Bar */}
             <div className="bg-white/90 backdrop-blur-md border-b border-slate-100 sticky top-16 z-30 py-3 hidden md:block">
-                <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center gap-4">
+                <div className="max-w-[1680px] mx-auto px-4 sm:px-8 lg:px-12 flex justify-between items-center gap-4">
                     <Link to="/blog" className="text-slate-500 hover:text-indigo-600 transition-colors flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider shrink-0">
                         <ArrowLeft size={14} /> Career Playbook
                     </Link>
@@ -148,8 +148,8 @@ const BlogDetails = () => {
             </div>
 
             {/* Editorial Header */}
-            <div className="bg-gradient-to-b from-slate-50 to-white pt-24 md:pt-14 pb-10 border-b border-slate-100">
-                <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="bg-gradient-to-b from-slate-50 to-white pt-16 md:pt-12 pb-10 border-b border-slate-100">
+                <div className="max-w-[1680px] mx-auto px-4 sm:px-8 lg:px-12">
                     <div className="mb-5 flex flex-wrap items-center gap-3">
                         <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-[11px] font-extrabold uppercase tracking-wider border border-indigo-200/70">
                             <Tag size={12} /> {post.category || 'ATS Tips'}
@@ -219,7 +219,7 @@ const BlogDetails = () => {
             </div>
 
             {/* Article Body + Sticky Sidebar */}
-            <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+            <div className="max-w-[1680px] mx-auto px-4 sm:px-8 lg:px-12 py-12 sm:py-16">
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
                     <div className="lg:col-span-8">
                         {post.excerpt && (
@@ -310,7 +310,7 @@ const BlogDetails = () => {
             {/* Continue Reading */}
             {relatedPosts.length > 0 && (
                 <div className="bg-slate-50 py-16 border-t border-slate-100">
-                    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div className="max-w-[1680px] mx-auto px-4 sm:px-8 lg:px-12">
                         <div className="flex items-end justify-between mb-8 gap-4">
                             <div>
                                 <h2 className="text-2xl sm:text-3xl font-black text-slate-900">Continue Reading</h2>

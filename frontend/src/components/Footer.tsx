@@ -36,7 +36,7 @@ const Footer = () => {
                 <div className="absolute -bottom-40 -right-40 w-[500px] h-[500px] bg-violet-100 rounded-full blur-[120px]"></div>
             </div>
 
-            <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-8 relative z-10">
+            <div className="max-w-[1680px] mx-auto px-4 sm:px-8 lg:px-12 py-8 relative z-10">
                 {/* Newsletter Section */}
                 <div className="mb-8 p-8 sm:p-10 rounded-3xl bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 relative overflow-hidden shadow-2xl">
                     {/* Animated accent orbs */}

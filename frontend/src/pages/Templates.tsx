@@ -94,7 +94,7 @@ export default function Templates() {
                 <div className="absolute inset-0 tech-grid-dark opacity-30"></div>
             </div>
 
-            <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-24">
+            <div className="relative z-10 max-w-[1680px] mx-auto px-4 sm:px-8 lg:px-12 pt-10 pb-24">
                 
                 {/* Hero Header */}
                 <div className="text-center max-w-3xl mx-auto mb-12">

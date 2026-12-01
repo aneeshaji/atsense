@@ -37,7 +37,7 @@ const Navbar = () => {
                     ? 'bg-white/90 backdrop-blur-xl shadow-[0_1px_3px_rgba(0,0,0,0.05),0_4px_24px_rgba(0,0,0,0.04)] border-b border-slate-200/60' 
                     : 'bg-white/60 backdrop-blur-md border-b border-transparent'
             }`}>
-                <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
+                <div className="max-w-[1680px] mx-auto px-4 sm:px-8 lg:px-12">
                     <div className="flex justify-between items-center h-16">
                     
                     {/* Brand Section */}

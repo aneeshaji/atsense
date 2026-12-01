@@ -70,7 +70,7 @@ export default function ComparisonPage() {
                 canonical={`https://atsense.online/vs/${data.slug}`}
             />
 
-            <div className="max-w-5xl mx-auto px-4 sm:px-6 pt-14 sm:pt-20 space-y-12">
+            <div className="max-w-[1680px] mx-auto px-4 sm:px-8 lg:px-12 pt-10 sm:pt-14 space-y-12">
                 <div className="text-center space-y-4">
                     <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-50 border border-indigo-200 text-xs font-bold text-indigo-700 uppercase tracking-wider">
                         <ShieldCheck size={14} /> {data.priceComparison}

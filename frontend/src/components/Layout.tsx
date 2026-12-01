@@ -63,7 +63,7 @@ const Layout = () => {
 
         // Standard content pages (privacy, terms, security, guides, etc.)
         return (
-            <main className="flex-1 mt-16 container mx-auto px-4 py-8 max-w-7xl">
+            <main className="flex-1 mt-16 w-full max-w-[1680px] mx-auto px-4 sm:px-8 lg:px-12 py-8">
                 <Outlet />
             </main>
         );

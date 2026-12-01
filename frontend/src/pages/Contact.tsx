@@ -74,7 +74,7 @@ const Contact = () => {
             </div>
 
             {/* Hero Header */}
-            <section className="relative z-10 pt-16 pb-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <section className="relative z-10 pt-16 pb-20 max-w-[1680px] mx-auto px-4 sm:px-8 lg:px-12 text-center">
                 <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-400/20 text-indigo-300 font-semibold text-xs uppercase tracking-wider mb-6 backdrop-blur-md">
                     <MessageSquare className="w-3.5 h-3.5 text-cyan-400" />
                     <span>Support & Partnership Channels</span>
@@ -93,7 +93,7 @@ const Contact = () => {
             </section>
 
             {/* Split Contact Workspace */}
-            <section className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-32">
+            <section className="relative z-10 max-w-[1680px] mx-auto px-4 sm:px-8 lg:px-12 pb-32">
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
                     
                     {/* Left Channels Column */}

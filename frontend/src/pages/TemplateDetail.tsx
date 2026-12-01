@@ -152,7 +152,7 @@ export default function TemplateDetail() {
             )}
 
             {/* Breadcrumb */}
-            <div className="pt-24 pb-0 px-4 sm:px-6 max-w-5xl mx-auto">
+            <div className="pt-8 pb-0 px-4 sm:px-8 lg:px-12 max-w-[1680px] mx-auto">
                 <div className="flex items-center gap-2 text-sm text-slate-500 font-medium mb-8">
                     <Link to="/templates" className="hover:text-slate-900 flex items-center gap-1"><ArrowLeft size={14} /> Templates</Link>
                     <ChevronRight size={13} className="text-slate-300" />
@@ -161,7 +161,7 @@ export default function TemplateDetail() {
             </div>
 
             {/* Hero */}
-            <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+            <div className="max-w-[1680px] mx-auto px-4 sm:px-8 lg:px-12 pb-16">
                 <div className="grid md:grid-cols-2 gap-16 items-start">
                     {/* Preview Card */}
                     <div className="sticky top-28">

@@ -600,7 +600,7 @@ const Landing = () => {
                     <div className="absolute top-1/3 -right-24 w-[480px] h-[480px] bg-cyan-500/20 rounded-full blur-[140px] animate-float-slow pointer-events-none" />
                     <div className="absolute -bottom-32 left-1/3 w-[420px] h-[420px] bg-violet-600/25 rounded-full blur-[130px] animate-float pointer-events-none" />
 
-                    <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                    <div className="max-w-[1680px] mx-auto px-4 sm:px-8 lg:px-12 relative z-10">
                         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-12 items-center">
                             {/* Hero Left */}
                             <div className="lg:col-span-6 space-y-6 text-center lg:text-left animate-fade-in-up">
@@ -691,7 +691,7 @@ const Landing = () => {
 
                 {/* ANIMATED STATS + FULL-BLEED INFINITE MARQUEE */}
                 <section className="py-10 bg-white border-b border-slate-100 w-full">
-                    <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
+                    <div className="max-w-[1680px] mx-auto px-4 sm:px-8 lg:px-12">
                         <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center md:divide-x divide-slate-100 mb-10">
                             <div>
                                 <div className="text-3xl sm:text-4xl font-black text-indigo-600 tabular-nums">
@@ -739,7 +739,7 @@ const Landing = () => {
 
                 {/* ANIMATED 6-TOOL BENTO STUDIO */}
                 <section className="py-20 sm:py-24 bg-slate-50/70 relative w-full">
-                    <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
+                    <div className="max-w-[1680px] mx-auto px-4 sm:px-8 lg:px-12">
                         <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
                             <div>
                                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 border border-indigo-200/80 text-indigo-700 text-xs font-extrabold uppercase tracking-wider mb-3">
@@ -847,7 +847,7 @@ const Landing = () => {
 
                 {/* INTERACTIVE STAR BULLET MORPH */}
                 <section className="py-20 bg-white w-full">
-                    <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
+                    <div className="max-w-[1680px] mx-auto px-4 sm:px-8 lg:px-12">
                         <Reveal>
                             <InteractiveDiffShowcase />
                         </Reveal>
@@ -856,7 +856,7 @@ const Landing = () => {
 
                 {/* CANDIDATE STORIES + LATEST BLOG GUIDES */}
                 <section className="py-20 bg-slate-50/70 border-t border-slate-100 w-full">
-                    <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 space-y-20">
+                    <div className="max-w-[1680px] mx-auto px-4 sm:px-8 lg:px-12 space-y-20">
                         <div>
                             <Reveal className="text-center max-w-2xl mx-auto mb-12">
                                 <span className="text-indigo-600 font-extrabold text-xs uppercase tracking-widest">Real Outcomes</span>
@@ -964,7 +964,7 @@ const Landing = () => {
 
                 {/* FAQ ACCORDION (Full-Width 2-Column) */}
                 <section className="py-20 bg-white border-t border-slate-100 w-full">
-                    <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
+                    <div className="max-w-[1680px] mx-auto px-4 sm:px-8 lg:px-12">
                         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
                             <Reveal className="lg:col-span-4">
                                 <span className="text-indigo-600 font-extrabold text-xs uppercase tracking-widest">FAQ</span>
@@ -986,7 +986,7 @@ const Landing = () => {
                 <section className="relative py-20 bg-[#060919] text-white overflow-hidden w-full">
                     <div className="absolute -left-24 top-0 w-96 h-96 bg-indigo-600/25 rounded-full blur-[130px] animate-aura pointer-events-none" />
                     <div className="absolute -right-24 bottom-0 w-96 h-96 bg-cyan-500/20 rounded-full blur-[130px] animate-float-slow pointer-events-none" />
-                    <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10 space-y-6">
+                    <div className="max-w-[1680px] mx-auto px-4 sm:px-8 lg:px-12 text-center relative z-10 space-y-6">
                         <Reveal>
                             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-pill text-xs font-bold text-cyan-200 mb-4">
                                 <Zap size={13} className="text-yellow-300" /> Free · Instant · All Tools Unlocked

@@ -20,7 +20,7 @@ const About = () => {
             </div>
 
             {/* Hero Section */}
-            <section className="relative z-10 pt-20 pb-32 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <section className="relative z-10 pt-20 pb-32 max-w-[1680px] mx-auto px-4 sm:px-8 lg:px-12 text-center">
                 <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-400/20 text-indigo-300 font-semibold text-xs uppercase tracking-wider mb-6 backdrop-blur-md">
                     <Sparkles className="w-3.5 h-3.5 text-cyan-400" />
                     <span>The ATSense Manifesto</span>
@@ -54,7 +54,7 @@ const About = () => {
             </section>
 
             {/* Mission Section */}
-            <section className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 border-t border-slate-800/80">
+            <section className="relative z-10 max-w-[1680px] mx-auto px-4 sm:px-8 lg:px-12 py-20 border-t border-slate-800/80">
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
                     <div>
                         <div className="inline-block px-3 py-1 bg-indigo-500/10 border border-indigo-400/20 text-indigo-300 rounded-full text-[11px] font-extrabold uppercase tracking-wider mb-4">
@@ -115,7 +115,7 @@ const About = () => {
             </section>
 
             {/* Bottom Call to Action */}
-            <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 relative z-10">
+            <section className="max-w-[1680px] mx-auto px-4 sm:px-8 lg:px-12 py-20 relative z-10">
                 <div className="bg-gradient-to-br from-indigo-950 via-slate-950 to-slate-900 border border-indigo-500/30 rounded-3xl p-10 sm:p-16 text-center text-white relative overflow-hidden shadow-2xl">
                     <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-500/15 blur-[120px] rounded-full pointer-events-none"></div>
 

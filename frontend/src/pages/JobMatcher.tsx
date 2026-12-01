@@ -116,7 +116,7 @@ function JobMatcher() {
                 description="Compare your resume against any job description. Instant keyword gap analysis, semantic match score, and tailored recommendations." 
             />
 
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-24">
+            <div className="max-w-[1680px] mx-auto px-4 sm:px-8 lg:px-12 pt-10 pb-24">
                 
                 {/* Header */}
                 <div className="text-center max-w-3xl mx-auto mb-10">
