@@ -1,7 +1,7 @@
 import { Link, useLocation } from 'react-router-dom';
 import { useState, useEffect } from 'react';
 import { Menu, X, LayoutDashboard, FileText, Briefcase, Linkedin, LayoutTemplate, Sparkles, ChevronRight, MessageSquare } from 'lucide-react';
-import Logo from './Logo';
+import { BrandLogo } from './Logo';
 
 const Navbar = () => {
     const location = useLocation();
@@ -42,13 +42,8 @@ const Navbar = () => {
                     
                     {/* Brand Section */}
                     <div className="flex items-center shrink-0">
-                        <Link to="/" className="flex items-center gap-2.5 group">
-                            <Logo className="w-9 h-9" />
-                            <div className="flex items-center gap-1.5">
-                                <span className="font-extrabold text-xl tracking-tight leading-none text-slate-900 group-hover:text-indigo-600 transition-colors duration-200">
-                                    <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-violet-600">AT</span>Sense
-                                </span>
-                            </div>
+                        <Link to="/" className="group inline-flex items-center">
+                            <BrandLogo size="md" />
                         </Link>
                     </div>
 

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Send, CheckCircle2, Sparkles } from 'lucide-react';
-import Logo from './Logo';
+import { BrandLogo } from './Logo';
 import { sendInquiry } from '../services/contact';
 
 const Footer = () => {
@@ -96,11 +96,8 @@ const Footer = () => {
                 <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-8 mb-8">
                     {/* Brand Section */}
                     <div className="col-span-2 lg:col-span-2">
-                        <Link to="/" className="flex items-center gap-2.5 mb-6 group">
-                            <Logo className="w-9 h-9" />
-                            <span className="font-extrabold text-xl tracking-tight leading-none text-slate-900 group-hover:text-indigo-600 transition-colors duration-200">
-                                <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-violet-600">AT</span>Sense
-                            </span>
+                        <Link to="/" className="inline-flex items-center mb-6 group">
+                            <BrandLogo size="md" />
                         </Link>
 
                         <p className="text-gray-600 leading-relaxed max-w-sm mb-8 font-medium">

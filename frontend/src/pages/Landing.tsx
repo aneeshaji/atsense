@@ -1,17 +1,17 @@
 import { Link, useNavigate } from 'react-router-dom';
 import { 
-    CheckCircle, Zap, Star, Brain, Search, FileText, Upload, Briefcase, 
+    CheckCircle, Zap, Star, Brain, FileText, Upload, 
     Activity, Target, ChevronRight, ChevronDown, Sparkles, ShieldCheck, 
-    ArrowRight, Cpu, Layers, TrendingUp, RefreshCw, Check, X, ArrowUpRight, 
-    Lock, FileCheck, Sliders, Play, Award
+    ArrowRight, Cpu, Layers, RefreshCw, Check, X, ArrowUpRight, 
+    Lock, FileCheck, Linkedin, MessageSquare, Briefcase, Clock
 } from 'lucide-react';
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import SEO from '../components/SEO';
 import api from '../services/api';
 import { useToast } from '../context/ToastContext';
 import { trackEvent, ANALYTICS_EVENTS } from '../services/analytics';
-import Logo from '../components/Logo';
 import ExitIntentPopup from '../components/ExitIntentPopup';
+import { estimateReadMinutes, formatBlogDate, getBlogCoverImage, getFallbackBlogImage } from '../utils/blogUtils';
 
 // Smooth Scroll Reveal Component
 const FadeInSection = ({ children, delay = 0, className = "" }: { children: React.ReactNode, delay?: number, className?: string }) => {
@@ -354,14 +354,9 @@ const InteractiveHeroSimulator = () => {
             </div>
 
             {/* Floating Live Badges */}
-            <div className="hidden sm:flex absolute -top-4 -right-4 bg-white text-slate-900 px-4 py-2 rounded-2xl shadow-xl items-center gap-2 text-xs font-black border border-slate-200">
-                <ShieldCheck size={16} className="text-emerald-500" />
-                <span>Workday & Taleo Verified</span>
-            </div>
-
-            <div className="hidden sm:flex absolute -bottom-4 -left-4 bg-gradient-to-r from-indigo-600 to-purple-600 text-white px-4 py-2 rounded-2xl shadow-xl items-center gap-2 text-xs font-black">
-                <Zap size={16} className="text-yellow-300 fill-current" />
-                <span>+340% Callback Rate</span>
+            <div className="hidden sm:flex absolute -top-3.5 right-6 bg-white text-slate-900 px-3.5 py-1.5 rounded-full shadow-lg items-center gap-1.5 text-[11px] font-extrabold border border-slate-200">
+                <ShieldCheck size={14} className="text-emerald-500" />
+                <span>Workday · Naukri · Greenhouse Ready</span>
             </div>
         </div>
     );
@@ -525,6 +520,15 @@ const Landing = () => {
     const fileInputRef = useRef<HTMLInputElement>(null);
     const [importing, setImporting] = useState(false);
     const [dragActive, setDragActive] = useState(false);
+    const [recentPosts, setRecentPosts] = useState<any[]>([]);
+
+    useEffect(() => {
+        api.get('/posts')
+            .then(res => {
+                if (Array.isArray(res.data)) setRecentPosts(res.data.slice(0, 3));
+            })
+            .catch(() => {});
+    }, []);
 
     const doUpload = useCallback(async (file: File) => {
         const formData = new FormData();
@@ -613,7 +617,7 @@ const Landing = () => {
     };
 
     const companyLogos = [
-        "Google", "Amazon", "Microsoft", "Meta", "Stripe", "Spotify", "Netflix", "Uber"
+        "Google", "Amazon", "Microsoft", "TCS", "Zoho", "Infosys", "Stripe", "Atlassian"
     ];
 
     return (
@@ -665,25 +669,25 @@ const Landing = () => {
                                     <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75"></span>
                                     <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
                                 </span>
-                                <span>ATSense 3.0 · Free AI Resume &amp; ATS Suite</span>
+                                <span>100% Free &amp; Open Access · Updated for 2026</span>
                             </FadeInSection>
 
                             {/* Main Headline */}
                             <FadeInSection delay={100}>
                                 <h1 className="text-4xl sm:text-5xl lg:text-[3.35rem] font-black leading-[1.08] tracking-tight text-slate-900">
-                                    Stop Getting{' '}
+                                    Beat Hiring Bots.{' '}
                                     <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 via-violet-600 to-purple-600">
-                                        Rejected by Bots.
+                                        Land 3x More
                                     </span>
                                     <br />
-                                    <span className="text-slate-700">Land More Interviews.</span>
+                                    <span className="text-slate-700">Interviews Faster.</span>
                                 </h1>
                             </FadeInSection>
 
                             {/* Subtitle */}
                             <FadeInSection delay={200}>
                                 <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl mx-auto lg:mx-0">
-                                    75% of resumes are filtered out by Workday, Taleo &amp; Greenhouse before a recruiter ever sees them. Upload yours to audit, match keywords, and tailor in seconds.
+                                    75% of resumes are filtered out by Naukri, Workday, Taleo &amp; Greenhouse before a recruiter ever reads them. Audit your CV, match job keywords, and tailor in seconds—completely free.
                                 </p>
                             </FadeInSection>
 
@@ -805,10 +809,116 @@ const Landing = () => {
                         </div>
                         <div className="pt-4 md:pt-0">
                             <div className="text-2xl sm:text-3xl font-black text-amber-600 tabular-nums">
-                                $32,000
+                                &lt; 15s
                             </div>
-                            <p className="text-xs sm:text-sm text-slate-500 mt-1 font-semibold">Avg. Salary Bump</p>
+                            <p className="text-xs sm:text-sm text-slate-500 mt-1 font-semibold">Instant ATS Score</p>
                         </div>
+                    </div>
+                </div>
+            </section>
+
+            {/* ALL 6 FREE AI CAREER TOOLS SHOWCASE */}
+            <section className="py-16 md:py-22 bg-white border-b border-slate-200/80">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <FadeInSection className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+                        <div>
+                            <span className="text-emerald-700 font-extrabold text-xs uppercase tracking-[0.2em] bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200">
+                                100% Free &amp; Unlocked Toolkit
+                            </span>
+                            <h2 className="text-3xl md:text-4xl font-black text-slate-900 mt-3 tracking-tight">
+                                Every AI Tool You Need to Get Hired
+                            </h2>
+                            <p className="text-slate-600 mt-2 max-w-2xl text-sm sm:text-base">
+                                No paywalls, no hidden unlocks, no watermarks. Use every feature free from first draft to final interview.
+                            </p>
+                        </div>
+                        <Link
+                            to="/templates"
+                            className="inline-flex items-center gap-1.5 text-sm font-extrabold text-indigo-600 hover:text-indigo-800 shrink-0"
+                        >
+                            Browse ATS Templates <ArrowRight size={16} />
+                        </Link>
+                    </FadeInSection>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                        {[
+                            {
+                                to: '/resume-grader',
+                                title: 'ATS Resume Grader',
+                                desc: 'Instant 100-point diagnostic score checking parsing accuracy, formatting traps, and section hierarchy.',
+                                icon: <Target size={22} />,
+                                color: 'bg-indigo-50 text-indigo-600 border-indigo-100',
+                                badge: 'Most Popular',
+                            },
+                            {
+                                to: '/builder',
+                                title: 'AI Resume Builder',
+                                desc: 'Build crisp single-column resumes with live preview, AI summary generation, and STAR bullet rewrites.',
+                                icon: <FileCheck size={22} />,
+                                color: 'bg-violet-50 text-violet-600 border-violet-100',
+                                badge: 'Clean PDF Export',
+                            },
+                            {
+                                to: '/job-matcher',
+                                title: 'Smart Job Matcher',
+                                desc: 'Compare your resume side-by-side against any job description to spot and fix missing keywords.',
+                                icon: <Briefcase size={22} />,
+                                color: 'bg-sky-50 text-sky-600 border-sky-100',
+                                badge: 'JD Gap Scan',
+                            },
+                            {
+                                to: '/cover-letters',
+                                title: 'AI Cover Letter Generator',
+                                desc: 'Generate concise, tailored 3-paragraph cover letters calibrated to the company and role in seconds.',
+                                icon: <FileText size={22} />,
+                                color: 'bg-emerald-50 text-emerald-600 border-emerald-100',
+                                badge: 'Instant Copy',
+                            },
+                            {
+                                to: '/linkedin-optimizer',
+                                title: 'LinkedIn Optimizer',
+                                desc: 'Turn your resume into recruiter-magnet headlines, About summaries, and top pinned search keywords.',
+                                icon: <Linkedin size={22} />,
+                                color: 'bg-blue-50 text-blue-600 border-blue-100',
+                                badge: 'More InMails',
+                            },
+                            {
+                                to: '/interview-prep',
+                                title: 'AI Interview Simulator',
+                                desc: 'Practice role-specific technical and behavioral questions with instant scoring and STAR sample answers.',
+                                icon: <MessageSquare size={22} />,
+                                color: 'bg-amber-50 text-amber-600 border-amber-100',
+                                badge: 'Live Practice',
+                            },
+                        ].map((tool, idx) => (
+                            <FadeInSection key={tool.to} delay={idx * 60}>
+                                <Link
+                                    to={tool.to}
+                                    className="group p-6 rounded-2xl bg-slate-50/70 hover:bg-white border border-slate-200/80 hover:border-indigo-300 hover:shadow-xl hover:shadow-indigo-100/50 transition-all duration-200 flex flex-col justify-between h-full"
+                                >
+                                    <div>
+                                        <div className="flex items-center justify-between mb-4">
+                                            <div className={`w-11 h-11 rounded-xl border flex items-center justify-center ${tool.color} group-hover:scale-105 transition-transform`}>
+                                                {tool.icon}
+                                            </div>
+                                            <span className="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-white border border-slate-200 text-slate-600">
+                                                {tool.badge}
+                                            </span>
+                                        </div>
+                                        <h3 className="text-lg font-black text-slate-900 mb-2 group-hover:text-indigo-600 transition-colors">
+                                            {tool.title}
+                                        </h3>
+                                        <p className="text-sm text-slate-600 leading-relaxed">
+                                            {tool.desc}
+                                        </p>
+                                    </div>
+                                    <div className="mt-5 pt-4 border-t border-slate-200/60 flex items-center justify-between text-xs font-extrabold text-indigo-600">
+                                        <span>Open Free Tool</span>
+                                        <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
+                                    </div>
+                                </Link>
+                            </FadeInSection>
+                        ))}
                     </div>
                 </div>
             </section>
@@ -1164,25 +1274,25 @@ const Landing = () => {
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
                         {[
                             {
-                                quote: "I applied to 60+ jobs over 4 months with zero responses. After running my resume through ATSense and adopting the suggested keyword density, I got 4 interview requests in two weeks.",
-                                name: "Marcus Chen",
-                                role: "Senior Cloud Engineer",
+                                quote: "I applied to 60+ roles on Naukri and LinkedIn with barely any callbacks. After matching missing backend keywords with ATSense, my shortlist rate completely turned around.",
+                                name: "Arjun Menon",
+                                role: "Senior Backend Engineer · Bengaluru",
                                 company: "Hired at Amazon",
-                                score: "Score jumped from 51% to 96%"
+                                score: "Score jumped 51% → 96%"
                             },
                             {
-                                quote: "The STAR achievement enhancer is like having a $500 executive resume writer in your browser. It rewrote my dull bullet points into quantified accomplishments that recruiters actually loved.",
-                                name: "Elena Rostova",
-                                role: "Lead Product Designer",
-                                company: "Hired at Stripe",
-                                score: "3 Job Offers Received"
+                                quote: "The STAR achievement rewriter helped me turn plain internship tasks into crisp quantified metrics—and the Interview Simulator prepped me for every behavioral round.",
+                                name: "Priya Nair",
+                                role: "Product Analyst · Kochi",
+                                company: "Hired at Zoho",
+                                score: "3 Offers Received"
                             },
                             {
-                                quote: "I had no idea my fancy Canva two-column resume was completely unreadable by Workday. ATSense cleaned up the structure and I finally cleared the automated screening gates.",
+                                quote: "My Canva two-column CV looked great visually but failed Workday text extraction completely. Switching to an ATSense single-column layout got me instant recruiter calls.",
                                 name: "David Adebayo",
-                                role: "Fullstack Developer",
-                                company: "Hired at Spotify",
-                                score: "+$32k Salary Increase"
+                                role: "Fullstack Developer · Remote",
+                                company: "Hired at Stripe",
+                                score: "Passed Workday & Greenhouse"
                             }
                         ].map((t, i) => (
                             <FadeInSection key={i} delay={i * 150}>
@@ -1248,42 +1358,87 @@ const Landing = () => {
                 </div>
             </section>
 
-            {/* DETAILED CAREER & SEO GUIDES */}
+            {/* LATEST CAREER PLAYBOOK GUIDES (BLOG FUNNEL) */}
             <section className="py-20 bg-white border-t border-slate-200/80">
-                <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <div className="text-center mb-14">
-                        <h2 className="text-3xl md:text-4xl font-black text-slate-900 tracking-tight">
-                            Modern Resume Architecture in 2026
-                        </h2>
-                        <p className="text-slate-600 mt-3 text-base">Expert insights from professional recruiters and algorithmic screening specialists.</p>
-                    </div>
-
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                        <div className="bg-slate-50 p-8 rounded-3xl border border-slate-200 space-y-4">
-                            <h3 className="text-xl font-black text-slate-900">Mastering Algorithmic ATS Optimization</h3>
-                            <p className="text-slate-600 text-sm leading-relaxed font-normal">
-                                In the current hiring market, your resume isn't just a document; it's a data packet designed to be parsed by sophisticated machine algorithms. Effective optimization requires strategic alignment of your career achievements with target position requirements.
-                            </p>
-                            <p className="text-slate-600 text-sm leading-relaxed font-normal">
-                                Always cross-reference job postings for recurring competencies. Weave high-priority keywords naturally into your experience using the STAR framework rather than generic keyword stuffing, which is easily flagged by contemporary semantic parsers.
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+                        <div>
+                            <span className="text-indigo-600 font-extrabold text-xs uppercase tracking-[0.2em] bg-indigo-50 px-3 py-1 rounded-full border border-indigo-100">
+                                2026 Career Playbook
+                            </span>
+                            <h2 className="text-3xl md:text-4xl font-black text-slate-900 mt-3 tracking-tight">
+                                Latest ATS &amp; Interview Guides
+                            </h2>
+                            <p className="text-slate-600 mt-2 text-sm sm:text-base">
+                                Proven tactics for passing Naukri, Workday, and Greenhouse filters.
                             </p>
                         </div>
+                        <Link
+                            to="/blog"
+                            className="inline-flex items-center gap-1.5 text-sm font-extrabold text-indigo-600 hover:text-indigo-800 shrink-0"
+                        >
+                            Read All Playbooks <ArrowRight size={16} />
+                        </Link>
+                    </div>
 
-                        <div className="bg-slate-50 p-8 rounded-3xl border border-slate-200 space-y-4">
-                            <h3 className="text-xl font-black text-slate-900">Generative AI & Recruiter Discovery (GEO)</h3>
-                            <p className="text-slate-600 text-sm leading-relaxed font-normal">
-                                Modern talent teams now deploy AI sourcing agents to discover candidates directly from talent databases. Adhering to single-column, standard-compliant formatting ensures that your certifications and skill matrices are accurately indexed for high-value executive searches.
-                            </p>
-                            <p className="text-slate-600 text-sm leading-relaxed font-normal">
-                                Stick to universal system typefaces like Inter, Arial, or Calibri with standard header labels. This ensures instant readability across both automated machine filters and human hiring managers.
-                            </p>
+                    {recentPosts.length > 0 ? (
+                        <div className="grid grid-cols-1 md:grid-cols-3 gap-7">
+                            {recentPosts.map((post, idx) => (
+                                <Link
+                                    key={post.id || post.slug}
+                                    to={`/blog/${post.slug || post.id}`}
+                                    className="group bg-white rounded-3xl border border-slate-200/80 overflow-hidden shadow-sm hover:shadow-xl hover:border-indigo-300 hover:-translate-y-1 transition-all duration-300 flex flex-col h-full"
+                                >
+                                    <div className="h-44 overflow-hidden bg-slate-100 relative">
+                                        <img
+                                            src={getBlogCoverImage(post, idx)}
+                                            alt={post.title}
+                                            loading="lazy"
+                                            onError={(e) => {
+                                                const img = e.currentTarget;
+                                                if (img.dataset.fallbackApplied) return;
+                                                img.dataset.fallbackApplied = '1';
+                                                img.src = getFallbackBlogImage(idx);
+                                            }}
+                                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                        />
+                                        <span className="absolute top-3.5 left-3.5 bg-white/95 px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider text-slate-800 shadow-sm">
+                                            {post.category || 'ATS Tips'}
+                                        </span>
+                                    </div>
+                                    <div className="p-6 flex flex-col flex-1">
+                                        <div className="flex items-center gap-2 text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2.5">
+                                            <span>{formatBlogDate(post.created_at)}</span>
+                                            <span>·</span>
+                                            <span className="inline-flex items-center gap-1"><Clock size={11} /> {estimateReadMinutes(post.content)} min read</span>
+                                        </div>
+                                        <h3 className="text-lg font-black text-slate-900 mb-2 group-hover:text-indigo-600 transition-colors leading-snug line-clamp-2">
+                                            {post.title}
+                                        </h3>
+                                        <p className="text-slate-600 text-sm line-clamp-2 mb-5 flex-1">{post.excerpt}</p>
+                                        <div className="flex items-center gap-1.5 text-indigo-600 font-extrabold text-xs mt-auto">
+                                            Read Full Guide <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
+                                        </div>
+                                    </div>
+                                </Link>
+                            ))}
                         </div>
-                    </div>
-
-                    <div className="mt-12 text-center text-xs text-slate-400">
-                        <p className="font-semibold uppercase tracking-wider">Published by ATSense Editorial & Career Intelligence Team</p>
-                        <p className="mt-1">Last audited for hiring software compliance • 2026 Edition</p>
-                    </div>
+                    ) : (
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                            <div className="bg-slate-50 p-8 rounded-3xl border border-slate-200 space-y-3">
+                                <h3 className="text-xl font-black text-slate-900">Mastering Algorithmic ATS Optimization</h3>
+                                <p className="text-slate-600 text-sm leading-relaxed">
+                                    Cross-reference job postings for recurring competencies and weave keywords naturally into quantified STAR bullets inside a clean single-column layout.
+                                </p>
+                            </div>
+                            <div className="bg-slate-50 p-8 rounded-3xl border border-slate-200 space-y-3">
+                                <h3 className="text-xl font-black text-slate-900">Recruiter Discovery &amp; Clean Parsing</h3>
+                                <p className="text-slate-600 text-sm leading-relaxed">
+                                    Universal typography and standard headings ensure instant machine readability across Workday, Naukri RMS, Greenhouse, and Taleo.
+                                </p>
+                            </div>
+                        </div>
+                    )}
                 </div>
             </section>
 
