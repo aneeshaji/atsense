@@ -34,9 +34,10 @@ class SendDripEmailsCommand extends Command
         }
 
         $now = Carbon::now();
+        $istTime = $now->copy()->setTimezone('Asia/Kolkata')->format('Y-m-d H:i:s');
         $newsletterMode = SiteSetting::where('setting_key', 'newsletter_mode')->value('setting_value') ?: 'both';
         $includeNewsletter = in_array($newsletterMode, ['drip', 'both'], true);
-        $this->info("Starting Drip Sequence at {$now->toDateTimeString()} (Dry Run: " . ($dryRun ? 'YES' : 'NO') . ", Newsletter Drip: " . ($includeNewsletter ? 'ON' : 'OFF') . ")");
+        $this->info("Starting Drip Sequence at {$istTime} IST ({$now->toDateTimeString()} UTC) (Dry Run: " . ($dryRun ? 'YES' : 'NO') . ", Newsletter Drip: " . ($includeNewsletter ? 'ON' : 'OFF') . ")");
 
         // Step 1: Day 2 (48h+ after lead capture, no upper bound so stuck leads are never skipped)
         $day2Query = ResumeLead::whereNotNull('welcome_email_sent_at')

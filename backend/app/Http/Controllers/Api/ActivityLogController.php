@@ -69,7 +69,7 @@ class ActivityLogController extends Controller
 
     /**
      * GET /admin/cron-logs
-     * Returns the tail of storage/logs/drip-cron.log so admins can inspect cron output in the panel.
+     * Returns the latest runs from storage/logs/drip-cron.log with the newest run at the top.
      */
     public function cronLogs()
     {
@@ -83,15 +83,33 @@ class ActivityLogController extends Controller
             ]);
         }
 
-        $lines = @file($logPath, FILE_IGNORE_NEW_LINES) ?: [];
-        $tail = array_slice($lines, -150);
+        $raw = @file_get_contents($logPath) ?: '';
+        $lines = preg_split("/\r\n|\n|\r/", trim($raw));
+        $tailLines = array_slice($lines, -250);
+
+        // Group into individual runs so newest run appears at the top while keeping lines in order inside each run
+        $runs = [];
+        $currentRun = [];
+        foreach ($tailLines as $line) {
+            if (str_starts_with($line, 'Starting Drip Sequence') && !empty($currentRun)) {
+                $runs[] = implode("\n", $currentRun);
+                $currentRun = [$line];
+            } else {
+                $currentRun[] = $line;
+            }
+        }
+        if (!empty($currentRun)) {
+            $runs[] = implode("\n", $currentRun);
+        }
+
+        $orderedContent = implode("\n" . str_repeat('─', 48) . "\n", array_reverse($runs));
 
         return response()->json([
             'exists' => true,
             'path' => 'storage/logs/drip-cron.log',
             'updated_at' => date('c', filemtime($logPath)),
             'total_lines' => count($lines),
-            'content' => implode("\n", $tail),
+            'content' => $orderedContent,
         ]);
     }
 }
