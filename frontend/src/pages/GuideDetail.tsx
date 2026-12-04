@@ -126,7 +126,7 @@ export default function GuideDetail() {
         return (
             <div className="min-h-screen bg-white pt-32 text-center">
                 <h1 className="text-2xl font-bold text-slate-900 mb-4">Guide not found</h1>
-                <Link to="/blog" className="text-indigo-600 font-semibold hover:underline">← Back to Resources</Link>
+                <Link to="/blogs" className="text-indigo-600 font-semibold hover:underline">← Back to Resources</Link>
             </div>
         );
     }
@@ -138,7 +138,7 @@ export default function GuideDetail() {
         "description": guide.description,
         "author": { "@type": "Organization", "name": "ATSense" },
         "publisher": { "@type": "Organization", "name": "ATSense", "url": "https://atsense.online" },
-        "url": `https://atsense.online/blog/${slug}`,
+        "url": `https://atsense.online/blogs/${slug}`,
     };
 
     return (
@@ -147,7 +147,7 @@ export default function GuideDetail() {
                 title={guide.title}
                 description={guide.description}
                 keywords={guide.keywords}
-                url={`https://atsense.online/blog/${slug}`}
+                url={`https://atsense.online/blogs/${slug}`}
                 type="article"
                 schemas={[articleSchema]}
             />
@@ -155,7 +155,7 @@ export default function GuideDetail() {
             {/* Article Header */}
             <div className="pt-24 pb-12 border-b border-slate-100 bg-slate-50/50">
                 <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <Link to="/blog" className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-500 hover:text-slate-900 mb-8 transition-colors">
+                    <Link to="/blogs" className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-500 hover:text-slate-900 mb-8 transition-colors">
                         <ArrowLeft size={14} /> Back to Resources
                     </Link>
                     <div className="flex items-center gap-3 mb-5">
@@ -204,7 +204,7 @@ export default function GuideDetail() {
 
                 {/* Back link */}
                 <div className="mt-10 pt-8 border-t border-slate-100">
-                    <Link to="/blog" className="inline-flex items-center gap-2 text-slate-500 hover:text-slate-900 font-semibold text-sm transition-colors">
+                    <Link to="/blogs" className="inline-flex items-center gap-2 text-slate-500 hover:text-slate-900 font-semibold text-sm transition-colors">
                         <ArrowLeft size={14} /> All Resources
                     </Link>
                 </div>

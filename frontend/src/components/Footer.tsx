@@ -147,7 +147,7 @@ const Footer = () => {
                         <h3 className="font-black text-gray-900 mb-6 text-sm uppercase tracking-wider underline decoration-indigo-200 decoration-2 underline-offset-4">Company &amp; Legal</h3>
                         <ul className="space-y-3 text-sm text-gray-600 font-medium">
                             <li><Link to="/about" className="hover:text-indigo-600 transition-all hover:translate-x-1 inline-block">About Us</Link></li>
-                            <li><Link to="/blog" className="hover:text-indigo-600 transition-all hover:translate-x-1 inline-block">Blog &amp; Insights</Link></li>
+                            <li><Link to="/blogs" className="hover:text-indigo-600 transition-all hover:translate-x-1 inline-block">Blogs &amp; Insights</Link></li>
                             <li><Link to="/contact" className="hover:text-indigo-600 transition-all hover:translate-x-1 inline-block">Contact</Link></li>
                             <li><Link to="/privacy" className="hover:text-indigo-600 transition-all hover:translate-x-1 inline-block">Privacy Policy</Link></li>
                             <li><Link to="/terms" className="hover:text-indigo-600 transition-all hover:translate-x-1 inline-block">Terms of Service</Link></li>

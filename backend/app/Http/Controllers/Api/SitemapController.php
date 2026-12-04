@@ -23,7 +23,7 @@ class SitemapController extends Controller
             ['loc' => $baseUrl . '/linkedin-optimizer', 'changefreq' => 'weekly', 'priority' => '0.8'],
             ['loc' => $baseUrl . '/cover-letters', 'changefreq' => 'weekly', 'priority' => '0.8'],
             ['loc' => $baseUrl . '/templates', 'changefreq' => 'weekly', 'priority' => '0.8'],
-            ['loc' => $baseUrl . '/blog', 'changefreq' => 'daily', 'priority' => '0.7'],
+            ['loc' => $baseUrl . '/blogs', 'changefreq' => 'daily', 'priority' => '0.7'],
             ['loc' => $baseUrl . '/about', 'changefreq' => 'monthly', 'priority' => '0.5'],
             ['loc' => $baseUrl . '/contact', 'changefreq' => 'monthly', 'priority' => '0.5'],
         ];
@@ -54,7 +54,7 @@ class SitemapController extends Controller
         $posts = Post::where('is_published', true)->orderBy('updated_at', 'desc')->get();
         foreach ($posts as $post) {
             $urls[] = [
-                'loc' => $baseUrl . '/blog/' . ($post->slug ?? $post->id),
+                'loc' => $baseUrl . '/blogs/' . ($post->slug ?? $post->id),
                 'lastmod' => $post->updated_at->toAtomString(),
                 'changefreq' => 'monthly',
                 'priority' => '0.6'

@@ -101,7 +101,7 @@ const Blog = () => {
     const renderPostCard = (post: any, idx: number) => (
         <Link
             key={post.id || post.slug}
-            to={`/blog/${post.slug || post.id}`}
+            to={`/blogs/${post.slug || post.id}`}
             className="group flex flex-col bg-white border border-slate-200/80 rounded-3xl overflow-hidden hover:border-indigo-300 hover:shadow-xl hover:shadow-indigo-100/60 transition-all duration-300 hover:-translate-y-1 h-full"
         >
             <div className="h-44 bg-slate-100 flex items-center justify-center relative overflow-hidden shrink-0 border-b border-slate-100">
@@ -154,7 +154,7 @@ const Blog = () => {
                 title="Career & ATS Playbook — Resume Tips, Naukri/Workday Guides & Interview Prep"
                 description="Actionable guides on beating ATS filters, Naukri & LinkedIn optimization, cover letter formulas, and interview prep. Updated for 2026."
                 keywords="resume tips 2026, how to beat ats, naukri ats resume, linkedin optimization, interview prep"
-                url="https://atsense.online/blog"
+                url="https://atsense.online/blogs"
                 schemas={[faqSchema]}
             />
 
@@ -270,7 +270,7 @@ const Blog = () => {
                         {/* Featured Spotlight Article */}
                         {spotlightPost && (
                             <Link
-                                to={`/blog/${spotlightPost.slug || spotlightPost.id}`}
+                                to={`/blogs/${spotlightPost.slug || spotlightPost.id}`}
                                 className="group mb-12 grid grid-cols-1 lg:grid-cols-12 bg-white border border-slate-200/90 rounded-3xl overflow-hidden shadow-sm hover:shadow-2xl hover:shadow-indigo-100/60 hover:border-indigo-300 transition-all duration-300"
                             >
                                 <div className="lg:col-span-6 h-64 lg:h-auto min-h-[280px] bg-slate-100 relative overflow-hidden">

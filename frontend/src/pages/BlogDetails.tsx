@@ -55,7 +55,7 @@ const BlogDetails = () => {
         return () => window.removeEventListener('scroll', onScroll);
     }, []);
 
-    const shareUrl = typeof window !== 'undefined' ? window.location.href : 'https://atsense.online/blog';
+    const shareUrl = typeof window !== 'undefined' ? window.location.href : 'https://atsense.online/blogs';
     const shareTitle = post?.title || 'ATSense Career Guide';
 
     const handleCopyLink = async () => {
@@ -101,7 +101,7 @@ const BlogDetails = () => {
                     </div>
                     <h1 className="text-2xl font-black text-slate-900 mb-3">Article not found</h1>
                     <p className="text-sm text-slate-500 mb-6">This guide may have been moved or updated by our editorial team.</p>
-                    <Link to="/blog" className="inline-flex items-center gap-2 px-5 py-3 bg-indigo-600 text-white rounded-xl text-xs font-extrabold uppercase tracking-wider hover:bg-indigo-700 transition-all">
+                    <Link to="/blogs" className="inline-flex items-center gap-2 px-5 py-3 bg-indigo-600 text-white rounded-xl text-xs font-extrabold uppercase tracking-wider hover:bg-indigo-700 transition-all">
                         <ArrowLeft size={16} /> Back to Playbook
                     </Link>
                 </div>
@@ -117,7 +117,7 @@ const BlogDetails = () => {
             <SEO
                 title={post.meta_title || post.title}
                 description={post.meta_description || post.excerpt}
-                url={`https://atsense.online/blog/${post.slug || post.id}`}
+                url={`https://atsense.online/blogs/${post.slug || post.id}`}
                 type="article"
             />
 
@@ -132,7 +132,7 @@ const BlogDetails = () => {
             {/* Sticky Reading Bar */}
             <div className="bg-white/90 backdrop-blur-md border-b border-slate-100 sticky top-16 z-30 py-3 hidden md:block">
                 <div className="max-w-[1680px] mx-auto px-4 sm:px-8 lg:px-12 flex justify-between items-center gap-4">
-                    <Link to="/blog" className="text-slate-500 hover:text-indigo-600 transition-colors flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider shrink-0">
+                    <Link to="/blogs" className="text-slate-500 hover:text-indigo-600 transition-colors flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider shrink-0">
                         <ArrowLeft size={14} /> Career Playbook
                     </Link>
                     <p className="text-slate-500 text-xs font-semibold truncate max-w-md">
@@ -316,7 +316,7 @@ const BlogDetails = () => {
                                 <h2 className="text-2xl sm:text-3xl font-black text-slate-900">Continue Reading</h2>
                                 <p className="text-xs font-bold uppercase tracking-wider text-slate-500 mt-1">Next guides from the ATSense playbook</p>
                             </div>
-                            <Link to="/blog" className="text-indigo-600 font-extrabold text-xs uppercase tracking-wider hover:underline">
+                            <Link to="/blogs" className="text-indigo-600 font-extrabold text-xs uppercase tracking-wider hover:underline">
                                 View All →
                             </Link>
                         </div>
@@ -325,7 +325,7 @@ const BlogDetails = () => {
                             {relatedPosts.map((related, idx) => (
                                 <Link
                                     key={related.id}
-                                    to={`/blog/${related.slug || related.id}`}
+                                    to={`/blogs/${related.slug || related.id}`}
                                     className="group bg-white rounded-3xl border border-slate-200/80 overflow-hidden shadow-sm hover:shadow-xl hover:border-indigo-200 hover:-translate-y-1 transition-all duration-300 flex flex-col h-full"
                                 >
                                     <div className="h-36 overflow-hidden bg-slate-100">

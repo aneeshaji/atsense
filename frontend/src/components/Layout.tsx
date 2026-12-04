@@ -30,6 +30,7 @@ const Layout = () => {
         '/',
         '/about',
         '/contact',
+        '/blogs',
         '/blog',
         '/templates',
         '/resume-grader',

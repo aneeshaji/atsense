@@ -1,5 +1,5 @@
 import { Suspense, lazy } from 'react';
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate, useParams } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 import { ModalProvider } from './context/ModalContext';
 import Layout from './components/Layout';
@@ -33,6 +33,11 @@ const SharedSpace = lazy(() => import('./pages/SharedSpace'));
 const CompanyTailorPage = lazy(() => import('./pages/CompanyTailorPage'));
 const ComparisonPage = lazy(() => import('./pages/ComparisonPage'));
 
+function LegacyBlogPostRedirect() {
+    const { id } = useParams();
+    return <Navigate to={id ? `/blogs/${id}` : '/blogs'} replace />;
+}
+
 const PageLoader = () => (
     <div className="min-h-[60vh] flex items-center justify-center">
         <div className="w-8 h-8 border-4 border-indigo-100 border-t-indigo-600 rounded-full animate-spin" />
@@ -61,8 +66,10 @@ export default function App() {
                                 <Route path="/privacy" element={<Privacy />} />
                                 <Route path="/terms" element={<Terms />} />
                                 <Route path="/security" element={<Security />} />
-                                <Route path="/blog" element={<Blog />} />
-                                <Route path="/blog/:id" element={<BlogDetails />} />
+                                <Route path="/blogs" element={<Blog />} />
+                                <Route path="/blogs/:id" element={<BlogDetails />} />
+                                <Route path="/blog" element={<Navigate to="/blogs" replace />} />
+                                <Route path="/blog/:id" element={<LegacyBlogPostRedirect />} />
                                 <Route path="/guides/:slug" element={<GuideDetail />} />
                                 <Route path="/templates" element={<Templates />} />
                                 <Route path="/templates/:slug" element={<TemplateDetail />} />

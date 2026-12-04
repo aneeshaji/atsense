@@ -913,7 +913,7 @@ const Landing = () => {
                                             Latest ATS &amp; Job Search Guides
                                         </h2>
                                     </div>
-                                    <Link to="/blog" className="text-sm font-extrabold text-indigo-600 hover:text-indigo-700 inline-flex items-center gap-1">
+                                    <Link to="/blogs" className="text-sm font-extrabold text-indigo-600 hover:text-indigo-700 inline-flex items-center gap-1">
                                         Read All Guides <ArrowRight size={15} />
                                     </Link>
                                 </Reveal>
@@ -922,7 +922,7 @@ const Landing = () => {
                                     {recentPosts.map((post, idx) => (
                                         <Reveal key={post.id || post.slug} delay={idx * 90}>
                                             <Link
-                                                to={`/blog/${post.slug || post.id}`}
+                                                to={`/blogs/${post.slug || post.id}`}
                                                 className="group rounded-3xl border border-slate-200/80 bg-white overflow-hidden shadow-sm hover:shadow-xl hover:border-indigo-300 hover:-translate-y-1 transition-all duration-300 flex flex-col h-full"
                                             >
                                                 <div className="h-44 overflow-hidden bg-slate-100 relative">

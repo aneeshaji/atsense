@@ -22,7 +22,7 @@
   RewriteCond %{REQUEST_URI} ^/api
   RewriteRule ^ /api/index.php [L,QSA]
 
-  # 3. All other routes → React SPA (handles /blog, /builder, etc.)
+  # 3. All other routes → React SPA (handles /blogs, /builder, etc.)
   RewriteRule ^ /index.html [L]
 </IfModule>
 

@@ -92,9 +92,9 @@ const Navbar = () => {
                             Templates
                         </Link>
 
-                        <Link to="/blog" className={getLinkClass('/blog')}>
+                        <Link to="/blogs" className={getLinkClass('/blogs')}>
                             <FileText size={14} />
-                            Blog
+                            Blogs
                         </Link>
                     </div>
 
@@ -148,8 +148,8 @@ const Navbar = () => {
                     <Link to="/templates" onClick={() => setIsMobileMenuOpen(false)} className="flex items-center gap-3 p-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-50">
                         <LayoutTemplate size={16} /> Templates
                     </Link>
-                    <Link to="/blog" onClick={() => setIsMobileMenuOpen(false)} className="flex items-center gap-3 p-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-50">
-                        <FileText size={16} /> Blog
+                    <Link to="/blogs" onClick={() => setIsMobileMenuOpen(false)} className="flex items-center gap-3 p-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-50">
+                        <FileText size={16} /> Blogs
                     </Link>
                     <div className="pt-2 px-1">
                         <Link to="/builder" onClick={() => setIsMobileMenuOpen(false)} className="block w-full text-center px-4 py-3 rounded-xl bg-slate-900 text-white text-sm font-bold">
