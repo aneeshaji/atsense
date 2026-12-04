@@ -101,7 +101,7 @@ export function BrandLogo({
     };
 
     return (
-        <span className="inline-flex items-center gap-2.5 select-none">
+        <span className="inline-flex items-center gap-2.5 select-none whitespace-nowrap shrink-0">
             <Logo className={iconSizes[size]} animate />
             <span className={`font-black tracking-tight leading-none ${textSizes[size]} ${dark ? "text-white" : "text-slate-950"}`}>
                 <span>AT</span>
