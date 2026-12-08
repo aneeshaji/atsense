@@ -9,10 +9,7 @@ import { useToast } from '../context/ToastContext';
 import { useModal } from '../context/ModalContext';
 import { useReactToPrint } from 'react-to-print';
 import { trackEvent, ANALYTICS_EVENTS } from '../services/analytics';
-import HarvardTemplate from '../templates/HarvardTemplate';
-import ExecutiveTemplate from '../templates/ExecutiveTemplate';
-import ModernTechTemplate from '../templates/ModernTechTemplate';
-import ClassicTemplate from '../templates/ClassicTemplate';
+import { ATS_TEMPLATES, ResumeTemplateRenderer, getTemplateMeta } from '../templates/templateRegistry';
 import {
     Download,
     Trash2,
@@ -531,6 +528,36 @@ export default function Builder() {
                 {/* ── LEFT: Accordion Editor ── */}
                 <div className="space-y-3 min-w-0">
 
+                    {/* Mobile/Tablet ATS Template Picker */}
+                    {isResumePopulated && (
+                        <div className="xl:hidden bg-gray-950 rounded-2xl p-3.5 text-white shadow-sm">
+                            <div className="flex items-center justify-between gap-2 mb-2.5">
+                                <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-white/50">
+                                    ATS Template ({getTemplateMeta(templateId).name})
+                                </span>
+                                <span className="text-[10px] font-bold text-emerald-400">
+                                    {ATS_TEMPLATES.length} Parser-Safe Formats
+                                </span>
+                            </div>
+                            <div className="flex items-center gap-1.5 overflow-x-auto pb-1">
+                                {ATS_TEMPLATES.map((tpl) => (
+                                    <button
+                                        key={tpl.id}
+                                        type="button"
+                                        onClick={() => setTemplateId(tpl.id)}
+                                        className={`shrink-0 px-3 py-1.5 rounded-lg text-[11px] font-bold uppercase tracking-wider transition-all ${
+                                            templateId === tpl.id
+                                                ? 'bg-white text-gray-950 shadow-sm'
+                                                : 'bg-white/10 text-white/65 hover:text-white hover:bg-white/15'
+                                        }`}
+                                    >
+                                        {tpl.shortLabel}
+                                    </button>
+                                ))}
+                            </div>
+                        </div>
+                    )}
+
                     {/* ATS Breakdown Card */}
                     {atsBreakdown && (
                         <div className="animate-in slide-in-from-top-4 duration-500">
@@ -845,41 +872,39 @@ export default function Builder() {
                     <div className="hidden xl:flex flex-col sticky top-24 h-[calc(100vh-7rem)]">
                         <div className="bg-gray-950 rounded-2xl h-full shadow-2xl flex flex-col overflow-hidden">
                             {/* Preview Header */}
-                            <div className="flex items-center justify-between px-5 py-3.5 border-b border-white/10 shrink-0">
-                                <div className="flex items-center gap-2">
-                                    <div className={`w-2 h-2 rounded-full ${importing ? 'bg-amber-400' : 'bg-emerald-400'} animate-pulse`} />
-                                    <span className="text-[10px] font-bold text-white/40 uppercase tracking-[0.2em]">
-                                        {importing ? 'Parsing Resume...' : 'Live Preview'}
-                                    </span>
-                                    <span className="text-[10px] text-white/20 ml-1">
-                                        {importing ? '• Processing' : '• Real-time update'}
+                            <div className="border-b border-white/10 shrink-0">
+                                <div className="flex items-center justify-between px-5 py-3">
+                                    <div className="flex items-center gap-2">
+                                        <div className={`w-2 h-2 rounded-full ${importing ? 'bg-amber-400' : 'bg-emerald-400'} animate-pulse`} />
+                                        <span className="text-[10px] font-bold text-white/40 uppercase tracking-[0.2em]">
+                                            {importing ? 'Parsing Resume...' : 'Live Preview'}
+                                        </span>
+                                        <span className="text-[10px] text-white/25 ml-1">
+                                            {importing ? '• Processing' : `• ${getTemplateMeta(templateId).name}`}
+                                        </span>
+                                    </div>
+                                    <span className="text-[10px] font-bold text-emerald-400/90 bg-emerald-500/10 border border-emerald-400/20 px-2.5 py-1 rounded-md uppercase tracking-wider">
+                                        {ATS_TEMPLATES.length} ATS Formats
                                     </span>
                                 </div>
-                                <div className="flex bg-white/10 rounded-lg p-0.5 gap-0.5">
-                                    <button
-                                        onClick={() => setTemplateId('harvard')}
-                                        className={`px-3 py-1.5 rounded-md text-[10px] font-bold uppercase tracking-wider transition-all ${templateId === 'harvard' ? 'bg-white text-gray-950 shadow-sm' : 'text-white/50 hover:text-white'}`}
-                                    >
-                                        Elite
-                                    </button>
-                                    <button
-                                        onClick={() => setTemplateId('executive')}
-                                        className={`px-3 py-1.5 rounded-md text-[10px] font-bold uppercase tracking-wider transition-all ${templateId === 'executive' ? 'bg-white text-gray-950 shadow-sm' : 'text-white/50 hover:text-white'}`}
-                                    >
-                                        Clean
-                                    </button>
-                                    <button
-                                        onClick={() => setTemplateId('modern')}
-                                        className={`px-3 py-1.5 rounded-md text-[10px] font-bold uppercase tracking-wider transition-all ${templateId === 'modern' ? 'bg-white text-gray-950 shadow-sm' : 'text-white/50 hover:text-white'}`}
-                                    >
-                                        Modern
-                                    </button>
-                                    <button
-                                        onClick={() => setTemplateId('classic')}
-                                        className={`px-3 py-1.5 rounded-md text-[10px] font-bold uppercase tracking-wider transition-all ${templateId === 'classic' ? 'bg-white text-gray-950 shadow-sm' : 'text-white/50 hover:text-white'}`}
-                                    >
-                                        Finance
-                                    </button>
+                                <div className="px-5 pb-3 flex flex-wrap items-center gap-1">
+                                    <div className="flex flex-wrap bg-white/10 rounded-lg p-0.5 gap-0.5 w-full">
+                                        {ATS_TEMPLATES.map((tpl) => (
+                                            <button
+                                                key={tpl.id}
+                                                type="button"
+                                                title={`${tpl.name} — ${tpl.tagline}`}
+                                                onClick={() => setTemplateId(tpl.id)}
+                                                className={`px-2.5 py-1.5 rounded-md text-[10px] font-bold uppercase tracking-wider transition-all whitespace-nowrap ${
+                                                    templateId === tpl.id
+                                                        ? 'bg-white text-gray-950 shadow-sm'
+                                                        : 'text-white/55 hover:text-white hover:bg-white/5'
+                                                }`}
+                                            >
+                                                {tpl.shortLabel}
+                                            </button>
+                                        ))}
+                                    </div>
                                 </div>
                             </div>
                             {/* Preview Content */}
@@ -903,10 +928,7 @@ export default function Builder() {
                             ) : (
                                 <div className="flex-1 overflow-y-auto bg-gray-200 mx-4 my-4 rounded-xl">
                                     <div className="scale-[0.72] origin-top-left w-[138.9%]">
-                                        {templateId === 'harvard' && <HarvardTemplate ref={componentRef} resume={resume} />}
-                                        {templateId === 'executive' && <ExecutiveTemplate ref={componentRef} resume={resume} />}
-                                        {templateId === 'modern' && <ModernTechTemplate ref={componentRef} resume={resume} />}
-                                        {templateId === 'classic' && <ClassicTemplate ref={componentRef} resume={resume} />}
+                                        <ResumeTemplateRenderer ref={componentRef} templateId={templateId} resume={resume} />
                                     </div>
                                 </div>
                             )}

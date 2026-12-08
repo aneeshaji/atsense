@@ -2,8 +2,7 @@ import { useState, useRef, useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useReactToPrint } from 'react-to-print';
 import { useToast } from '../context/ToastContext';
-import HarvardTemplate from '../templates/HarvardTemplate';
-import ExecutiveTemplate from '../templates/ExecutiveTemplate';
+import { ATS_TEMPLATES, ResumeTemplateRenderer } from '../templates/templateRegistry';
 import { User, Briefcase, GraduationCap, Code, Shield, Download, Plus, Trash2, ArrowLeft, FileText, Award, Globe } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
@@ -23,8 +22,8 @@ const labelCls = 'block text-xs font-bold text-gray-500 uppercase tracking-wider
 
 export default function TemplateBuilder() {
     const [searchParams] = useSearchParams();
-    const initialTemplate = (searchParams.get('template') as 'harvard' | 'executive') || 'harvard';
-    const [templateId, setTemplateId] = useState<'harvard' | 'executive'>(initialTemplate);
+    const initialTemplate = searchParams.get('template') || 'harvard';
+    const [templateId, setTemplateId] = useState<string>(initialTemplate);
     const [resume, setResume] = useState<any>(emptyResume);
     const { showToast } = useToast();
     const componentRef = useRef<HTMLDivElement>(null);
@@ -105,16 +104,23 @@ export default function TemplateBuilder() {
                     </div>
                 </div>
 
-                <div className="flex items-center gap-4">
-                    <div className="flex items-center bg-gray-100 p-1 rounded-lg">
-                        <button onClick={() => setTemplateId('harvard')} className={`px-4 py-1.5 text-xs font-bold rounded-md transition-all ${templateId === 'harvard' ? 'bg-white text-indigo-700 shadow-sm' : 'text-gray-500 hover:text-gray-700'}`}>
-                            Harvard Standard
-                        </button>
-                        <button onClick={() => setTemplateId('executive')} className={`px-4 py-1.5 text-xs font-bold rounded-md transition-all ${templateId === 'executive' ? 'bg-white text-indigo-700 shadow-sm' : 'text-gray-500 hover:text-gray-700'}`}>
-                            Executive Line
-                        </button>
+                <div className="flex items-center gap-3 min-w-0">
+                    <div className="flex items-center bg-gray-100 p-1 rounded-lg overflow-x-auto max-w-[540px]">
+                        {ATS_TEMPLATES.map((tpl) => (
+                            <button
+                                key={tpl.id}
+                                onClick={() => setTemplateId(tpl.id)}
+                                className={`shrink-0 px-3 py-1.5 text-xs font-bold rounded-md transition-all whitespace-nowrap ${
+                                    templateId === tpl.id
+                                        ? 'bg-white text-indigo-700 shadow-sm'
+                                        : 'text-gray-500 hover:text-gray-700'
+                                }`}
+                            >
+                                {tpl.shortLabel}
+                            </button>
+                        ))}
                     </div>
-                    <button onClick={handlePrint} className="flex items-center gap-2 px-5 py-2 bg-indigo-600 text-white rounded-lg text-sm font-bold shadow-md hover:bg-indigo-700 transition-all">
+                    <button onClick={handlePrint} className="shrink-0 flex items-center gap-2 px-5 py-2 bg-indigo-600 text-white rounded-lg text-sm font-bold shadow-md hover:bg-indigo-700 transition-all">
                         <Download size={16} /> Download PDF
                     </button>
                 </div>
@@ -338,11 +344,7 @@ export default function TemplateBuilder() {
                                 * { -webkit-print-color-adjust: exact !important; color-adjust: exact !important; print-color-adjust: exact !important; }
                             }
                         `}</style>
-                        {templateId === 'harvard' ? (
-                            <HarvardTemplate ref={componentRef} resume={resume} />
-                        ) : (
-                            <ExecutiveTemplate ref={componentRef} resume={resume} />
-                        )}
+                        <ResumeTemplateRenderer ref={componentRef} templateId={templateId} resume={resume} />
                     </div>
                 </div>
             </div>

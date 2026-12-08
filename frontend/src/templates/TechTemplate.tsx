@@ -39,10 +39,27 @@ const TechTemplate = React.forwardRef<HTMLDivElement, { resume: any }>((props, r
             {/* Tech Priority: Skills Array immediately visible to ATS bots and Recruiters */}
             {skills && skills.length > 0 && (
                 <section className="mb-4 border-t-2 border-b-2 border-gray-900 py-3">
-                    <p className="text-[9.5pt] text-gray-900 font-medium leading-relaxed">
-                        <strong className="text-gray-900 mr-2 uppercase text-[9pt] tracking-widest" style={{ fontFamily: '"Courier New", Courier, monospace' }}>CORE TECHNOLOGIES:</strong>
-                        {skills.join(' • ')}
-                    </p>
+                    {skills.some((l: string) => String(l).includes(':')) ? (
+                        <div className="space-y-1 text-[9.5pt] text-gray-900 leading-relaxed">
+                            {skills.filter((l: string) => String(l).trim()).map((line: string, idx: number) => {
+                                const colon = line.indexOf(':');
+                                if (colon === -1) return <p key={idx}>{line}</p>;
+                                return (
+                                    <p key={idx}>
+                                        <strong className="text-gray-900 mr-1.5 uppercase text-[8.5pt] tracking-wider" style={{ fontFamily: '"Courier New", Courier, monospace' }}>
+                                            {line.substring(0, colon).trim()}:
+                                        </strong>
+                                        {line.substring(colon + 1).trim()}
+                                    </p>
+                                );
+                            })}
+                        </div>
+                    ) : (
+                        <p className="text-[9.5pt] text-gray-900 font-medium leading-relaxed">
+                            <strong className="text-gray-900 mr-2 uppercase text-[9pt] tracking-widest" style={{ fontFamily: '"Courier New", Courier, monospace' }}>CORE TECHNOLOGIES:</strong>
+                            {skills.join(' • ')}
+                        </p>
+                    )}
                 </section>
             )}
 
@@ -136,22 +153,39 @@ const TechTemplate = React.forwardRef<HTMLDivElement, { resume: any }>((props, r
 
             {/* Certifications (Common in Tech) */}
             {resume.certifications && resume.certifications.length > 0 && (
-                <section>
+                <section className="mb-5">
                     <h2 className="text-[12pt] font-bold text-gray-900 uppercase tracking-widest mb-3 border-b border-gray-300 pb-1" style={{ fontFamily: '"Courier New", Courier, monospace' }}>
                         Certifications
                     </h2>
                     <div className="space-y-2">
                         {resume.certifications.map((cert: any, i: number) => (
                             <div key={i} className="flex justify-between items-baseline">
-                                <span className="font-bold text-[9.5pt] text-gray-900">{cert.name || 'Certification Name'}</span>
-                                <span className="text-[9pt] text-gray-600">{cert.date || 'Year'}</span>
+                                <span className="font-bold text-[9.5pt] text-gray-900">{cert.name || cert.title || 'Certification Name'}</span>
+                                <span className="text-[9pt] text-gray-600">{cert.date || cert.year || 'Year'}</span>
                             </div>
                         ))}
                     </div>
                 </section>
             )}
+
+            {/* Languages */}
+            {resume.languages && resume.languages.length > 0 && (
+                <section>
+                    <h2 className="text-[12pt] font-bold text-gray-900 uppercase tracking-widest mb-2 border-b border-gray-300 pb-1" style={{ fontFamily: '"Courier New", Courier, monospace' }}>
+                        Languages
+                    </h2>
+                    <p className="text-[9.5pt] text-gray-800">
+                        {resume.languages
+                            .map((l: any) => typeof l === 'string' ? l : (l.level ? `${l.name || l.language} (${l.level})` : (l.name || l.language)))
+                            .filter(Boolean)
+                            .join(', ')}
+                    </p>
+                </section>
+            )}
         </div>
     );
 });
+
+TechTemplate.displayName = 'TechTemplate';
 
 export default TechTemplate;

@@ -6,31 +6,24 @@ import {
 } from 'lucide-react';
 import SEO from '../components/SEO';
 import api from '../services/api';
+import { ATS_TEMPLATES } from '../templates/templateRegistry';
 
-const DEFAULT_TEMPLATES = [
-    {
-        id: 'harvard-default',
-        name: 'The Harvard Classic',
-        slug: 'harvard-resume-template',
-        category: 'Executive & Finance',
-        rating: 4.95,
-        downloads: '42k+',
-        description: 'The gold-standard academic and corporate format. Rigorously engineered for 100% parsability across Workday, Taleo, and BrassRing.',
-        gradient: 'from-blue-600 via-indigo-700 to-slate-900',
-        badge: 'Top Pick for Banking & Consulting',
-    },
-    {
-        id: 'executive-default',
-        name: 'The Silicon Modern',
-        slug: 'executive-resume-template',
-        category: 'Tech & Engineering',
-        rating: 4.98,
-        downloads: '58k+',
-        description: 'Sleek sans-serif hierarchy tailored for software architects, product managers, and engineering leaders. Emphasizes tech stacks and impact metrics.',
-        gradient: 'from-indigo-600 via-violet-700 to-slate-900',
-        badge: 'Recommended for FAANG / Tech',
-    }
-];
+const DEFAULT_TEMPLATES = ATS_TEMPLATES.map((tpl, idx) => ({
+    id: tpl.id,
+    templateKey: tpl.id,
+    name: tpl.name,
+    slug:
+        tpl.id === 'harvard'
+            ? 'harvard-resume-template'
+            : tpl.id === 'executive'
+                ? 'executive-resume-template'
+                : tpl.id,
+    category: tpl.category,
+    rating: (4.98 - idx * 0.01).toFixed(2),
+    description: tpl.tagline,
+    gradient: tpl.gradient,
+    badge: tpl.badge,
+}));
 
 const INDUSTRY_TEMPLATES = [
     { id: 'se', name: 'Software Engineer', slug: 'software-engineer', category: 'Tech', count: '14k uses', description: 'Engineered with dedicated tech-stack matrices, GitHub links, and quantified system throughput bullets.' },
@@ -40,7 +33,7 @@ const INDUSTRY_TEMPLATES = [
     { id: 'nr', name: 'Healthcare Specialist', slug: 'nurse', category: 'Clinical', count: '7.1k uses', description: 'Prioritizes state clinical licensure, patient care ratios, and hospital system compliance.' },
 ];
 
-const CATEGORIES = ['All Templates', 'Tech & Engineering', 'Executive & Finance', 'Growth & Marketing'];
+const CATEGORIES = ['All Templates', 'Tech & Engineering', 'Executive & Finance', 'Growth & Marketing', 'Universal ATS'];
 
 const faqSchema = {
     "@context": "https://schema.org",
@@ -197,15 +190,24 @@ export default function Templates() {
                                     </p>
 
                                     <div className="mt-auto pt-6 border-t border-slate-800/80 flex items-center justify-between gap-4">
-                                        <Link 
-                                            to={`/templates/${tpl.slug}`} 
-                                            className="text-xs font-bold text-slate-300 hover:text-white transition-colors flex items-center gap-1.5"
-                                        >
-                                            View Spec Sheet <ChevronRight size={14} />
-                                        </Link>
+                                        {tpl.templateKey && !['harvard', 'executive'].includes(tpl.templateKey) ? (
+                                            <Link 
+                                                to={`/template-builder?template=${tpl.templateKey}`} 
+                                                className="text-xs font-bold text-slate-300 hover:text-white transition-colors flex items-center gap-1.5"
+                                            >
+                                                Classic Editor <ChevronRight size={14} />
+                                            </Link>
+                                        ) : (
+                                            <Link 
+                                                to={`/templates/${tpl.slug}`} 
+                                                className="text-xs font-bold text-slate-300 hover:text-white transition-colors flex items-center gap-1.5"
+                                            >
+                                                View Spec Sheet <ChevronRight size={14} />
+                                            </Link>
+                                        )}
 
                                         <Link 
-                                            to={`/template-builder?template=${tpl.slug.includes('harvard') ? 'harvard' : tpl.slug.includes('executive') ? 'executive' : tpl.slug}`}
+                                            to={`/builder?template=${tpl.templateKey || (tpl.slug?.includes('harvard') ? 'harvard' : tpl.slug?.includes('executive') ? 'executive' : tpl.slug)}`}
                                             className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-cyan-500 hover:shadow-lg hover:shadow-indigo-500/25 text-white font-extrabold text-xs uppercase tracking-wider transition-all flex items-center gap-1.5"
                                         >
                                             <span>Use Template</span>
