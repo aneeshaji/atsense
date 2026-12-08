@@ -9,7 +9,7 @@ import { useToast } from '../context/ToastContext';
 import { useModal } from '../context/ModalContext';
 import { useReactToPrint } from 'react-to-print';
 import { trackEvent, ANALYTICS_EVENTS } from '../services/analytics';
-import { ATS_TEMPLATES, ResumeTemplateRenderer, getTemplateMeta } from '../templates/templateRegistry';
+import { ATS_TEMPLATES, ResumeTemplateRenderer } from '../templates/templateRegistry';
 import {
     Download,
     Trash2,
@@ -21,6 +21,10 @@ import {
     GraduationCap,
     Activity,
     ChevronDown,
+    ChevronLeft,
+    ChevronRight,
+    LayoutTemplate,
+    Check,
     X,
     Eye,
     EyeOff,
@@ -94,6 +98,14 @@ export default function Builder() {
     const [jobTitle, setJobTitle] = useState('');
     const [openSections, setOpenSections] = useState<Set<string>>(new Set(['personal']));
     const [templateId, setTemplateId] = useState('harvard');
+    const [showTemplateMenu, setShowTemplateMenu] = useState(false);
+
+    const activeTemplateIndex = Math.max(0, ATS_TEMPLATES.findIndex((t) => t.id === templateId));
+    const activeTemplate = ATS_TEMPLATES[activeTemplateIndex] || ATS_TEMPLATES[0];
+    const stepTemplate = (delta: number) => {
+        const nextIdx = (activeTemplateIndex + delta + ATS_TEMPLATES.length) % ATS_TEMPLATES.length;
+        setTemplateId(ATS_TEMPLATES[nextIdx].id);
+    };
     const fileInputRef = useRef<HTMLInputElement>(null);
     const componentRef = useRef<any>(null);
     const [searchParams] = useSearchParams();
@@ -530,31 +542,25 @@ export default function Builder() {
 
                     {/* Mobile/Tablet ATS Template Picker */}
                     {isResumePopulated && (
-                        <div className="xl:hidden bg-gray-950 rounded-2xl p-3.5 text-white shadow-sm">
-                            <div className="flex items-center justify-between gap-2 mb-2.5">
-                                <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-white/50">
-                                    ATS Template ({getTemplateMeta(templateId).name})
-                                </span>
-                                <span className="text-[10px] font-bold text-emerald-400">
-                                    {ATS_TEMPLATES.length} Parser-Safe Formats
+                        <div className="xl:hidden bg-gray-950 rounded-2xl px-4 py-2.5 text-white shadow-sm flex items-center justify-between gap-3">
+                            <div className="flex items-center gap-2 min-w-0">
+                                <LayoutTemplate size={14} className="text-emerald-400 shrink-0" />
+                                <span className="text-[11px] font-bold uppercase tracking-wider text-white/60 truncate">
+                                    ATS Template
                                 </span>
                             </div>
-                            <div className="flex items-center gap-1.5 overflow-x-auto pb-1">
+                            <select
+                                value={templateId}
+                                onChange={(e) => setTemplateId(e.target.value)}
+                                aria-label="Select ATS Template"
+                                className="bg-white/10 hover:bg-white/15 border border-white/15 rounded-lg px-3 py-1.5 text-xs font-bold text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                            >
                                 {ATS_TEMPLATES.map((tpl) => (
-                                    <button
-                                        key={tpl.id}
-                                        type="button"
-                                        onClick={() => setTemplateId(tpl.id)}
-                                        className={`shrink-0 px-3 py-1.5 rounded-lg text-[11px] font-bold uppercase tracking-wider transition-all ${
-                                            templateId === tpl.id
-                                                ? 'bg-white text-gray-950 shadow-sm'
-                                                : 'bg-white/10 text-white/65 hover:text-white hover:bg-white/15'
-                                        }`}
-                                    >
-                                        {tpl.shortLabel}
-                                    </button>
+                                    <option key={tpl.id} value={tpl.id} className="bg-slate-900 text-white">
+                                        {tpl.name}
+                                    </option>
                                 ))}
-                            </div>
+                            </select>
                         </div>
                     )}
 
@@ -871,41 +877,110 @@ export default function Builder() {
                 {showPreview && (isResumePopulated || importing) && (
                     <div className="hidden xl:flex flex-col sticky top-24 h-[calc(100vh-7rem)]">
                         <div className="bg-gray-950 rounded-2xl h-full shadow-2xl flex flex-col overflow-hidden">
-                            {/* Preview Header */}
-                            <div className="border-b border-white/10 shrink-0">
-                                <div className="flex items-center justify-between px-5 py-3">
-                                    <div className="flex items-center gap-2">
-                                        <div className={`w-2 h-2 rounded-full ${importing ? 'bg-amber-400' : 'bg-emerald-400'} animate-pulse`} />
-                                        <span className="text-[10px] font-bold text-white/40 uppercase tracking-[0.2em]">
-                                            {importing ? 'Parsing Resume...' : 'Live Preview'}
-                                        </span>
-                                        <span className="text-[10px] text-white/25 ml-1">
-                                            {importing ? '• Processing' : `• ${getTemplateMeta(templateId).name}`}
-                                        </span>
-                                    </div>
-                                    <span className="text-[10px] font-bold text-emerald-400/90 bg-emerald-500/10 border border-emerald-400/20 px-2.5 py-1 rounded-md uppercase tracking-wider">
-                                        {ATS_TEMPLATES.length} ATS Formats
+                            {/* Preview Header — Compact Single-Row Control */}
+                            <div className="relative flex items-center justify-between px-5 py-3 border-b border-white/10 shrink-0 gap-3">
+                                <div className="flex items-center gap-2 min-w-0">
+                                    <div className={`w-2 h-2 rounded-full shrink-0 ${importing ? 'bg-amber-400' : 'bg-emerald-400'} animate-pulse`} />
+                                    <span className="text-[10px] font-bold text-white/45 uppercase tracking-[0.2em] whitespace-nowrap">
+                                        {importing ? 'Parsing Resume...' : 'Live Preview'}
                                     </span>
+                                    {!importing && (
+                                        <span className="text-[11px] text-white/30 truncate hidden sm:inline">
+                                            • Real-time update
+                                        </span>
+                                    )}
                                 </div>
-                                <div className="px-5 pb-3 flex flex-wrap items-center gap-1">
-                                    <div className="flex flex-wrap bg-white/10 rounded-lg p-0.5 gap-0.5 w-full">
-                                        {ATS_TEMPLATES.map((tpl) => (
-                                            <button
-                                                key={tpl.id}
-                                                type="button"
-                                                title={`${tpl.name} — ${tpl.tagline}`}
-                                                onClick={() => setTemplateId(tpl.id)}
-                                                className={`px-2.5 py-1.5 rounded-md text-[10px] font-bold uppercase tracking-wider transition-all whitespace-nowrap ${
-                                                    templateId === tpl.id
-                                                        ? 'bg-white text-gray-950 shadow-sm'
-                                                        : 'text-white/55 hover:text-white hover:bg-white/5'
-                                                }`}
-                                            >
-                                                {tpl.shortLabel}
-                                            </button>
-                                        ))}
-                                    </div>
+
+                                <div className="flex items-center gap-1 shrink-0">
+                                    <button
+                                        type="button"
+                                        onClick={() => stepTemplate(-1)}
+                                        title="Previous ATS template"
+                                        className="p-1.5 rounded-lg bg-white/5 hover:bg-white/15 text-white/70 hover:text-white border border-white/10 transition-colors"
+                                    >
+                                        <ChevronLeft size={14} />
+                                    </button>
+
+                                    <button
+                                        type="button"
+                                        onClick={() => setShowTemplateMenu((prev) => !prev)}
+                                        className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/15 border border-white/15 text-white text-xs font-bold transition-all"
+                                    >
+                                        <LayoutTemplate size={13} className="text-emerald-400 shrink-0" />
+                                        <span className="whitespace-nowrap">{activeTemplate.name}</span>
+                                        <span className="text-[10px] font-semibold text-white/45 tabular-nums">
+                                            {activeTemplateIndex + 1}/{ATS_TEMPLATES.length}
+                                        </span>
+                                        <ChevronDown size={13} className={`text-white/60 transition-transform ${showTemplateMenu ? 'rotate-180' : ''}`} />
+                                    </button>
+
+                                    <button
+                                        type="button"
+                                        onClick={() => stepTemplate(1)}
+                                        title="Next ATS template"
+                                        className="p-1.5 rounded-lg bg-white/5 hover:bg-white/15 text-white/70 hover:text-white border border-white/10 transition-colors"
+                                    >
+                                        <ChevronRight size={14} />
+                                    </button>
                                 </div>
+
+                                {showTemplateMenu && (
+                                    <>
+                                        <div
+                                            className="fixed inset-0 z-40"
+                                            onClick={() => setShowTemplateMenu(false)}
+                                        />
+                                        <div className="absolute right-4 top-14 w-[560px] max-w-[calc(100%-2rem)] bg-slate-900/95 backdrop-blur-xl border border-white/15 rounded-2xl p-3.5 shadow-2xl z-50">
+                                            <div className="flex items-center justify-between px-1 pb-2.5 mb-2.5 border-b border-white/10">
+                                                <div>
+                                                    <p className="text-xs font-extrabold text-white">Choose an ATS-Standard Layout</p>
+                                                    <p className="text-[10px] text-white/45">All {ATS_TEMPLATES.length} formats are 100% single-column &amp; Workday/Naukri parser safe</p>
+                                                </div>
+                                                <button
+                                                    type="button"
+                                                    onClick={() => setShowTemplateMenu(false)}
+                                                    className="p-1 rounded-lg text-white/40 hover:text-white hover:bg-white/10"
+                                                >
+                                                    <X size={14} />
+                                                </button>
+                                            </div>
+                                            <div className="grid grid-cols-3 gap-2">
+                                                {ATS_TEMPLATES.map((tpl) => {
+                                                    const active = tpl.id === templateId;
+                                                    return (
+                                                        <button
+                                                            key={tpl.id}
+                                                            type="button"
+                                                            onClick={() => {
+                                                                setTemplateId(tpl.id);
+                                                                setShowTemplateMenu(false);
+                                                            }}
+                                                            className={`text-left p-2.5 rounded-xl border transition-all flex flex-col gap-1 ${
+                                                                active
+                                                                    ? 'bg-white text-slate-950 border-white shadow-lg'
+                                                                    : 'bg-white/5 hover:bg-white/10 text-white border-white/10'
+                                                            }`}
+                                                        >
+                                                            <div className="flex items-center justify-between gap-1">
+                                                                <span className="flex items-center gap-1.5 min-w-0">
+                                                                    <span className={`w-2.5 h-2.5 rounded-full bg-gradient-to-br ${tpl.gradient} shrink-0`} />
+                                                                    <span className="text-[11px] font-black truncate">{tpl.shortLabel}</span>
+                                                                </span>
+                                                                {active && <Check size={12} className="text-indigo-600 shrink-0" />}
+                                                            </div>
+                                                            <span className={`text-[10px] font-semibold truncate ${active ? 'text-indigo-700' : 'text-white/75'}`}>
+                                                                {tpl.name}
+                                                            </span>
+                                                            <span className={`text-[9px] leading-tight line-clamp-2 ${active ? 'text-slate-600' : 'text-white/40'}`}>
+                                                                {tpl.tagline}
+                                                            </span>
+                                                        </button>
+                                                    );
+                                                })}
+                                            </div>
+                                        </div>
+                                    </>
+                                )}
                             </div>
                             {/* Preview Content */}
                             {importing ? (

@@ -18,27 +18,23 @@ const TechTemplate = React.forwardRef<HTMLDivElement, { resume: any }>((props, r
         >
             {/* Header */}
             <header className="mb-4 flex flex-col justify-center items-center">
-                <h1 className="text-3xl font-black text-gray-900 tracking-tighter uppercase mb-1" style={{ fontFamily: '"Courier New", Courier, monospace' }}>
+                <h1 className="text-[22pt] font-extrabold text-gray-900 tracking-tight uppercase mb-1">
                     {personalInfo?.fullName || 'YOUR NAME'}
                 </h1>
                 
-                <div className="flex flex-wrap justify-center gap-x-4 gap-y-1 text-[9pt] font-medium text-gray-700">
+                <div className="flex flex-wrap justify-center items-center gap-x-3 gap-y-1 text-[9pt] font-medium text-gray-700">
                     {personalInfo?.email && <a href={`mailto:${personalInfo.email}`} className="hover:underline">{personalInfo.email}</a>}
-                    {personalInfo?.phone && <span>{personalInfo.phone}</span>}
-                    {personalInfo?.location && <span>{personalInfo.location}</span>}
-                </div>
-                
-                {/* Tech links prioritized */}
-                <div className="flex flex-wrap justify-center gap-x-4 gap-y-1 text-[9pt] font-bold text-indigo-700 mt-1">
-                    {personalInfo?.github && <a href={personalInfo.github} target="_blank" rel="noreferrer" className="hover:underline">GitHub</a>}
-                    {personalInfo?.linkedin && <a href={personalInfo.linkedin} target="_blank" rel="noreferrer" className="hover:underline">LinkedIn</a>}
-                    {personalInfo?.portfolio && <a href={personalInfo.portfolio} target="_blank" rel="noreferrer" className="hover:underline">Portfolio</a>}
+                    {personalInfo?.phone && <span>• {personalInfo.phone}</span>}
+                    {personalInfo?.location && <span>• {personalInfo.location}</span>}
+                    {personalInfo?.github && <a href={personalInfo.github} target="_blank" rel="noreferrer" className="text-indigo-700 font-semibold hover:underline">• GitHub</a>}
+                    {personalInfo?.linkedin && <a href={personalInfo.linkedin} target="_blank" rel="noreferrer" className="text-indigo-700 font-semibold hover:underline">• LinkedIn</a>}
+                    {personalInfo?.portfolio && <a href={personalInfo.portfolio} target="_blank" rel="noreferrer" className="text-indigo-700 font-semibold hover:underline">• Portfolio</a>}
                 </div>
             </header>
 
             {/* Tech Priority: Skills Array immediately visible to ATS bots and Recruiters */}
             {skills && skills.length > 0 && (
-                <section className="mb-4 border-t-2 border-b-2 border-gray-900 py-3">
+                <section className="mb-4 border-t border-b border-gray-300 py-2.5">
                     {skills.some((l: string) => String(l).includes(':')) ? (
                         <div className="space-y-1 text-[9.5pt] text-gray-900 leading-relaxed">
                             {skills.filter((l: string) => String(l).trim()).map((line: string, idx: number) => {
@@ -46,7 +42,7 @@ const TechTemplate = React.forwardRef<HTMLDivElement, { resume: any }>((props, r
                                 if (colon === -1) return <p key={idx}>{line}</p>;
                                 return (
                                     <p key={idx}>
-                                        <strong className="text-gray-900 mr-1.5 uppercase text-[8.5pt] tracking-wider" style={{ fontFamily: '"Courier New", Courier, monospace' }}>
+                                        <strong className="text-gray-900 mr-1.5 text-[9pt]">
                                             {line.substring(0, colon).trim()}:
                                         </strong>
                                         {line.substring(colon + 1).trim()}
@@ -56,7 +52,7 @@ const TechTemplate = React.forwardRef<HTMLDivElement, { resume: any }>((props, r
                         </div>
                     ) : (
                         <p className="text-[9.5pt] text-gray-900 font-medium leading-relaxed">
-                            <strong className="text-gray-900 mr-2 uppercase text-[9pt] tracking-widest" style={{ fontFamily: '"Courier New", Courier, monospace' }}>CORE TECHNOLOGIES:</strong>
+                            <strong className="text-gray-900 mr-2 uppercase text-[8.5pt] tracking-wider">CORE SKILLS:</strong>
                             {skills.join(' • ')}
                         </p>
                     )}
@@ -73,7 +69,7 @@ const TechTemplate = React.forwardRef<HTMLDivElement, { resume: any }>((props, r
             {/* Experience */}
             {experience && experience.length > 0 && (
                 <section className="mb-5">
-                    <h2 className="text-[12pt] font-bold text-gray-900 uppercase tracking-widest mb-3 border-b border-gray-300 pb-1" style={{ fontFamily: '"Courier New", Courier, monospace' }}>
+                    <h2 className="text-[11pt] font-bold text-gray-900 uppercase tracking-wider mb-3 border-b border-gray-300 pb-1">
                         Experience
                     </h2>
                     <div className="space-y-4">
@@ -106,8 +102,8 @@ const TechTemplate = React.forwardRef<HTMLDivElement, { resume: any }>((props, r
             {/* Specialized Area: Key Projects */}
             {projects && projects.length > 0 && (
                 <section className="mb-5">
-                    <h2 className="text-[12pt] font-bold text-gray-900 uppercase tracking-widest mb-3 border-b border-gray-300 pb-1" style={{ fontFamily: '"Courier New", Courier, monospace' }}>
-                        Open Source & Projects
+                    <h2 className="text-[11pt] font-bold text-gray-900 uppercase tracking-wider mb-3 border-b border-gray-300 pb-1">
+                        Open Source &amp; Projects
                     </h2>
                     {projects.map((proj: any, i: number) => (
                         <div key={i} className="mb-3">
@@ -131,7 +127,7 @@ const TechTemplate = React.forwardRef<HTMLDivElement, { resume: any }>((props, r
             {/* Education */}
             {education && education.length > 0 && (
                 <section className="mb-5">
-                    <h2 className="text-[12pt] font-bold text-gray-900 uppercase tracking-widest mb-3 border-b border-gray-300 pb-1" style={{ fontFamily: '"Courier New", Courier, monospace' }}>
+                    <h2 className="text-[11pt] font-bold text-gray-900 uppercase tracking-wider mb-3 border-b border-gray-300 pb-1">
                         Education
                     </h2>
                     <div className="space-y-3">
@@ -154,7 +150,7 @@ const TechTemplate = React.forwardRef<HTMLDivElement, { resume: any }>((props, r
             {/* Certifications (Common in Tech) */}
             {resume.certifications && resume.certifications.length > 0 && (
                 <section className="mb-5">
-                    <h2 className="text-[12pt] font-bold text-gray-900 uppercase tracking-widest mb-3 border-b border-gray-300 pb-1" style={{ fontFamily: '"Courier New", Courier, monospace' }}>
+                    <h2 className="text-[11pt] font-bold text-gray-900 uppercase tracking-wider mb-3 border-b border-gray-300 pb-1">
                         Certifications
                     </h2>
                     <div className="space-y-2">
@@ -171,7 +167,7 @@ const TechTemplate = React.forwardRef<HTMLDivElement, { resume: any }>((props, r
             {/* Languages */}
             {resume.languages && resume.languages.length > 0 && (
                 <section>
-                    <h2 className="text-[12pt] font-bold text-gray-900 uppercase tracking-widest mb-2 border-b border-gray-300 pb-1" style={{ fontFamily: '"Courier New", Courier, monospace' }}>
+                    <h2 className="text-[11pt] font-bold text-gray-900 uppercase tracking-wider mb-2 border-b border-gray-300 pb-1">
                         Languages
                     </h2>
                     <p className="text-[9.5pt] text-gray-800">
