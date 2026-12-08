@@ -44,8 +44,8 @@
     Header always set X-XSS-Protection "1; mode=block"
     
     # 6. Content Security Policy (CSP)
-    # Allows self, Google Fonts, and Google Tag Manager
-    Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://api.producthunt.com https://api.producthunt.com; connect-src 'self' https://www.googletagmanager.com https://www.google-analytics.com;"
+    # Allows self, Google Fonts, Google Tag Manager, HTTPS blog/partner images, and blob previews
+    Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://www.googletagmanager.com https://www.google-analytics.com;"
     
     # 7. Permissions Policy
     Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), interest-cohort=()"

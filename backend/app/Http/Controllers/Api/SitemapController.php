@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Api;
 
+use App\Http\Controllers\Api\Admin\PostController;
 use App\Http\Controllers\Controller;
 use App\Models\Post;
 use Illuminate\Http\Response;
@@ -10,6 +11,7 @@ class SitemapController extends Controller
 {
     public function index()
     {
+        PostController::ensureSeoPostsSynced();
         $baseUrl = env('CLIENT_URL', 'https://atsense.online');
         if ($baseUrl === 'http://localhost:3000') {
             $baseUrl = 'https://atsense.online'; // Force production URL for sitemap SEO

@@ -66,11 +66,52 @@ export function getBlogCoverImage(post: { cover_image?: string | null; category?
     return pool[hashKey(seed) % pool.length];
 }
 
+const FALLBACK_GRADIENTS: Array<[string, string, string]> = [
+    ['#312E81', '#4F46E5', '#06B6D4'],
+    ['#0F172A', '#3730A3', '#8B5CF6'],
+    ['#1E1B4B', '#2563EB', '#34D399'],
+    ['#1E293B', '#4338CA', '#EC4899'],
+    ['#0F172A', '#0284C7', '#6366F1'],
+    ['#3B0764', '#6D28D9', '#38BDF8'],
+];
+
 /**
- * Fallback URL if a remote cover image fails to load.
+ * Self-contained local SVG fallback if a remote cover image is blocked or fails to load.
  */
-export function getFallbackBlogImage(idx = 0): string {
-    return DEFAULT_BLOG_IMAGES[idx % DEFAULT_BLOG_IMAGES.length];
+export function getFallbackBlogImage(idx = 0, category?: string | null): string {
+    const [c1, c2, c3] = FALLBACK_GRADIENTS[Math.abs(idx) % FALLBACK_GRADIENTS.length];
+    const safeLabel = (category || 'ATSense Playbook')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="${c1}"/>
+      <stop offset="55%" stop-color="${c2}"/>
+      <stop offset="100%" stop-color="${c3}"/>
+    </linearGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+  <circle cx="980" cy="140" r="220" fill="rgba(255,255,255,0.08)"/>
+  <circle cx="200" cy="520" r="180" fill="rgba(255,255,255,0.06)"/>
+  <g transform="translate(100,210)">
+    <rect x="0" y="0" width="68" height="68" rx="18" fill="rgba(15,23,42,0.55)" stroke="rgba(255,255,255,0.35)" stroke-width="2"/>
+    <path d="M34 15L17 51H25.5L36.5 25L34 15Z" fill="#38BDF8"/>
+    <path d="M34 15L42.5 51H51L37.8 21.3C36.6 18.2 35.4 16.2 34 15Z" fill="#E0E7FF"/>
+    <path d="M20.5 41.5C27.5 37.6 38.8 35.6 48 37" stroke="#34D399" stroke-width="4" stroke-linecap="round" fill="none"/>
+    <text x="92" y="34" fill="#FFFFFF" font-family="Inter,system-ui,-apple-system,sans-serif" font-size="38" font-weight="800" letter-spacing="-0.5">ATSense Career Playbook</text>
+    <text x="92" y="72" fill="rgba(255,255,255,0.82)" font-family="Inter,system-ui,-apple-system,sans-serif" font-size="22" font-weight="600">${safeLabel} · 2026 Guide</text>
+  </g>
+</svg>`;
+
+    return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
 }
 
 /**

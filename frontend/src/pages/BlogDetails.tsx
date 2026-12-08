@@ -210,7 +210,7 @@ const BlogDetails = () => {
                                 const img = e.currentTarget;
                                 if (img.dataset.fallbackApplied) return;
                                 img.dataset.fallbackApplied = '1';
-                                img.src = getFallbackBlogImage(0);
+                                img.src = getFallbackBlogImage(0, post.category);
                             }}
                             className="w-full h-full object-cover"
                         />
@@ -337,7 +337,7 @@ const BlogDetails = () => {
                                                 const img = e.currentTarget;
                                                 if (img.dataset.fallbackApplied) return;
                                                 img.dataset.fallbackApplied = '1';
-                                                img.src = getFallbackBlogImage(idx + 1);
+                                                img.src = getFallbackBlogImage(idx + 1, related.category);
                                             }}
                                             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                                         />

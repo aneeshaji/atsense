@@ -517,7 +517,18 @@ HTML,
         ];
 
         foreach ($posts as $post) {
-            Post::updateOrCreate(['slug' => $post['slug']], $post);
+            $createdAt = $post['created_at'] ?? null;
+            $updatedAt = $post['updated_at'] ?? $now;
+            unset($post['created_at'], $post['updated_at']);
+
+            $model = Post::firstOrNew(['slug' => $post['slug']]);
+            $isNew = !$model->exists;
+            $model->fill($post);
+            if ($isNew && $createdAt) {
+                $model->created_at = $createdAt;
+            }
+            $model->updated_at = $updatedAt;
+            $model->save();
         }
     }
 }

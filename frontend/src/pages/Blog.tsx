@@ -113,7 +113,7 @@ const Blog = () => {
                         const img = e.currentTarget;
                         if (img.dataset.fallbackApplied) return;
                         img.dataset.fallbackApplied = '1';
-                        img.src = getFallbackBlogImage(idx);
+                        img.src = getFallbackBlogImage(idx, post.category);
                     }}
                     className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500"
                 />
@@ -281,7 +281,7 @@ const Blog = () => {
                                             const img = e.currentTarget;
                                             if (img.dataset.fallbackApplied) return;
                                             img.dataset.fallbackApplied = '1';
-                                            img.src = getFallbackBlogImage(0);
+                                            img.src = getFallbackBlogImage(0, spotlightPost.category);
                                         }}
                                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                                     />

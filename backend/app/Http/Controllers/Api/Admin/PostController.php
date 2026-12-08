@@ -4,15 +4,81 @@ namespace App\Http\Controllers\Api\Admin;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Schema;
 
 use App\Models\Post;
 
 class PostController extends Controller
 {
+    private const SEO_SEED_MIGRATIONS = [
+        '2026_12_01_100000_seed_growth_blog_posts',
+        '2026_12_04_080000_seed_customer_seo_blogs',
+    ];
+
+    /**
+     * Automatically seed new SEO blog posts after FTP deployments where CLI migrations haven't run yet.
+     */
+    public static function ensureSeoPostsSynced(): void
+    {
+        static $syncedInProcess = false;
+        if ($syncedInProcess) {
+            return;
+        }
+        $syncedInProcess = true;
+
+        try {
+            if (Cache::get('atsense_seo_blogs_2026_12_04_synced')) {
+                return;
+            }
+        } catch (\Throwable $e) {
+            // Ignore cache read issues and fall back to migrations table check
+        }
+
+        try {
+            if (!Schema::hasTable('posts') || !Schema::hasTable('migrations')) {
+                return;
+            }
+
+            $latestMigration = '2026_12_04_080000_seed_customer_seo_blogs';
+            if (DB::table('migrations')->where('migration', $latestMigration)->exists()) {
+                try {
+                    Cache::forever('atsense_seo_blogs_2026_12_04_synced', true);
+                } catch (\Throwable $e) {
+                    // Ignore cache write errors
+                }
+                return;
+            }
+
+            (new \Database\Seeders\BlogPostSeeder())->run();
+
+            $nextBatch = ((int) DB::table('migrations')->max('batch')) + 1;
+            foreach (self::SEO_SEED_MIGRATIONS as $migration) {
+                if (!DB::table('migrations')->where('migration', $migration)->exists()) {
+                    DB::table('migrations')->insert([
+                        'migration' => $migration,
+                        'batch' => $nextBatch,
+                    ]);
+                }
+            }
+
+            try {
+                Cache::forever('atsense_seo_blogs_2026_12_04_synced', true);
+            } catch (\Throwable $e) {
+                // Ignore cache write errors
+            }
+        } catch (\Throwable $e) {
+            Log::warning('Auto SEO blog sync skipped: ' . $e->getMessage());
+        }
+    }
+
     // Admin: List all posts
     public function index()
     {
-        return response()->json(Post::orderBy('created_at', 'desc')->paginate(15));
+        self::ensureSeoPostsSynced();
+        return response()->json(Post::orderBy('created_at', 'desc')->orderBy('id', 'desc')->paginate(25));
     }
 
     // AI: Generate Post
@@ -102,12 +168,28 @@ class PostController extends Controller
     // Public: List only published posts
     public function indexPublic()
     {
-        return response()->json(Post::where('is_published', true)->orderBy('created_at', 'desc')->get());
+        self::ensureSeoPostsSynced();
+        return response()->json(
+            Post::where('is_published', true)
+                ->orderBy('created_at', 'desc')
+                ->orderBy('id', 'desc')
+                ->get()
+        );
     }
 
-    // Public: View single published post by slug
+    // Public: View single published post by slug or ID
     public function showPublic($slug)
     {
-        return response()->json(Post::where('slug', $slug)->where('is_published', true)->firstOrFail());
+        self::ensureSeoPostsSynced();
+        return response()->json(
+            Post::where('is_published', true)
+                ->where(function ($query) use ($slug) {
+                    $query->where('slug', $slug);
+                    if (is_numeric($slug)) {
+                        $query->orWhere('id', (int) $slug);
+                    }
+                })
+                ->firstOrFail()
+        );
     }
 }
