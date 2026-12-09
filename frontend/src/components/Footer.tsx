@@ -100,9 +100,14 @@ const Footer = () => {
                             <BrandLogo size="md" />
                         </Link>
 
-                        <p className="text-gray-600 leading-relaxed max-w-sm mb-8 font-medium">
+                        <p className="text-gray-600 leading-relaxed max-w-sm mb-4 font-medium">
                             Helping job seekers land their dream jobs with AI-powered resume optimization and intelligent insights.
                         </p>
+
+                        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-indigo-50 border border-indigo-200/80 text-indigo-800 text-xs font-bold mb-6">
+                            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0" />
+                            <span>Moving to <strong className="text-indigo-950">atsense.in</strong> on Dec 20, 2026</span>
+                        </div>
 
                         <div className="mb-8">
                             <a href="https://www.producthunt.com/products/atsense?embed=true&amp;utm_source=badge-featured&amp;utm_medium=badge&amp;utm_campaign=badge-atsense" target="_blank" rel="noopener noreferrer">

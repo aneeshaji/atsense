@@ -1,6 +1,7 @@
 import { Outlet, useLocation } from 'react-router-dom';
 import Navbar from './Navbar';
 import Footer from './Footer';
+import DomainMigrationBanner from './DomainMigrationBanner';
 import { useSettings } from '../context/SettingsContext';
 import Maintenance from '../pages/Maintenance';
 
@@ -46,7 +47,7 @@ const Layout = () => {
     const renderContent = () => {
         if (isAppTools) {
             return (
-                <main className="flex-1 py-6 mt-16">
+                <main className="flex-1 py-6">
                     <div className="max-w-full mx-auto px-4 md:px-8 lg:px-12">
                         <Outlet />
                     </div>
@@ -56,7 +57,7 @@ const Layout = () => {
 
         if (isFullWidthPage) {
             return (
-                <main className="flex-1 mt-16 w-full">
+                <main className="flex-1 w-full">
                     <Outlet />
                 </main>
             );
@@ -64,7 +65,7 @@ const Layout = () => {
 
         // Standard content pages (privacy, terms, security, guides, etc.)
         return (
-            <main className="flex-1 mt-16 w-full max-w-[1680px] mx-auto px-4 sm:px-8 lg:px-12 py-8">
+            <main className="flex-1 w-full max-w-[1680px] mx-auto px-4 sm:px-8 lg:px-12 py-8">
                 <Outlet />
             </main>
         );
@@ -80,7 +81,8 @@ const Layout = () => {
             {/* Navbar is always visible at the top */}
             <Navbar />
 
-            <div className="flex-1 flex flex-col min-w-0 overflow-x-hidden">
+            <div className="flex-1 flex flex-col min-w-0 overflow-x-hidden pt-16">
+                <DomainMigrationBanner />
                 {renderContent()}
 
                 {/* Footer is hidden in App/Workspace views */}
