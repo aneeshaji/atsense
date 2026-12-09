@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Sparkles, X } from 'lucide-react';
+import { Info, X } from 'lucide-react';
 
 const DISMISS_KEY = 'atsense_domain_notice_dec20_dismissed';
 
@@ -35,38 +35,28 @@ export default function DomainMigrationBanner() {
         <div
             role="region"
             aria-label="Domain migration announcement"
-            className="w-full bg-gradient-to-r from-indigo-600 via-violet-600 to-indigo-600 text-white relative z-30 overflow-hidden shadow-sm"
+            className="w-full bg-amber-50 border-b border-amber-200 text-slate-900 relative z-30"
         >
-            {/* Subtle luminous ambient glow */}
-            <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_20%_50%,rgba(56,189,248,0.22),transparent_45%),radial-gradient(circle_at_80%_50%,rgba(232,121,249,0.2),transparent_45%)]" />
-
-            <div className="relative max-w-[1680px] mx-auto px-10 sm:px-14 py-2 flex items-center justify-center min-h-[38px]">
-                <div className="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-center text-xs sm:text-[13px] font-medium tracking-tight">
-                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/15 border border-white/25 text-[10px] font-extrabold uppercase tracking-wider text-white backdrop-blur-sm">
-                        <Sparkles size={10} className="text-amber-300" />
-                        Update
+            <div className="max-w-[1680px] mx-auto px-10 sm:px-14 py-2.5 flex items-center justify-center">
+                <p className="flex flex-wrap items-center justify-center gap-x-1.5 text-center text-[13px] sm:text-sm font-medium text-slate-800 leading-snug">
+                    <Info size={15} className="text-amber-600 shrink-0 mr-0.5" />
+                    <span>
+                        ATSense is moving to{' '}
+                        <strong className="font-extrabold text-indigo-700">atsense.in</strong>{' '}
+                        on <strong className="font-bold text-slate-950">December 20</strong>.
                     </span>
-
-                    <span className="text-white/95">
-                        We&apos;re moving to{' '}
-                        <strong className="inline-flex items-center px-2 py-0.5 rounded-md bg-white text-indigo-700 font-black shadow-sm mx-0.5">
-                            atsense.in
-                        </strong>{' '}
-                        on <strong className="font-extrabold text-white underline decoration-cyan-300/70 underline-offset-2">December 20</strong>
+                    <span className="hidden md:inline text-slate-600">
+                        All resumes, templates, and AI tools will continue working without interruption.
                     </span>
-
-                    <span className="hidden md:inline text-white/80 text-xs">
-                        · All tools, templates &amp; links stay seamless
-                    </span>
-                </div>
+                </p>
 
                 <button
                     type="button"
                     onClick={handleDismiss}
                     aria-label="Dismiss announcement"
-                    className="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 p-1 rounded-md text-white/75 hover:text-white hover:bg-white/15 transition-colors"
+                    className="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 p-1.5 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-amber-200/60 transition-colors"
                 >
-                    <X size={14} />
+                    <X size={15} />
                 </button>
             </div>
         </div>
