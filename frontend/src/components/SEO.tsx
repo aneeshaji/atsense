@@ -8,6 +8,7 @@ interface SEOProps {
     url?: string;
     schemas?: object[];
     type?: 'website' | 'article';
+    noIndex?: boolean;
 }
 
 const SEO = ({
@@ -18,6 +19,7 @@ const SEO = ({
     url = typeof window !== 'undefined' ? window.location.href : "https://atsense.online",
     schemas = [],
     type = 'website',
+    noIndex = false,
 }: SEOProps) => {
     const siteTitle = "ATSense";
     const fullTitle = title.includes(siteTitle) ? title : `${title} | ${siteTitle}`;
@@ -73,7 +75,7 @@ const SEO = ({
             <meta name="title" content={fullTitle} />
             <meta name="description" content={description} />
             <meta name="keywords" content={keywords} />
-            <meta name="robots" content="index, follow" />
+            <meta name="robots" content={noIndex ? "noindex, nofollow" : "index, follow"} />
             <meta name="author" content="ATSense" />
             <meta name="theme-color" content="#4f46e5" />
             <link rel="canonical" href={url} />

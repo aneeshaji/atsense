@@ -33,6 +33,7 @@ const GuideDetail = lazy(() => import('./pages/GuideDetail'));
 const SharedSpace = lazy(() => import('./pages/SharedSpace'));
 const CompanyTailorPage = lazy(() => import('./pages/CompanyTailorPage'));
 const ComparisonPage = lazy(() => import('./pages/ComparisonPage'));
+const NotFound = lazy(() => import('./pages/NotFound'));
 
 function LegacyBlogPostRedirect() {
     const { id } = useParams();
@@ -93,13 +94,16 @@ export default function App() {
                                 <Route path="/interview-prep" element={<InterviewSimulator />} />
                             </Route>
 
-                            {/* Root Route */}
+                            {/* Root & Fallback Routes */}
                             <Route path="/" element={<Layout />}>
                                 <Route index element={<Landing />} />
+                                <Route path="/grader" element={<Navigate to="/resume-grader" replace />} />
+                                <Route path="/linkedin" element={<Navigate to="/linkedin-optimizer" replace />} />
+                                <Route path="/matcher" element={<Navigate to="/job-matcher" replace />} />
+                                <Route path="/interview" element={<Navigate to="/interview-prep" replace />} />
+                                <Route path="/template" element={<Navigate to="/templates" replace />} />
+                                <Route path="*" element={<NotFound />} />
                             </Route>
-
-                            {/* 404 Fallback */}
-                            <Route path="*" element={<Navigate to="/builder" replace />} />
                         </Routes>
                         </Suspense>
                     </BrowserRouter>
