@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Globe, ArrowRight, X } from 'lucide-react';
+import { Sparkles, X } from 'lucide-react';
 
 const DISMISS_KEY = 'atsense_domain_notice_dec20_dismissed';
 
@@ -9,7 +9,6 @@ export default function DomainMigrationBanner() {
     useEffect(() => {
         try {
             const host = window.location.hostname.toLowerCase();
-            // Do not show the pre-move warning once already on atsense.in
             if (host === 'atsense.in' || host.endsWith('.atsense.in')) {
                 setDismissed(true);
                 return;
@@ -36,39 +35,38 @@ export default function DomainMigrationBanner() {
         <div
             role="region"
             aria-label="Domain migration announcement"
-            className="w-full bg-gradient-to-r from-indigo-950 via-indigo-900 to-slate-900 text-white border-b border-indigo-400/25 relative z-30"
+            className="w-full bg-gradient-to-r from-indigo-600 via-violet-600 to-indigo-600 text-white relative z-30 overflow-hidden shadow-sm"
         >
-            <div className="max-w-[1680px] mx-auto px-4 sm:px-8 lg:px-12 py-2.5 flex items-center justify-between gap-3">
-                <div className="flex items-center justify-center sm:justify-start flex-1 gap-2.5 min-w-0 text-xs sm:text-[13px] leading-snug">
-                    <span className="hidden md:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-400/15 border border-emerald-400/30 text-emerald-300 text-[10px] font-extrabold uppercase tracking-wider shrink-0">
-                        <Globe size={11} />
-                        Dec 20 Update
+            {/* Subtle luminous ambient glow */}
+            <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_20%_50%,rgba(56,189,248,0.22),transparent_45%),radial-gradient(circle_at_80%_50%,rgba(232,121,249,0.2),transparent_45%)]" />
+
+            <div className="relative max-w-[1680px] mx-auto px-10 sm:px-14 py-2 flex items-center justify-center min-h-[38px]">
+                <div className="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-center text-xs sm:text-[13px] font-medium tracking-tight">
+                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/15 border border-white/25 text-[10px] font-extrabold uppercase tracking-wider text-white backdrop-blur-sm">
+                        <Sparkles size={10} className="text-amber-300" />
+                        Update
                     </span>
 
-                    <p className="text-slate-100 font-medium whitespace-normal text-left">
-                        <span className="font-bold text-white">Domain Upgrade Notice:</span>{' '}
-                        ATSense is moving to{' '}
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-white/15 border border-white/20 font-extrabold text-cyan-300 mx-0.5">
+                    <span className="text-white/95">
+                        We&apos;re moving to{' '}
+                        <strong className="inline-flex items-center px-2 py-0.5 rounded-md bg-white text-indigo-700 font-black shadow-sm mx-0.5">
                             atsense.in
-                        </span>{' '}
-                        on <strong className="text-white">December 20, 2026</strong>.{' '}
-                        <span className="hidden lg:inline text-slate-300">
-                            All free AI tools, templates &amp; existing links will continue working seamlessly.
-                        </span>
-                    </p>
+                        </strong>{' '}
+                        on <strong className="font-extrabold text-white underline decoration-cyan-300/70 underline-offset-2">December 20</strong>
+                    </span>
 
-                    <span className="hidden xl:inline-flex items-center gap-1 text-[11px] font-bold text-cyan-300 shrink-0">
-                        <ArrowRight size={12} /> Bookmark atsense.in
+                    <span className="hidden md:inline text-white/80 text-xs">
+                        · All tools, templates &amp; links stay seamless
                     </span>
                 </div>
 
                 <button
                     type="button"
                     onClick={handleDismiss}
-                    aria-label="Dismiss domain update notice"
-                    className="p-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 transition-colors shrink-0"
+                    aria-label="Dismiss announcement"
+                    className="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 p-1 rounded-md text-white/75 hover:text-white hover:bg-white/15 transition-colors"
                 >
-                    <X size={15} />
+                    <X size={14} />
                 </button>
             </div>
         </div>

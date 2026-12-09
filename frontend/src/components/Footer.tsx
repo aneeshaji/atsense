@@ -106,7 +106,7 @@ const Footer = () => {
 
                         <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-indigo-50 border border-indigo-200/80 text-indigo-800 text-xs font-bold mb-6">
                             <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0" />
-                            <span>Moving to <strong className="text-indigo-950">atsense.in</strong> on Dec 20, 2026</span>
+                            <span>Moving to <strong className="text-indigo-950">atsense.in</strong> on December 20</span>
                         </div>
 
                         <div className="mb-8">
