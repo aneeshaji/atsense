@@ -29,7 +29,7 @@ const Footer = () => {
     };
 
     return (
-        <footer className="relative bg-slate-50 border-t border-slate-200 mt-auto overflow-hidden pb-16 md:pb-0">
+        <footer className="relative bg-slate-50 border-t border-slate-200 mt-auto overflow-hidden pb-16 md:pb-0 print:hidden">
             {/* Subtle background pattern */}
             <div className="absolute inset-0 overflow-hidden opacity-20">
                 <div className="absolute -top-40 -left-40 w-96 h-96 bg-indigo-100 rounded-full blur-[100px]"></div>

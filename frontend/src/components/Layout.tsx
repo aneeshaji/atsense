@@ -15,7 +15,7 @@ const Layout = () => {
         return <Maintenance />;
     }
     
-    // App/Workspace routes — inner max-w-7xl container, no footer
+    // App/Workspace routes container layout
     const isAppTools = [
         '/builder', 
         '/job-matcher', 
@@ -85,8 +85,7 @@ const Layout = () => {
                 <DomainMigrationBanner />
                 {renderContent()}
 
-                {/* Footer is hidden in App/Workspace views */}
-                {!isAppTools && <Footer />}
+                <Footer />
             </div>
         </div>
     );
