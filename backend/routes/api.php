@@ -41,6 +41,7 @@ Route::middleware(['auth:sanctum'])->group(function () {
     Route::post('/admin/leads/bulk-email', [AdminController::class, 'bulkEmailLeads']);
     Route::get('/admin/stats', [AdminController::class, 'getStats']);
     Route::post('/admin/drip/run', [AdminController::class, 'runDripNow']);
+    Route::post('/admin/domain-notice/run', [AdminController::class, 'runDomainNoticeNow']);
     Route::post('/admin/newsletter/broadcast', [AdminController::class, 'broadcastNewsletter']);
     Route::put('/admin/leads/{id}', [AdminController::class, 'updateLead']);
     Route::delete('/admin/leads/{id}', [AdminController::class, 'deleteLead']);
@@ -58,6 +59,7 @@ Route::middleware(['auth:sanctum'])->group(function () {
     Route::get('admin/activity-logs', [ActivityLogController::class, 'index']);
     Route::delete('admin/activity-logs', [ActivityLogController::class, 'purge']);
     Route::get('admin/cron-logs', [ActivityLogController::class, 'cronLogs']);
+    Route::get('admin/domain-notice-logs', [ActivityLogController::class, 'domainNoticeLogs']);
 });
 
 // Public Endpoints for CMS

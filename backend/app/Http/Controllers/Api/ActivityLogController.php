@@ -73,14 +73,29 @@ class ActivityLogController extends Controller
      */
     public function cronLogs()
     {
-        $logPath = storage_path('logs/drip-cron.log');
+        return response()->json($this->readGroupedCronLog('logs/drip-cron.log', 'Starting Drip Sequence'));
+    }
+
+    /**
+     * GET /admin/domain-notice-logs
+     * Returns the latest runs from storage/logs/domain-notice-cron.log with the newest run at the top.
+     */
+    public function domainNoticeLogs()
+    {
+        return response()->json($this->readGroupedCronLog('logs/domain-notice-cron.log', 'Starting Domain Move Notice'));
+    }
+
+    private function readGroupedCronLog(string $relativeStoragePath, string $blockPrefix): array
+    {
+        $displayPath = 'storage/' . ltrim($relativeStoragePath, '/');
+        $logPath = storage_path($relativeStoragePath);
         if (!file_exists($logPath)) {
-            return response()->json([
+            return [
                 'exists' => false,
-                'path' => 'storage/logs/drip-cron.log',
+                'path' => $displayPath,
                 'updated_at' => null,
                 'content' => '',
-            ]);
+            ];
         }
 
         $raw = @file_get_contents($logPath) ?: '';
@@ -91,7 +106,7 @@ class ActivityLogController extends Controller
         $runs = [];
         $currentRun = [];
         foreach ($tailLines as $line) {
-            if (str_starts_with($line, 'Starting Drip Sequence') && !empty($currentRun)) {
+            if (str_starts_with($line, $blockPrefix) && !empty($currentRun)) {
                 $runs[] = implode("\n", $currentRun);
                 $currentRun = [$line];
             } else {
@@ -104,12 +119,12 @@ class ActivityLogController extends Controller
 
         $orderedContent = implode("\n" . str_repeat('─', 48) . "\n", array_reverse($runs));
 
-        return response()->json([
+        return [
             'exists' => true,
-            'path' => 'storage/logs/drip-cron.log',
+            'path' => $displayPath,
             'updated_at' => date('c', filemtime($logPath)),
             'total_lines' => count($lines),
             'content' => $orderedContent,
-        ]);
+        ];
     }
 }

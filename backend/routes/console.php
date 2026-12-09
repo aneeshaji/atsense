@@ -9,8 +9,14 @@ Artisan::command('inspire', function () {
 })->purpose('Display an inspiring quote');
 
 // Drip email sequence — runs daily at 09:00 IST (UTC+5:30 = 03:30 UTC).
-// IMPORTANT: This only fires when cPanel cron calls `php artisan schedule:run` every minute.
-// cPanel cron command:
-//   * * * * * /usr/local/bin/php /home/yhlnnntq/atsense.online/api/artisan schedule:run >> /home/yhlnnntq/atsense.online/api/storage/logs/schedule.log 2>&1
+// Domain move announcement (atsense.online -> atsense.in on Dec 20) — sends up to 50 un-notified customers/hour.
+// IMPORTANT: Scheduled tasks fire automatically when cPanel calls `php artisan schedule:run` every minute:
+//   * * * * * /usr/local/bin/ea-php82 /home/yhlnnntq/atsense.online/api/artisan schedule:run >> /dev/null 2>&1
+// Or run domain notice directly via cPanel cron:
+//   0 * * * * /usr/local/bin/ea-php82 /home/yhlnnntq/atsense.online/api/artisan domain:notify-move --limit=50 >> /home/yhlnnntq/atsense.online/api/storage/logs/domain-notice-cron.log 2>&1
 Schedule::command('drip:send')->dailyAt('03:30');
+Schedule::command('domain:notify-move --limit=50')
+    ->hourly()
+    ->withoutOverlapping()
+    ->appendOutputTo(storage_path('logs/domain-notice-cron.log'));
 

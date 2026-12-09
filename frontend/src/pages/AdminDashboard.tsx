@@ -90,6 +90,11 @@ interface Stats {
         day7_sent: number;
         last_run_at: string | null;
     };
+    domain_notice_stats?: {
+        notified: number;
+        pending: number;
+        last_run_at: string | null;
+    };
 }
 
 type View = 'overview' | 'leads' | 'enquiries' | 'analytics' | 'blog' | 'templates' | 'site_settings' | 'settings' | 'activity_log';
@@ -238,6 +243,8 @@ function AdminDashboard() {
     const [expandedLog, setExpandedLog] = useState<number | null>(null);
     const [cronLog, setCronLog] = useState<{ exists: boolean; path: string; updated_at: string | null; total_lines?: number; content: string } | null>(null);
     const [cronLogLoading, setCronLogLoading] = useState(false);
+    const [domainNoticeLog, setDomainNoticeLog] = useState<{ exists: boolean; path: string; updated_at: string | null; total_lines?: number; content: string } | null>(null);
+    const [domainNoticeLogLoading, setDomainNoticeLogLoading] = useState(false);
 
     // Contact Enquiries & Newsletter state
     const [enquiries, setEnquiries] = useState<PaginatedLeads | null>(null);
@@ -248,6 +255,9 @@ function AdminDashboard() {
     const [enquiryStatus, setEnquiryStatus] = useState('all');
     const [runningDrip, setRunningDrip] = useState(false);
     const [dripResult, setDripResult] = useState<string | null>(null);
+    const [runningDomainNotice, setRunningDomainNotice] = useState(false);
+    const [domainNoticeResult, setDomainNoticeResult] = useState<string | null>(null);
+    const [domainNoticeTestEmail, setDomainNoticeTestEmail] = useState('');
     const [showBroadcastModal, setShowBroadcastModal] = useState(false);
     const [broadcastSubject, setBroadcastSubject] = useState('ATSense Weekly Career & Resume Tips');
     const [broadcastBody, setBroadcastBody] = useState('Hi {name},\n\nHere are this week\'s top ATS resume tips from ATSense:\n\n1. Tailor your bullet points to match exact job description keywords.\n2. Quantify your achievements with clear metrics.\n\nTry Deep Tailor free at https://atsense.online/builder');
@@ -593,6 +603,30 @@ function AdminDashboard() {
         }
     };
 
+    const handleRunDomainNotice = async (opts: { dryRun?: boolean; testEmail?: string } = {}) => {
+        const token = getToken();
+        if (!token) return;
+        setRunningDomainNotice(true);
+        setDomainNoticeResult(null);
+        try {
+            const params = new URLSearchParams({ limit: '50' });
+            if (opts.dryRun) params.set('dry_run', '1');
+            if (opts.testEmail) params.set('test', opts.testEmail.trim());
+            const res = await api.post(`/admin/domain-notice/run?${params}`, {}, {
+                headers: { Authorization: `Bearer ${token}` },
+            });
+            setDomainNoticeResult(res.data?.output || res.data?.message || 'Domain notice batch completed.');
+            if (!opts.dryRun && !opts.testEmail) {
+                await fetchStats();
+                await fetchDomainNoticeLogs();
+            }
+        } catch (err: any) {
+            setDomainNoticeResult(err.response?.data?.message || 'Failed to run domain notice emails.');
+        } finally {
+            setRunningDomainNotice(false);
+        }
+    };
+
     const handleSendBroadcast = async (e: React.FormEvent) => {
         e.preventDefault();
         const token = getToken();
@@ -661,10 +695,26 @@ function AdminDashboard() {
         }
     }, []);
 
+    const fetchDomainNoticeLogs = useCallback(async () => {
+        const token = getToken(); if (!token) return;
+        setDomainNoticeLogLoading(true);
+        try {
+            const res = await api.get('/admin/domain-notice-logs', {
+                headers: { Authorization: `Bearer ${token}` }
+            });
+            setDomainNoticeLog(res.data);
+        } catch {
+            // ignore
+        } finally {
+            setDomainNoticeLogLoading(false);
+        }
+    }, []);
+
     useEffect(() => {
         if (view === 'activity_log') {
             fetchLogs(1, logLevel, logSearch, logDateFrom, logDateTo);
             fetchCronLogs();
+            fetchDomainNoticeLogs();
         }
     }, [view]);
 
@@ -1907,6 +1957,85 @@ function AdminDashboard() {
                                     )}
                                 </div>
                             </div>
+
+                            {/* Domain Move Customer Notification Cron */}
+                            <div className="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-xs space-y-4">
+                                <div className="flex flex-wrap items-center justify-between gap-3">
+                                    <div>
+                                        <div className="flex items-center gap-2">
+                                            <h3 className="text-sm font-bold text-slate-900">Domain Move Email Cron (atsense.online &rarr; atsense.in)</h3>
+                                            <span className="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                                                Dec 20 Notice
+                                            </span>
+                                        </div>
+                                        <p className="text-xs text-slate-400 mt-0.5">
+                                            Sends up to 50 un-notified customers per run without duplicates. Last run:{' '}
+                                            {stats?.domain_notice_stats?.last_run_at ? (
+                                                <span className="font-semibold text-emerald-600">
+                                                    {new Date(stats.domain_notice_stats.last_run_at).toLocaleString('en-GB', {
+                                                        day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit'
+                                                    })}
+                                                </span>
+                                            ) : (
+                                                <span className="font-semibold text-amber-600">Not recorded yet</span>
+                                            )}
+                                        </p>
+                                    </div>
+                                    <div className="flex flex-wrap items-center gap-2">
+                                        <input
+                                            type="email"
+                                            placeholder="Test email…"
+                                            value={domainNoticeTestEmail}
+                                            onChange={e => setDomainNoticeTestEmail(e.target.value)}
+                                            className="px-3 py-1.5 rounded-xl border border-slate-200 text-xs font-medium bg-slate-50 focus:outline-none focus:ring-2 focus:ring-indigo-100 w-44"
+                                        />
+                                        <button
+                                            onClick={() => domainNoticeTestEmail.trim() && handleRunDomainNotice({ testEmail: domainNoticeTestEmail })}
+                                            disabled={runningDomainNotice || !domainNoticeTestEmail.trim()}
+                                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 disabled:opacity-50"
+                                        >
+                                            Send Test
+                                        </button>
+                                        <button
+                                            onClick={() => handleRunDomainNotice({ dryRun: true })}
+                                            disabled={runningDomainNotice}
+                                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 disabled:opacity-50"
+                                        >
+                                            Preview (Dry Run)
+                                        </button>
+                                        <button
+                                            onClick={() => handleRunDomainNotice()}
+                                            disabled={runningDomainNotice}
+                                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50"
+                                        >
+                                            <Zap size={13} /> {runningDomainNotice ? 'Sending…' : 'Run Batch (50)'}
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+                                    <div className="p-3 rounded-xl bg-emerald-50/70 border border-emerald-100">
+                                        <p className="text-[11px] font-bold text-emerald-700">Notified</p>
+                                        <p className="text-lg font-black text-emerald-900 mt-0.5">{stats?.domain_notice_stats?.notified ?? 0}</p>
+                                    </div>
+                                    <div className="p-3 rounded-xl bg-amber-50/70 border border-amber-100">
+                                        <p className="text-[11px] font-bold text-amber-700">Pending</p>
+                                        <p className="text-lg font-black text-amber-900 mt-0.5">{stats?.domain_notice_stats?.pending ?? 0}</p>
+                                    </div>
+                                    <div className="col-span-2 p-3 rounded-xl bg-slate-50 border border-slate-200/70 text-left flex flex-col justify-center">
+                                        <p className="text-[11px] font-bold text-slate-500">Artisan / cPanel Command</p>
+                                        <code className="text-[11px] font-mono text-slate-800 truncate mt-0.5">
+                                            php artisan domain:notify-move --limit=50
+                                        </code>
+                                    </div>
+                                </div>
+
+                                {domainNoticeResult && (
+                                    <pre className="text-[11px] bg-slate-50 border border-slate-200 rounded-xl p-3 text-slate-700 whitespace-pre-wrap font-mono max-h-48 overflow-y-auto">
+                                        {domainNoticeResult}
+                                    </pre>
+                                )}
+                            </div>
                         </div>
                     )}
 
@@ -2021,6 +2150,59 @@ function AdminDashboard() {
                                 ) : (
                                     <p className="text-xs text-slate-500 bg-slate-50 border border-slate-200/70 rounded-xl px-3.5 py-2.5">
                                         No <code className="font-mono text-slate-700">drip-cron.log</code> file found yet. It will appear after the cPanel cron runs with logging enabled.
+                                    </p>
+                                )}
+                            </div>
+
+                            {/* Domain Move Notice Cron File Log Viewer */}
+                            <div className="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-4 sm:p-5 space-y-3">
+                                <div className="flex flex-wrap items-center justify-between gap-2">
+                                    <div>
+                                        <h3 className="text-sm font-bold text-slate-900">Domain Move Notice Cron Log</h3>
+                                        <p className="text-[11px] text-slate-400">
+                                            {domainNoticeLog?.path || 'storage/logs/domain-notice-cron.log'}
+                                            {domainNoticeLog?.updated_at && (
+                                                <> · Updated {new Date(domainNoticeLog.updated_at).toLocaleString('en-GB', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' })}</>
+                                            )}
+                                        </p>
+                                    </div>
+                                    <div className="flex items-center gap-2">
+                                        <button
+                                            onClick={() => handleRunDomainNotice({ dryRun: true })}
+                                            disabled={runningDomainNotice}
+                                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 disabled:opacity-50"
+                                        >
+                                            Preview (Dry Run)
+                                        </button>
+                                        <button
+                                            onClick={() => handleRunDomainNotice()}
+                                            disabled={runningDomainNotice}
+                                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50"
+                                        >
+                                            <Zap size={12} /> {runningDomainNotice ? 'Sending…' : 'Run Notice Batch'}
+                                        </button>
+                                        <button
+                                            onClick={fetchDomainNoticeLogs}
+                                            disabled={domainNoticeLogLoading}
+                                            className="p-1.5 text-slate-500 hover:text-indigo-600 rounded-xl border border-slate-200"
+                                            title="Refresh domain notice cron log"
+                                        >
+                                            <RefreshCw size={14} className={domainNoticeLogLoading ? 'animate-spin' : ''} />
+                                        </button>
+                                    </div>
+                                </div>
+                                {domainNoticeResult && (
+                                    <pre className="text-[11px] bg-emerald-50/70 border border-emerald-200 rounded-xl p-3 text-slate-800 whitespace-pre-wrap font-mono max-h-48 overflow-y-auto">
+                                        {domainNoticeResult}
+                                    </pre>
+                                )}
+                                {domainNoticeLog?.exists ? (
+                                    <pre className="text-[11px] bg-slate-900 text-slate-100 rounded-xl p-3.5 whitespace-pre-wrap font-mono max-h-56 overflow-y-auto">
+                                        {domainNoticeLog.content || '(Log file is empty)'}
+                                    </pre>
+                                ) : (
+                                    <p className="text-xs text-slate-500 bg-slate-50 border border-slate-200/70 rounded-xl px-3.5 py-2.5">
+                                        No <code className="font-mono text-slate-700">domain-notice-cron.log</code> file found yet. It will appear after the first scheduled or manual batch run.
                                     </p>
                                 )}
                             </div>

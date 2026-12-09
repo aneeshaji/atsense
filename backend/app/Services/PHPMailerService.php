@@ -875,4 +875,89 @@ HTML;
             $body
         );
     }
+
+    /**
+     * Send domain move announcement (atsense.online -> atsense.in on December 20).
+     */
+    public function sendDomainMigrationEmail(string $email, string $name = 'there'): array
+    {
+        $safeName = htmlspecialchars($name ?: 'there', ENT_QUOTES, 'UTF-8');
+        $subject  = 'Important: ATSense is moving to atsense.in on December 20';
+
+        $html = <<<HTML
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"></head>
+<body style="margin:0;padding:0;background-color:#0b0f19;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#e2e8f0;">
+  <table width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#0b0f19;padding:32px 16px;">
+    <tr>
+      <td align="center">
+        <table width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px;background-color:#111827;border-radius:16px;border:1px solid #1e293b;overflow:hidden;">
+          <tr>
+            <td style="background:linear-gradient(135deg,#0f172a,#312e81);padding:28px 32px;border-bottom:1px solid #334155;">
+              <div style="display:inline-block;padding:6px 14px;border-radius:999px;background-color:#020617;border:1px solid #34d399;color:#6ee7b7;font-size:12px;font-weight:800;margin-bottom:14px;">
+                atsense.online &rarr; atsense.in
+              </div>
+              <h1 style="margin:0;color:#ffffff;font-size:22px;font-weight:800;line-height:1.3;">
+                We're moving to atsense.in on December 20
+              </h1>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:28px 32px;">
+              <p style="margin:0 0 14px;font-size:15px;color:#f8fafc;font-weight:600;">Hi {$safeName},</p>
+              <p style="margin:0 0 16px;font-size:14px;color:#cbd5e1;line-height:1.7;">
+                Thank you for using ATSense for your resume optimization and job search. We are upgrading our web address from <strong style="color:#ffffff;">atsense.online</strong> to <strong style="color:#6ee7b7;">atsense.in</strong> starting <strong style="color:#ffffff;">December 20</strong>.
+              </p>
+              <div style="background-color:#0f172a;border:1px solid #1e293b;border-radius:12px;padding:18px 20px;margin:0 0 20px;">
+                <p style="margin:0 0 10px;font-size:13px;font-weight:700;color:#ffffff;">What this means for you:</p>
+                <ul style="margin:0;padding-left:18px;font-size:13px;color:#cbd5e1;line-height:1.7;">
+                  <li><strong style="color:#ffffff;">Everything stays 100% free:</strong> AI Resume Builder, Free ATS Grader, Job Matcher, Cover Letter Generator, LinkedIn Optimizer, and Interview Prep remain unlocked.</li>
+                  <li><strong style="color:#ffffff;">Automatic redirects:</strong> Any saved <code style="color:#a5b4fc;">atsense.online</code> links will forward automatically to <strong style="color:#6ee7b7;">atsense.in</strong>.</li>
+                  <li><strong style="color:#ffffff;">Quick tip:</strong> If you have an unfinished resume draft open in your browser, remember to export your PDF before December 20 since browser drafts are stored per domain.</li>
+                </ul>
+              </div>
+              <table cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                  <td style="border-radius:10px;background-color:#4f46e5;">
+                    <a href="https://atsense.online/builder" style="display:inline-block;padding:12px 22px;color:#ffffff;text-decoration:none;font-size:13px;font-weight:700;">
+                      Open AI Resume Builder &rarr;
+                    </a>
+                  </td>
+                </tr>
+              </table>
+              <p style="margin:22px 0 0;font-size:12px;color:#94a3b8;line-height:1.6;">
+                Please update your bookmarks to <strong style="color:#e2e8f0;">atsense.in</strong> from December 20 onward. Reply anytime if you need assistance.
+              </p>
+            </td>
+          </tr>
+          <tr>
+            <td style="background-color:#0b0f19;border-top:1px solid #1e293b;padding:16px 24px;text-align:center;font-size:11px;color:#64748b;">
+              ATSense &middot; Moving from <a href="https://atsense.online" style="color:#818cf8;text-decoration:none;">atsense.online</a> to <strong style="color:#6ee7b7;">atsense.in</strong> on December 20
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>
+HTML;
+
+        $altBody = "Hi {$name},\n\n"
+            . "ATSense is moving from atsense.online to atsense.in on December 20.\n\n"
+            . "What stays the same:\n"
+            . "- All free AI tools (Resume Builder, ATS Grader, Job Matcher, Cover Letters, LinkedIn Optimizer, Interview Prep) remain unlocked.\n"
+            . "- Existing atsense.online links will redirect automatically.\n"
+            . "- Tip: Export any active browser resume draft as a PDF before December 20.\n\n"
+            . "Open Resume Builder: https://atsense.online/builder\n\n"
+            . "– The ATSense Team";
+
+        return $this->send(
+            ['email' => $email, 'name' => $name ?: 'there'],
+            $subject,
+            $html,
+            $altBody
+        );
+    }
 }

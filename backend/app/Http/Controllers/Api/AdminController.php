@@ -388,6 +388,35 @@ class AdminController extends Controller
             'last_run_at' => ActivityLog::where('action', 'DRIP_CRON_RUN')->latest()->value('created_at'),
         ];
 
+        // Domain move notice stats
+        $domainNoticeStats = [
+            'notified' => 0,
+            'pending' => 0,
+            'last_run_at' => ActivityLog::where('action', 'DOMAIN_NOTICE_CRON_RUN')->latest()->value('created_at'),
+        ];
+        try {
+            \App\Console\Commands\SendDomainMoveNoticeCommand::ensureTrackingColumn();
+            $notifiedSet = ResumeLead::whereNotNull('domain_move_notified_at')
+                ->whereNotNull('email')
+                ->pluck('email')
+                ->map(fn ($e) => strtolower(trim((string) $e)))
+                ->filter()
+                ->unique()
+                ->flip()
+                ->all();
+            $validUnique = ResumeLead::whereNotNull('email')
+                ->where('email', 'not like', 'unknown_%')
+                ->pluck('email')
+                ->map(fn ($e) => strtolower(trim((string) $e)))
+                ->filter(fn ($e) => filter_var($e, FILTER_VALIDATE_EMAIL))
+                ->unique();
+            $notifiedCount = $validUnique->filter(fn ($e) => isset($notifiedSet[$e]))->count();
+            $domainNoticeStats['notified'] = $notifiedCount;
+            $domainNoticeStats['pending']  = max(0, $validUnique->count() - $notifiedCount);
+        } catch (\Throwable $e) {
+            Log::warning('Domain notice stats skipped: ' . $e->getMessage());
+        }
+
         return response()->json([
             'total_leads' => $totalLeads,
             'leads_today' => $leadsToday,
@@ -400,6 +429,7 @@ class AdminController extends Controller
             'unique_emails' => $uniqueEmails,
             'duplicate_emails_count' => $duplicateEmailsCount,
             'drip_stats' => $dripStats,
+            'domain_notice_stats' => $domainNoticeStats,
         ]);
     }
 
@@ -419,6 +449,41 @@ class AdminController extends Controller
         } catch (\Throwable $e) {
             return response()->json([
                 'message' => 'Failed to run drip emails: ' . $e->getMessage(),
+            ], 500);
+        }
+    }
+
+    public function runDomainNoticeNow(Request $request)
+    {
+        $dryRun = filter_var($request->query('dry_run', false), FILTER_VALIDATE_BOOLEAN);
+        $testEmail = trim((string) $request->query('test', ''));
+        $limit = max(1, min(200, (int) $request->query('limit', 50)));
+
+        try {
+            $args = ['--limit' => $limit];
+            if ($dryRun) {
+                $args['--dry-run'] = true;
+            }
+            if ($testEmail !== '') {
+                $args['--test'] = $testEmail;
+            }
+
+            \Illuminate\Support\Facades\Artisan::call('domain:notify-move', $args);
+            $output = trim(\Illuminate\Support\Facades\Artisan::output());
+
+            if (!$dryRun && $testEmail === '' && $output !== '') {
+                @file_put_contents(storage_path('logs/domain-notice-cron.log'), $output . "\n", FILE_APPEND);
+            }
+
+            return response()->json([
+                'message' => $testEmail !== ''
+                    ? "Test domain notice sent to {$testEmail}."
+                    : ($dryRun ? 'Dry-run preview completed (no emails sent).' : 'Domain move notice batch executed.'),
+                'output'  => $output,
+            ]);
+        } catch (\Throwable $e) {
+            return response()->json([
+                'message' => 'Failed to run domain move notice: ' . $e->getMessage(),
             ], 500);
         }
     }
