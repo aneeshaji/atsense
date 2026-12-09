@@ -10,6 +10,7 @@ import { useModal } from '../context/ModalContext';
 import { useReactToPrint } from 'react-to-print';
 import { trackEvent, ANALYTICS_EVENTS } from '../services/analytics';
 import { ATS_TEMPLATES, ResumeTemplateRenderer } from '../templates/templateRegistry';
+import BrandLoader from '../components/BrandLoader';
 import {
     Download,
     Trash2,
@@ -936,13 +937,7 @@ export default function Builder() {
                             {/* Preview Content */}
                             {importing ? (
                                 <div className="flex-1 flex flex-col items-center justify-center p-8 bg-gray-900 mx-4 my-4 rounded-xl border border-white/5">
-                                    <div className="relative w-14 h-14 mb-4 flex items-center justify-center">
-                                        <div className="absolute inset-0 rounded-2xl bg-indigo-500/20 animate-ping" />
-                                        <div className="relative w-12 h-12 rounded-2xl bg-gradient-to-tr from-indigo-600 to-violet-600 flex items-center justify-center shadow-lg shadow-indigo-500/30">
-                                            <Sparkles className="text-white animate-pulse" size={22} />
-                                        </div>
-                                    </div>
-                                    <h4 className="text-sm font-bold text-white mb-1">Parsing Resume with AI...</h4>
+                                    <BrandLoader dark label="Parsing Resume with AI…" className="py-4" />
                                     <p className="text-xs text-white/40 text-center max-w-xs mb-6">Structuring your experience, skills, and details into the live preview template</p>
                                     <div className="w-full max-w-xs space-y-2.5">
                                         <div className="h-4 bg-white/10 rounded-md animate-pulse w-3/4 mx-auto" />

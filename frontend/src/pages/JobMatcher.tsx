@@ -7,6 +7,7 @@ import {
     CheckCircle2, XCircle, Loader2, Search, ArrowRight, Zap, Target, Layers 
 } from 'lucide-react';
 import SEO from '../components/SEO';
+import BrandLoader from '../components/BrandLoader';
 import type { Resume, JobMatchResult } from '../types';
 
 function JobMatcher() {
@@ -80,8 +81,7 @@ function JobMatcher() {
     if (initialLoading) {
         return (
             <div className="min-h-screen flex flex-col items-center justify-center bg-slate-50 text-slate-900">
-                <Activity className="animate-spin text-indigo-600 mb-4" size={32} />
-                <h2 className="text-lg font-bold text-slate-600">Synchronizing AI Telemetry...</h2>
+                <BrandLoader fullScreen label="Synchronizing Job Matcher…" />
             </div>
         );
     }

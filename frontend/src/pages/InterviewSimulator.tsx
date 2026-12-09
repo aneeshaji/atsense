@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import api from '../services/api';
+import BrandLoader from '../components/BrandLoader';
 import { 
   ArrowLeft, 
   MessageSquare, 
@@ -93,8 +94,7 @@ const InterviewSimulator: React.FC = () => {
     if (initialLoading) {
         return (
             <div className="min-h-[60vh] flex flex-col items-center justify-center bg-gray-50 p-6">
-                <Loader2 className="animate-spin text-indigo-600 mb-4" size={32} />
-                <h2 className="text-xl font-bold text-gray-900">Syncing Simulator...</h2>
+                <BrandLoader label="Syncing Interview Simulator…" />
             </div>
         );
     }

@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route, Navigate, useParams } from 'react-router-
 import { AuthProvider } from './context/AuthContext';
 import { ModalProvider } from './context/ModalContext';
 import Layout from './components/Layout';
+import BrandLoader from './components/BrandLoader';
 import ScrollToTop from './components/ScrollToTop';
 import AnalyticsManager from './components/AnalyticsManager';
 import { SettingsProvider } from './context/SettingsContext';
@@ -39,8 +40,8 @@ function LegacyBlogPostRedirect() {
 }
 
 const PageLoader = () => (
-    <div className="min-h-[60vh] flex items-center justify-center">
-        <div className="w-8 h-8 border-4 border-indigo-100 border-t-indigo-600 rounded-full animate-spin" />
+    <div className="min-h-screen bg-white flex items-center justify-center">
+        <BrandLoader fullScreen label="Preparing ATSense Workspace…" />
     </div>
 );
 

@@ -2,6 +2,7 @@ import { useParams, Link } from 'react-router-dom';
 import { useState, useEffect } from 'react';
 import { ArrowLeft, CheckCircle, ChevronRight, Sparkles, Star, Download, LayoutTemplate } from 'lucide-react';
 import SEO from '../components/SEO';
+import BrandLoader from '../components/BrandLoader';
 import api from '../services/api';
 
 // Industry-specific SEO data for programmatic pages
@@ -131,7 +132,7 @@ export default function TemplateDetail() {
     if (loading) {
         return (
             <div className="min-h-screen bg-white flex items-center justify-center">
-                <div className="w-10 h-10 border-4 border-indigo-100 border-t-indigo-600 rounded-full animate-spin" />
+                <BrandLoader fullScreen label="Loading Template Specs…" />
             </div>
         );
     }

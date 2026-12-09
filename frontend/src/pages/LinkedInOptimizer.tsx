@@ -6,6 +6,7 @@ import {
     Briefcase, FileText, ArrowRight, Zap, Target, Layers 
 } from 'lucide-react';
 import SEO from '../components/SEO';
+import BrandLoader from '../components/BrandLoader';
 import type { Resume } from '../types';
 
 interface LinkedInData {
@@ -105,8 +106,7 @@ const LinkedInOptimizer = () => {
     if (initialLoading) {
         return (
             <div className="min-h-screen flex flex-col items-center justify-center bg-slate-50 text-slate-900">
-                <Loader2 className="animate-spin text-indigo-600 mb-4" size={32} />
-                <h2 className="text-lg font-bold text-slate-600">Calibrating Profile Intelligence...</h2>
+                <BrandLoader fullScreen label="Calibrating LinkedIn Optimizer…" />
             </div>
         );
     }

@@ -5,6 +5,7 @@ import {
     ArrowRight, ShieldCheck, Zap, Download, ExternalLink, Star 
 } from 'lucide-react';
 import SEO from '../components/SEO';
+import BrandLoader from '../components/BrandLoader';
 import api from '../services/api';
 import { ATS_TEMPLATES } from '../templates/templateRegistry';
 
@@ -127,9 +128,7 @@ export default function Templates() {
 
                 {/* Main Premium Templates Section */}
                 {loading ? (
-                    <div className="flex justify-center items-center py-24">
-                        <div className="w-12 h-12 border-4 border-indigo-500/20 border-t-indigo-500 rounded-full animate-spin"></div>
-                    </div>
+                    <BrandLoader dark label="Loading ATS-Safe Templates…" />
                 ) : (
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-20">
                         {filteredTemplates.map((tpl) => (

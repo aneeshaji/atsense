@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { Save, Globe, Info, BarChart3, Search, Code } from 'lucide-react';
 
 import api from '../../services/api';
+import BrandLoader from '../BrandLoader';
 
 export default function AdminSettings() {
     const [settings, setSettings] = useState<{setting_key: string, setting_value: string, description: string}[]>([]);
@@ -53,10 +54,7 @@ export default function AdminSettings() {
     const findSetting = (key: string) => settings.find(s => s.setting_key === key);
 
     if (loading) return (
-        <div className="p-12 text-center">
-            <div className="w-10 h-10 border-3 border-indigo-100 border-t-indigo-600 rounded-full animate-spin mx-auto mb-4" />
-            <p className="text-gray-400 text-xs font-bold uppercase tracking-widest">Polling System Matrix...</p>
-        </div>
+        <BrandLoader label="Loading Platform Settings…" />
     );
 
     return (

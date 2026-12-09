@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useNavigate, useParams, Link } from 'react-router-dom';
 import api from '../services/api';
+import BrandLoader from '../components/BrandLoader';
 import { Sparkles, FileText, Briefcase, Building2, Copy, ArrowLeft, Loader2, Check } from 'lucide-react';
 import { useModal } from '../context/ModalContext';
 
@@ -165,8 +166,7 @@ function CoverLetterGenerator() {
     if (initialLoading) {
         return (
             <div className="min-h-[60vh] flex flex-col items-center justify-center bg-gray-50 p-6">
-                <Loader2 className="animate-spin text-indigo-600 mb-4" size={32} />
-                <h2 className="text-xl font-bold text-gray-900">Loading Configuration...</h2>
+                <BrandLoader label="Loading Cover Letter Studio…" />
             </div>
         );
     }

@@ -5,6 +5,7 @@ import {
     User, Tag, Sparkles, ArrowRight, Check, FileCheck2, Briefcase, FileText, MessageSquare
 } from 'lucide-react';
 import SEO from '../components/SEO';
+import BrandLoader from '../components/BrandLoader';
 import BlogLeadMagnet from '../components/BlogLeadMagnet';
 import api from '../services/api';
 import parse from 'html-react-parser';
@@ -87,7 +88,7 @@ const BlogDetails = () => {
     if (loading) {
         return (
             <div className="min-h-screen bg-white flex items-center justify-center">
-                <div className="w-12 h-12 border-4 border-indigo-100 border-t-indigo-600 rounded-full animate-spin" />
+                <BrandLoader fullScreen label="Loading Career Guide…" />
             </div>
         );
     }
