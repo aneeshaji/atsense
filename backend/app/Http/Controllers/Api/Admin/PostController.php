@@ -16,6 +16,7 @@ class PostController extends Controller
     private const SEO_SEED_MIGRATIONS = [
         '2026_12_01_100000_seed_growth_blog_posts',
         '2026_12_04_080000_seed_customer_seo_blogs',
+        '2026_12_10_070000_seed_december_career_blogs',
     ];
 
     /**
@@ -30,7 +31,7 @@ class PostController extends Controller
         $syncedInProcess = true;
 
         try {
-            if (Cache::get('atsense_seo_blogs_2026_12_04_synced')) {
+            if (Cache::get('atsense_seo_blogs_2026_12_10_synced')) {
                 return;
             }
         } catch (\Throwable $e) {
@@ -42,10 +43,10 @@ class PostController extends Controller
                 return;
             }
 
-            $latestMigration = '2026_12_04_080000_seed_customer_seo_blogs';
+            $latestMigration = '2026_12_10_070000_seed_december_career_blogs';
             if (DB::table('migrations')->where('migration', $latestMigration)->exists()) {
                 try {
-                    Cache::forever('atsense_seo_blogs_2026_12_04_synced', true);
+                    Cache::forever('atsense_seo_blogs_2026_12_10_synced', true);
                 } catch (\Throwable $e) {
                     // Ignore cache write errors
                 }
@@ -65,7 +66,7 @@ class PostController extends Controller
             }
 
             try {
-                Cache::forever('atsense_seo_blogs_2026_12_04_synced', true);
+                Cache::forever('atsense_seo_blogs_2026_12_10_synced', true);
             } catch (\Throwable $e) {
                 // Ignore cache write errors
             }

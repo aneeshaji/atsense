@@ -16,6 +16,189 @@ class BlogPostSeeder extends Seeder
 
         $posts = [
             [
+                'title' => 'How to Rank #1 in Naukri Recruiter Search: Headline & Key Skills Formula',
+                'slug' => 'naukri-profile-headline-keywords-india-recruiter-search',
+                'category' => 'Job Search',
+                'cover_image' => 'https://images.unsplash.com/photo-1531403009284-440f080d1e12?w=1200&q=80',
+                'excerpt' => 'Recruiters on Naukri filter candidates by headline keywords, key skills, and profile recency. Learn the exact headline and resume alignment formula to triple inbound calls.',
+                'meta_title' => 'How to Rank #1 in Naukri Recruiter Search | Headline & Skills Guide',
+                'meta_description' => 'Get more recruiter calls on Naukri with proven profile headline formulas, Key Skills keyword placement, and an ATS-parsed single-column resume PDF.',
+                'content' => <<<'HTML'
+<p>On Naukri, recruiters rarely browse thousands of resumes one by one. Instead, they run <strong>Boolean search queries inside Naukri Resdex (RMS)</strong> filtering by exact Key Skills, Profile Headline terms, Notice Period, and Last Active timestamp.</p>
+
+<h2>1. Write a Search-Indexed Naukri Profile Headline</h2>
+<p>Generic headlines like <em>"Looking for good opportunities in IT"</em> waste your highest-weighted search field. Mirror the exact title and stack recruiters search for:</p>
+<blockquote><strong>Formula:</strong> [Target Role] · [Experience / Fresher] | [Primary Skill 1], [Skill 2], [Skill 3] | [Immediate Joiner / Notice Period]</blockquote>
+<p><em>Example:</em> <strong>Full-Stack Developer (3 Yrs) | React, TypeScript, Node.js, AWS | Immediate Joiner</strong></p>
+
+<h2>2. Sync Key Skills With Your Uploaded Resume PDF</h2>
+<p>Naukri compares your profile fields against the extracted text of your uploaded resume. If your profile says <em>Power BI</em> and <em>SQL</em>, make sure both exact terms also appear inside your recent work bullets—not only in a graphic table.</p>
+<ul>
+  <li>Keep your resume single-column so Naukri's parser indexes every job title, date, and skill cleanly.</li>
+  <li>Include both acronyms and full names (e.g., <em>GST Filing</em>, <em>Amazon Web Services (AWS)</em>).</li>
+  <li>Test what an ATS parser extracts from your PDF first in our <a href="/resume-grader">Free ATS Resume Grader</a>.</li>
+</ul>
+
+<h2>3. Keep Activity Fresh &amp; Match High-Intent JDs</h2>
+<p>Updating one meaningful line in your profile summary or uploading a tailored resume version signals active job-search intent. Before applying to top MNC listings, run a quick keyword comparison in our <a href="/job-matcher">AI Job Matcher</a> or generate a crisp layout in the <a href="/builder">AI Resume Builder</a>.</p>
+HTML,
+                'is_published' => true,
+                'author_id' => $adminId,
+                'created_at' => $now->copy(),
+                'updated_at' => $now,
+            ],
+            [
+                'title' => "Jake's Resume vs. Harvard Classic Template: Which ATS Format Wins More Interviews?",
+                'slug' => 'jakes-resume-vs-harvard-ats-template-which-wins-more-interviews',
+                'category' => 'ATS Tips',
+                'cover_image' => 'https://images.unsplash.com/photo-1586281380349-632531db7ed4?w=1200&q=80',
+                'excerpt' => "Both Jake's Overleaf Resume and the Harvard Classic pass Workday and Greenhouse effortlessly—but each shines for different roles. Pick the right one in 30 seconds.",
+                'meta_title' => "Jake's Resume vs Harvard Template | Best ATS Format Comparison",
+                'meta_description' => "Compare Jake's Overleaf Resume and the Harvard Classic ATS format side-by-side. Learn which template works best for tech, freshers, finance, and senior roles.",
+                'content' => <<<'HTML'
+<p>Ask any recruiter or career coach which single-column resume layout consistently scores highest across <strong>Workday, Greenhouse, Lever, and Taleo</strong>, and two names dominate: <strong>Jake's Overleaf Resume</strong> and the <strong>Harvard Classic Format</strong>.</p>
+
+<h2>When to Choose Jake's Overleaf Standard</h2>
+<ul>
+  <li><strong>Best for:</strong> Software Engineers, Data Analysts, DevOps, Freshers, and Campus/Startup hires.</li>
+  <li><strong>Why it wins:</strong> Tight LaTeX-style spacing puts <em>Education, Experience, Technical Projects, and Grouped Skills</em> cleanly on 1 high-impact page without visual noise.</li>
+</ul>
+
+<h2>When to Choose Harvard Classic (or Wall Street Consulting)</h2>
+<ul>
+  <li><strong>Best for:</strong> Consulting, Investment Banking, Finance, Accounting, Operations, and MBA graduates.</li>
+  <li><strong>Why it wins:</strong> Bold small-caps section headers and classic serif typography communicate executive precision immediately in 6-second recruiter scans.</li>
+</ul>
+
+<h2>What If You Have 6–10+ Years of Experience?</h2>
+<p>If your career spans multiple senior roles and still needs to fit cleanly onto one crisp page, switch to a compact high-density layout like <strong>1-Page Pro</strong> or <strong>Corporate Navy</strong>.</p>
+<p>You can test and export all 9 parser-safe formats for free inside the <a href="/builder">ATSense AI Resume Builder</a> or preview them in our <a href="/templates">ATS Templates gallery</a>.</p>
+HTML,
+                'is_published' => true,
+                'author_id' => $adminId,
+                'created_at' => $now->copy()->subMinutes(5),
+                'updated_at' => $now,
+            ],
+            [
+                'title' => 'How to Format Your Resume for US, UK & European Remote Jobs (From India)',
+                'slug' => 'remote-job-resume-usa-europe-from-india-guide',
+                'category' => 'Job Search',
+                'cover_image' => 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1200&q=80',
+                'excerpt' => 'Applying to global remote startups or MNC teams abroad? Remove local CV habits that trigger instant filtering and adapt your metrics to international hiring standards.',
+                'meta_title' => 'Remote Job Resume Format for US, UK & Europe (International Guide)',
+                'meta_description' => 'Adapt your resume for US, UK, and European remote companies—avoid common CV mistakes, highlight timezone overlap, and pass Greenhouse/Lever ATS checks.',
+                'content' => <<<'HTML'
+<p>Many qualified engineers, marketers, and analysts miss out on international remote roles simply because their resume follows regional biodata conventions that US and European hiring teams explicitly discourage.</p>
+
+<h2>4 Things to Remove Before Applying Globally</h2>
+<ol>
+  <li><strong>Headshot / Photo:</strong> US, UK, and Canadian recruiters avoid photos due to anti-discrimination compliance.</li>
+  <li><strong>Personal Details:</strong> Remove date of birth, marital status, gender, nationality, and parent names.</li>
+  <li><strong>"Curriculum Vitae" Title &amp; Declaration Footer:</strong> Start directly with your full name and skip <em>"I hereby declare..."</em> at the bottom.</li>
+  <li><strong>Complex Multi-Column Graphics:</strong> Global startups rely heavily on <strong>Greenhouse, Lever, and Ashby</strong>, which parse clean linear PDFs best.</li>
+</ol>
+
+<h2>What International Recruiters Want to See</h2>
+<ul>
+  <li><strong>Timezone &amp; Async Proof:</strong> Mention <em>"Remote / Full-time (IST — 4+ hrs EST/GMT overlap)"</em> right in your header or summary if applying globally.</li>
+  <li><strong>Universal Impact Metrics:</strong> Convert confusing local currency figures or explain scale clearly (e.g., <em>"Handled $1.2M+ annual client portfolio"</em> or <em>"Cut cloud bill by 34%"</em>).</li>
+  <li><strong>Links to Proof:</strong> GitHub, live deployed URLs, Notion case studies, or LinkedIn.</li>
+</ul>
+
+<p>Generate a globally compliant single-column resume in <a href="/builder">ATSense Resume Builder</a> and pair it with a concise remote pitch using our <a href="/cover-letters">AI Cover Letter Generator</a>.</p>
+HTML,
+                'is_published' => true,
+                'author_id' => $adminId,
+                'created_at' => $now->copy()->subMinutes(10),
+                'updated_at' => $now,
+            ],
+            [
+                'title' => 'AI Resume Writing Without Sounding Robotic: 5 Rules Recruiters Check',
+                'slug' => 'chatgpt-ai-resume-prompts-without-sounding-robotic',
+                'category' => 'Resume Writing',
+                'cover_image' => 'https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?w=1200&q=80',
+                'excerpt' => 'Recruiters spot generic AI-written resumes in seconds. Learn which overused buzzwords to delete and how to combine AI speed with credible, grounded metrics.',
+                'meta_title' => 'AI Resume Writing Without Sounding Robotic | Recruiter Rules',
+                'meta_description' => 'Stop using generic ChatGPT clichés on your resume. Learn the 5-point humanization checklist to turn AI drafts into authentic, interview-winning bullets.',
+                'content' => <<<'HTML'
+<p>Hiring managers read hundreds of applications every week that start every sentence with <em>"Spearheaded dynamic cross-functional synergy"</em> or <em>"Result-driven visionary professional."</em> Over-polished generic prose doesn't impress recruiters—it signals zero real ownership.</p>
+
+<h2>5 Dead Giveaways of Unedited AI Resumes</h2>
+<ul>
+  <li><strong>Buzzword Overload:</strong> Words like <em>delved, leveraged, orchestrated, testament, unwavering</em> rarely sound natural in real work histories.</li>
+  <li><strong>Every Bullet Looks Identical:</strong> Five consecutive bullets starting with the same exaggerated verb plus vague percentages.</li>
+  <li><strong>Zero Domain Tools Named:</strong> Writing <em>"Utilized cutting-edge database technology"</em> instead of naming <strong>PostgreSQL, Redis, or Tally GST</strong>.</li>
+  <li><strong>Invented Metrics:</strong> Never claim <em>"Boosted company revenue by 300%"</em> unless you can defend exact numbers in a technical interview.</li>
+  <li><strong>Mismatched Tone vs. LinkedIn:</strong> Make sure your resume and <a href="/linkedin-optimizer">LinkedIn profile</a> tell a consistent career story.</li>
+</ul>
+
+<h2>How to Use AI the Smart Way</h2>
+<p>Start with your real project scope, tools, and baseline numbers—then let AI tighten structure and align phrasing with the target job description. Use <strong>Deep Tailor</strong> inside our <a href="/builder">AI Resume Builder</a> and check keyword authenticity in <a href="/resume-grader">ATS Resume Grader</a>.</p>
+HTML,
+                'is_published' => true,
+                'author_id' => $adminId,
+                'created_at' => $now->copy()->subMinutes(15),
+                'updated_at' => $now,
+            ],
+            [
+                'title' => 'Switching Into Tech, Product, or Data? How to Write a Career-Switch Resume & Cover Letter',
+                'slug' => 'career-switch-resume-non-tech-to-tech-product-data',
+                'category' => 'Cover Letters',
+                'cover_image' => 'https://images.unsplash.com/photo-1560250097-0b93528c311a?w=1200&q=80',
+                'excerpt' => 'Transitioning from operations, finance, support, or teaching into software, product, or analytics? Reframe transferable wins and write a bridge cover letter.',
+                'meta_title' => 'Career Switch Resume & Cover Letter Guide | Tech, Product & Data',
+                'meta_description' => 'Successfully transition into Software, Product, or Data Analytics with transferable bullet rewrites, project prioritization, and a 3-sentence bridge cover letter.',
+                'content' => <<<'HTML'
+<p>Changing careers is harder when your chronological job titles belong to an older field. If a recruiter scanning for a <strong>Data Analyst</strong> or <strong>Product Manager</strong> sees three years of <em>Operations Executive</em> with zero context, you need a deliberate bridge in the top third of page 1.</p>
+
+<h2>Step 1: Use a Transition Headline &amp; Summary</h2>
+<p>Anchor immediately to the target role plus proof of readiness:</p>
+<blockquote><strong>Example:</strong> "Data Analyst transitioning from 3 years in FinTech Operations. Built SQL &amp; Power BI dashboards tracking 40K+ monthly transactions and completed end-to-end cohort &amp; churn analysis projects."</blockquote>
+
+<h2>Step 2: Translate Past Experience Into Target KPIs</h2>
+<ul>
+  <li>Instead of <em>"Handled customer support escalations,"</em> write: <em>"Analyzed 1,200+ monthly support tickets using Excel &amp; SQL to identify top 3 UX friction bugs, cutting repeat tickets by 24%."</em></li>
+  <li>Move <strong>Relevant Projects</strong> directly above Work Experience if your projects showcase more modern stack skills than your previous role.</li>
+</ul>
+
+<h2>Step 3: Send a Short Transition Cover Letter</h2>
+<p>Cover letters matter <em>most</em> for career switchers—use 3 short sentences explaining why your domain background gives you an advantage. Draft one automatically in our <a href="/cover-letters">AI Cover Letter Generator</a> and polish your headline in <a href="/linkedin-optimizer">LinkedIn Optimizer</a>.</p>
+HTML,
+                'is_published' => true,
+                'author_id' => $adminId,
+                'created_at' => $now->copy()->subMinutes(20),
+                'updated_at' => $now,
+            ],
+            [
+                'title' => 'HR Asked "What Are Your Salary Expectations?" — Scripts That Protect Your Offer',
+                'slug' => 'salary-negotiation-scripts-hr-call-india-global',
+                'category' => 'Interview Prep',
+                'cover_image' => 'https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=1200&q=80',
+                'excerpt' => 'Giving a low number on the first HR screening call can cost you 15–30% of your offer. Use these polite deflection and negotiation scripts for India and global interviews.',
+                'meta_title' => 'How to Answer Salary Expectations + Negotiation Scripts',
+                'meta_description' => 'Confidently answer "What are your salary expectations?" during HR screens and negotiate a stronger final offer with proven scripts for India & remote jobs.',
+                'content' => <<<'HTML'
+<p>Before you even meet the hiring manager, recruiters often open the 15-minute phone screen with: <em>"What is your current CTC and expected compensation?"</em> Answering hastily with a low number caps your final offer before you've demonstrated your value.</p>
+
+<h2>Script 1: Early Screening Call (Before Role Scope Is Clear)</h2>
+<blockquote>"I'm open and flexible based on the full scope of responsibilities and total compensation structure—do you have an approved budget band in mind for this role so we know we're aligned?"</blockquote>
+
+<h2>Script 2: Giving a Research-Backed Range (When Pressed)</h2>
+<p>Anchor the bottom of your range at a number you'd genuinely be happy to accept:</p>
+<blockquote>"Based on market benchmarks for [Role Title] with [X years] in [Core Stack/Domain] and the responsibilities you described, I'm targeting a total package in the [Bottom]–[Top] range, depending on benefits and growth scope."</blockquote>
+
+<h2>Script 3: Counter-Offering After Receiving the Written Offer</h2>
+<ul>
+  <li>Always express enthusiasm first, ask 1–2 clarifying questions about variable vs. fixed pay, and cite specific impact or competing market data—never make it emotional.</li>
+  <li>Rehearse both HR screening and behavioral negotiation responses out loud in our free <a href="/interview-prep">AI Interview Simulator</a> before your call.</li>
+</ul>
+HTML,
+                'is_published' => true,
+                'author_id' => $adminId,
+                'created_at' => $now->copy()->subMinutes(25),
+                'updated_at' => $now,
+            ],
+            [
                 'title' => '7 Best Free ATS Resume Builders in 2026 (No Paywall or Watermarks)',
                 'slug' => 'best-free-ats-resume-builders-india-global-2026',
                 'category' => 'Resume Writing',
