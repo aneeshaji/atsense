@@ -2,19 +2,19 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <!-- Core Tools -->
   <url>
-    <loc>https://atsense.online/</loc>
+    <loc>https://atsense.in/</loc>
     <lastmod>2026-11-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://atsense.online/resume-grader</loc>
+    <loc>https://atsense.in/resume-grader</loc>
     <lastmod>2026-11-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://atsense.online/builder</loc>
+    <loc>https://atsense.in/builder</loc>
     <lastmod>2026-11-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -22,49 +22,49 @@
 
   <!-- Company ATS Tailor Pages (Programmatic SEO) -->
   <url>
-    <loc>https://atsense.online/tailor/google</loc>
+    <loc>https://atsense.in/tailor/google</loc>
     <lastmod>2026-11-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://atsense.online/tailor/amazon</loc>
+    <loc>https://atsense.in/tailor/amazon</loc>
     <lastmod>2026-11-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://atsense.online/tailor/microsoft</loc>
+    <loc>https://atsense.in/tailor/microsoft</loc>
     <lastmod>2026-11-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://atsense.online/tailor/meta</loc>
+    <loc>https://atsense.in/tailor/meta</loc>
     <lastmod>2026-11-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://atsense.online/tailor/deloitte</loc>
+    <loc>https://atsense.in/tailor/deloitte</loc>
     <lastmod>2026-11-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://atsense.online/tailor/goldman-sachs</loc>
+    <loc>https://atsense.in/tailor/goldman-sachs</loc>
     <lastmod>2026-11-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://atsense.online/tailor/software-engineer</loc>
+    <loc>https://atsense.in/tailor/software-engineer</loc>
     <lastmod>2026-11-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://atsense.online/tailor/product-manager</loc>
+    <loc>https://atsense.in/tailor/product-manager</loc>
     <lastmod>2026-11-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
@@ -72,19 +72,19 @@
 
   <!-- Optimization Tools -->
   <url>
-    <loc>https://atsense.online/job-matcher</loc>
+    <loc>https://atsense.in/job-matcher</loc>
     <lastmod>2026-11-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://atsense.online/linkedin-optimizer</loc>
+    <loc>https://atsense.in/linkedin-optimizer</loc>
     <lastmod>2026-11-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://atsense.online/interview-prep</loc>
+    <loc>https://atsense.in/interview-prep</loc>
     <lastmod>2026-11-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -92,13 +92,13 @@
 
   <!-- Resources -->
   <url>
-    <loc>https://atsense.online/templates</loc>
+    <loc>https://atsense.in/templates</loc>
     <lastmod>2026-11-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://atsense.online/blogs</loc>
+    <loc>https://atsense.in/blogs</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
@@ -106,19 +106,19 @@
 
   <!-- Informational -->
   <url>
-    <loc>https://atsense.online/about</loc>
+    <loc>https://atsense.in/about</loc>
     <lastmod>2026-11-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://atsense.online/contact</loc>
+    <loc>https://atsense.in/contact</loc>
     <lastmod>2026-11-24</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://atsense.online/community</loc>
+    <loc>https://atsense.in/community</loc>
     <lastmod>2026-11-24</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>

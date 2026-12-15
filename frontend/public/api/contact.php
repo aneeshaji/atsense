@@ -2,7 +2,7 @@
 /**
  * ATSense - Production Contact & Inquiry Email Handler
  * Hosted on LiteSpeed / Apache / cPanel / Nginx with PHP-FPM.
- * Relays inquiries, support requests, and subscriptions to support@atsense.online.
+ * Relays inquiries, support requests, and subscriptions to support@atsense.in.
  */
 
 // Set response headers
@@ -115,8 +115,8 @@ $cleanEmail   = str_replace(["\r", "\n"], '', $email);
 $cleanSubject = str_replace(["\r", "\n"], '', $subject);
 
 // Destination and sender
-$toEmail   = 'support@atsense.online';
-$fromEmail = 'support@atsense.online';
+$toEmail   = 'support@atsense.in';
+$fromEmail = 'support@atsense.in';
 $fromName  = 'ATSense Platform';
 
 if ($type === 'newsletter') {
@@ -206,7 +206,7 @@ $body = <<<HTML
 
     <!-- Footer -->
     <div style="background-color:#0f172a; border-top:1px solid #334155; padding:16px 24px; text-align:center; font-size:12px; color:#64748b;">
-      Sent securely via ATSense Platform &bull; <a href="https://atsense.online" style="color:#94a3b8; text-decoration:none;">atsense.online</a>
+      Sent securely via ATSense Platform &bull; <a href="https://atsense.in" style="color:#94a3b8; text-decoration:none;">atsense.in</a>
     </div>
 
   </div>
@@ -307,7 +307,7 @@ if ($sent) {
         http_response_code(502);
         echo json_encode([
             'success' => false,
-            'message' => 'Unable to send message automatically. Please contact us directly at support@atsense.online.'
+            'message' => 'Unable to send message automatically. Please contact us directly at support@atsense.in.'
         ]);
     }
 }

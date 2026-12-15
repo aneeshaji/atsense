@@ -16,7 +16,7 @@ export interface ContactResponse {
     mailto?: string;
 }
 
-const SUPPORT_EMAIL = 'support@atsense.online';
+const SUPPORT_EMAIL = 'support@atsense.in';
 
 /**
  * Build fallback mailto link if API server is completely unreachable
@@ -32,7 +32,7 @@ export const buildFallbackMailto = (data: ContactPayload): string => {
         data.message || '(No message provided)',
         '',
         '---',
-        'Sent via ATSense Web Portal (atsense.online)'
+        'Sent via ATSense Web Portal (atsense.in)'
     ].filter(Boolean);
 
     const subject = encodeURIComponent(

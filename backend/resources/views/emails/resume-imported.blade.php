@@ -18,7 +18,7 @@
         <p>Your resume has been successfully imported into <strong>ATSense Career Studio</strong>!</p>
         <p>We've already run a preliminary analysis. You are now one step away from having a perfectly tailored resume that will beat the ATS and get you that interview.</p>
         <p style="text-align: center; margin: 30px 0;">
-            <a href="https://atsense.online/builder" class="btn">Finish Optimizing Your Resume</a>
+            <a href="https://atsense.in/builder" class="btn">Finish Optimizing Your Resume</a>
         </p>
         <p>Features ready for you:</p>
         <ul>
@@ -29,7 +29,7 @@
         <p>Best regards,<br>The ATSense Team</p>
         <div class="footer">
             <p>&copy; {{ date('Y') }} ATSense. All rights reserved.</p>
-            <p>You received this email because you uploaded your resume to atsense.online.</p>
+            <p>You received this email because you uploaded your resume to atsense.in.</p>
         </div>
     </div>
 </body>

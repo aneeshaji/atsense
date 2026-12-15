@@ -15,8 +15,8 @@ const SEO = ({
     title = "ATSense - AI Resume Optimizer & ATS Checker",
     description = "Boost your resume's ATS score with AI. Beat Applicant Tracking Systems, optimize your resume with GPT-4, and land 3x more interviews today.",
     keywords = "resume optimizer, ATS checker, AI resume builder, career tools, job search, resume scanner, ats bypass, resume feedback",
-    image = "https://atsense.online/og-image.jpg",
-    url = typeof window !== 'undefined' ? window.location.href : "https://atsense.online",
+    image = "https://atsense.in/og-image.jpg",
+    url = typeof window !== 'undefined' ? window.location.href : "https://atsense.in",
     schemas = [],
     type = 'website',
     noIndex = false,
@@ -43,10 +43,10 @@ const SEO = ({
         "@context": "https://schema.org",
         "@type": "WebSite",
         "name": "ATSense",
-        "url": "https://atsense.online",
+        "url": "https://atsense.in",
         "potentialAction": {
             "@type": "SearchAction",
-            "target": "https://atsense.online/templates/{search_term_string}",
+            "target": "https://atsense.in/templates/{search_term_string}",
             "query-input": "required name=search_term_string"
         }
     };
@@ -55,8 +55,8 @@ const SEO = ({
         "@context": "https://schema.org",
         "@type": "Organization",
         "name": "ATSense",
-        "url": "https://atsense.online",
-        "logo": "https://atsense.online/logo.png",
+        "url": "https://atsense.in",
+        "logo": "https://atsense.in/logo.png",
         "sameAs": [
             "https://twitter.com/atsense",
             "https://linkedin.com/company/atsense"
@@ -64,7 +64,7 @@ const SEO = ({
         "contactPoint": {
             "@type": "ContactPoint",
             "contactType": "customer support",
-            "email": "support@atsense.online"
+            "email": "support@atsense.in"
         }
     };
 

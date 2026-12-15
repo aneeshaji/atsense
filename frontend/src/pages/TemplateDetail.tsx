@@ -147,7 +147,7 @@ export default function TemplateDetail() {
                     title={data.title}
                     description={data.description}
                     keywords={data.keywords}
-                    url={`https://atsense.online/templates/${slug}`}
+                    url={`https://atsense.in/templates/${slug}`}
                     schemas={[buildHowToSchema(data)]}
                 />
             )}

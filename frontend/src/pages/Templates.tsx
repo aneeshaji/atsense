@@ -76,7 +76,7 @@ export default function Templates() {
                 title="Free ATS Resume Templates — 100% Bot-Tested Formats"
                 description="Download and use the best free ATS resume templates. Every template is rigorously tested to pass Applicant Tracking Systems and recruiter screens."
                 keywords="ats resume template, free ats resume templates, ats friendly resume template, recruiter approved resumes, ats maker"
-                url="https://atsense.online/templates"
+                url="https://atsense.in/templates"
                 schemas={[faqSchema]}
             />
 

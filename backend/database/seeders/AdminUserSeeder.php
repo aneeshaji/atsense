@@ -19,7 +19,7 @@ class AdminUserSeeder extends Seeder
         User::where('email', 'test@example.com')->delete();
 
         User::updateOrCreate(
-            ['email' => 'admin@atsense.online'],
+            ['email' => 'admin@atsense.in'],
             [
                 'name' => 'ATSense Admin',
                 'password' => Hash::make('ATsense@Admin#2026'),

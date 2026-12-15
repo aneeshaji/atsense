@@ -18,6 +18,6 @@ ATSense is an AI-powered resume optimization platform designed to help job seeke
 - Editorial Team: ATSense Career Strategists
 
 ## Links
-- Homepage: https://atsense.online/
-- Resume Builder: https://atsense.online/builder
-- About: https://atsense.online/about
+- Homepage: https://atsense.in/
+- Resume Builder: https://atsense.in/builder
+- About: https://atsense.in/about

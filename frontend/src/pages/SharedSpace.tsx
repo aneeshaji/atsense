@@ -8,7 +8,7 @@ interface Message {
 }
 
 const SERVER_URL_DEV = 'http://127.0.0.1:8000/api';
-const SERVER_URL_PROD = 'https://atsense.online/api';
+const SERVER_URL_PROD = 'https://atsense.in/api';
 
 export default function SharedSpace() {
   const [messages, setMessages] = useState<Message[]>([]);

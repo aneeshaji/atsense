@@ -2,7 +2,7 @@ name: Production Deployment
 
 on:
   push:
-    branches: [ main ]
+    branches: [ main, chore/domain-migration-atsense-in ]
   workflow_dispatch:
 
 concurrency:
@@ -38,8 +38,8 @@ jobs:
           npm ci
           npm run build
         env:
-          VITE_API_URL: https://atsense.online/api
-          VITE_API_BASE_URL: https://atsense.online/api
+          VITE_API_URL: https://atsense.in/api
+          VITE_API_BASE_URL: https://atsense.in/api
 
       # Vite 5 uses fast-glob with dot:false — dotfiles like .htaccess are NOT
       # copied from public/ to dist/ automatically. Force-copy it here.
@@ -99,7 +99,7 @@ jobs:
   # JOB 3 — Deploy (depends on both build jobs passing)
   # ──────────────────────────────────────────────────────────────────────────
   deploy:
-    name: Deploy to cPanel (atsense.online)
+    name: Deploy to cPanel (atsense.in)
     runs-on: ubuntu-latest
     needs: [ build-frontend, build-backend ]
     environment: production
@@ -125,14 +125,14 @@ jobs:
           ls -la ./backend-build/
 
       # ── Deploy React SPA → domain root ──────────────────────────────────
-      - name: Sync Frontend → /atsense.online/
+      - name: Sync Frontend -> /atsense.in/
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
           local-dir: ./frontend-dist/
-          server-dir: /atsense.online/
+          server-dir: /atsense.in/
           dangerous-clean-slate: false
           log-level: verbose
           timeout: 600000
@@ -142,14 +142,14 @@ jobs:
             **/.DS_Store
 
       # ── Deploy Laravel → /api subdirectory ──────────────────────────────
-      - name: Sync Backend → /atsense.online/api/
+      - name: Sync Backend -> /atsense.in/api/
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
           local-dir: ./backend-build/
-          server-dir: /atsense.online/api/
+          server-dir: /atsense.in/api/
           dangerous-clean-slate: false
           log-level: verbose
           timeout: 120000

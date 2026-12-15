@@ -12,9 +12,9 @@ class SitemapController extends Controller
     public function index()
     {
         PostController::ensureSeoPostsSynced();
-        $baseUrl = env('CLIENT_URL', 'https://atsense.online');
+        $baseUrl = env('CLIENT_URL', 'https://atsense.in');
         if ($baseUrl === 'http://localhost:3000') {
-            $baseUrl = 'https://atsense.online'; // Force production URL for sitemap SEO
+            $baseUrl = 'https://atsense.in'; // Force production URL for sitemap SEO
         }
         $urls = [
             ['loc' => $baseUrl . '/', 'changefreq' => 'daily', 'priority' => '1.0'],

@@ -8,5 +8,5 @@ Route::get('/', function () {
 
 Route::get('/sitemap.xml', [\App\Http\Controllers\Api\SitemapController::class, 'index']);
 Route::get('/robots.txt', function () {
-    return response("User-agent: *\nAllow: /\nSitemap: https://atsense.online/sitemap.xml", 200, ['Content-Type' => 'text/plain']);
+    return response("User-agent: *\nAllow: /\nSitemap: https://atsense.in/sitemap.xml", 200, ['Content-Type' => 'text/plain']);
 });

@@ -137,8 +137,8 @@ export default function GuideDetail() {
         "headline": guide.title,
         "description": guide.description,
         "author": { "@type": "Organization", "name": "ATSense" },
-        "publisher": { "@type": "Organization", "name": "ATSense", "url": "https://atsense.online" },
-        "url": `https://atsense.online/blogs/${slug}`,
+        "publisher": { "@type": "Organization", "name": "ATSense", "url": "https://atsense.in" },
+        "url": `https://atsense.in/blogs/${slug}`,
     };
 
     return (
@@ -147,7 +147,7 @@ export default function GuideDetail() {
                 title={guide.title}
                 description={guide.description}
                 keywords={guide.keywords}
-                url={`https://atsense.online/blogs/${slug}`}
+                url={`https://atsense.in/blogs/${slug}`}
                 type="article"
                 schemas={[articleSchema]}
             />

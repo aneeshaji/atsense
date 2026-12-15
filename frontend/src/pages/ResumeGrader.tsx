@@ -128,7 +128,7 @@ export default function ResumeGrader() {
                 title="Free ATS Resume Checker & Compatibility Test — ATSense"
                 description="Test your resume against 2026 enterprise ATS screening filters. Instant compatibility score, keyword gap detection, and formatting analysis."
                 keywords="ats resume checker, free ats score, resume keyword tester, applicant tracking system score, bypass resume bots"
-                url="https://atsense.online/resume-grader"
+                url="https://atsense.in/resume-grader"
                 schemas={[faqSchema]}
             />
 

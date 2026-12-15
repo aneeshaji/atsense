@@ -27,8 +27,8 @@ export const ShareableScoreCard: React.FC<ShareableScoreCardProps> = ({
     const tierColor = safeScore >= 80 ? '#10b981' : safeScore >= 65 ? '#8b5cf6' : '#f59e0b';
     const percentile = Math.min(99, Math.max(45, Math.floor(safeScore * 0.95 + 8)));
 
-    const shareUrl = 'https://atsense.online/resume-grader';
-    const viralPostText = `Just audited my resume with ATSense.online and got an ATS Match Score of ${safeScore}/100! 🚀
+    const shareUrl = 'https://atsense.in/resume-grader';
+    const viralPostText = `Just audited my resume with atsense.in and got an ATS Match Score of ${safeScore}/100! 🚀
 
 📊 Result: Beat ${percentile}% of ATS screening bots
 ⚡ Key insight: Bullet points and skill phrasing make or break recruiter screens.
@@ -173,7 +173,7 @@ If you are job hunting, check your score for free here: ${shareUrl}
             ctx.textAlign = 'left';
             ctx.fillStyle = '#64748b';
             ctx.font = '600 18px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
-            ctx.fillText('Audited with ATSense AI · Scan your resume for free at atsense.online', 80, 560);
+            ctx.fillText('Audited with ATSense AI · Scan your resume for free at atsense.in', 80, 560);
 
             // Trigger file download with standard professional filename
             const rawName = (userName && userName !== 'Candidate' && userName !== 'Unknown User') ? userName : '';
