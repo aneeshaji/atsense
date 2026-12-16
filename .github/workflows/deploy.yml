@@ -124,49 +124,29 @@ jobs:
           echo "=== Backend build (root) ==="
           ls -la ./backend-build/
 
-      # ── Deploy React SPA → domain root ──────────────────────────────────
-      - name: Sync Frontend -> /atsense.in/
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-        with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          protocol: ftps
-          port: 21
-          local-dir: ./frontend-dist/
-          server-dir: /atsense.in/
-          dangerous-clean-slate: false
-          log-level: verbose
-          timeout: 600000
-          state-name: .ftp-deploy-sync-state.json
-          exclude: |
-            **/.git*
-            **/.DS_Store
+      # Deploy frontend over FTPS using lftp.
+      # lftp reuses the control-connection TLS session for data transfers, which
+      # avoids the "Server sent FIN packet unexpectedly" / 60s stall seen with
+      # basic-ftp-based actions on cPanel (vsftpd/Pure-FTPd require SSL session reuse).
+      - name: Deploy frontend (FTPS via lftp)
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y lftp
+          cat > ~/.netrc <<EOF
+          machine $FTP_SERVER login $FTP_USERNAME password $FTP_PASSWORD
+          EOF
+          chmod 600 ~/.netrc
+          lftp -c "set ftp:ssl-force true; set ftp:ssl-protect-data true; set ssl:verify-certificate no; set net:max-retries 5; set net:timeout 30; set ftp:passive-mode true; open ftp://$FTP_SERVER:21; mirror -R --verbose --parallel=4 --exclude-glob .git* --exclude-glob .DS_Store ./frontend-dist/ /atsense.in/;"
 
-      # ── Deploy Laravel → /api subdirectory ──────────────────────────────
-      - name: Sync Backend -> /atsense.in/api/
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-        with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          protocol: ftps
-          port: 21
-          local-dir: ./backend-build/
-          server-dir: /atsense.in/api/
-          dangerous-clean-slate: false
-          log-level: verbose
-          timeout: 600000
-          exclude: |
-            **/vendor/**
-            **/storage/logs/**
-            **/storage/framework/cache/**
-            **/storage/framework/sessions/**
-            **/storage/framework/views/**
-            **/bootstrap/cache/**
-            **/.git*
-            **/.env
-            **/node_modules/**
-            **/tests/**
-            **/phpunit.xml
-            **/.editorconfig
+      # Deploy backend over FTPS using lftp (same session-reuse fix).
+      - name: Deploy backend (FTPS via lftp)
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          lftp -c "set ftp:ssl-force true; set ftp:ssl-protect-data true; set ssl:verify-certificate no; set net:max-retries 5; set net:timeout 30; set ftp:passive-mode true; open ftp://$FTP_SERVER:21; mirror -R --verbose --parallel=4 --exclude-glob .git* --exclude-glob .env ./backend-build/ /atsense.in/api/;"
