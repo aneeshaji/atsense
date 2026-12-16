@@ -131,6 +131,8 @@ jobs:
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          port: 21
           local-dir: ./frontend-dist/
           server-dir: /atsense.in/
           dangerous-clean-slate: false
@@ -148,12 +150,20 @@ jobs:
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          port: 21
           local-dir: ./backend-build/
           server-dir: /atsense.in/api/
           dangerous-clean-slate: false
           log-level: verbose
-          timeout: 120000
+          timeout: 600000
           exclude: |
+            **/vendor/**
+            **/storage/logs/**
+            **/storage/framework/cache/**
+            **/storage/framework/sessions/**
+            **/storage/framework/views/**
+            **/bootstrap/cache/**
             **/.git*
             **/.env
             **/node_modules/**
