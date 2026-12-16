@@ -136,11 +136,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y lftp
-          cat > ~/.netrc <<EOF
-          machine $FTP_SERVER login $FTP_USERNAME password $FTP_PASSWORD
-          EOF
-          chmod 600 ~/.netrc
-          lftp -c "set ftp:ssl-force true; set ftp:ssl-protect-data true; set ssl:verify-certificate no; set net:max-retries 5; set net:timeout 30; set ftp:passive-mode true; open ftp://$FTP_SERVER:21; mirror -R --verbose --parallel=4 --exclude-glob .git* --exclude-glob .DS_Store ./frontend-dist/ /atsense.in/;"
+          lftp -u "$FTP_USERNAME","$FTP_PASSWORD" -e "set ftp:ssl-force true; set ftp:ssl-protect-data true; set ssl:verify-certificate no; set net:max-retries 5; set net:timeout 30; set ftp:passive-mode true; mirror -R --verbose --parallel=4 --exclude-glob .git* --exclude-glob .DS_Store ./frontend-dist/ /atsense.in/; bye" ftp://$FTP_SERVER:21
 
       # Deploy backend over FTPS using lftp (same session-reuse fix).
       - name: Deploy backend (FTPS via lftp)
@@ -149,4 +145,4 @@ jobs:
           FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
           FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
         run: |
-          lftp -c "set ftp:ssl-force true; set ftp:ssl-protect-data true; set ssl:verify-certificate no; set net:max-retries 5; set net:timeout 30; set ftp:passive-mode true; open ftp://$FTP_SERVER:21; mirror -R --verbose --parallel=4 --exclude-glob .git* --exclude-glob .env ./backend-build/ /atsense.in/api/;"
+          lftp -u "$FTP_USERNAME","$FTP_PASSWORD" -e "set ftp:ssl-force true; set ftp:ssl-protect-data true; set ssl:verify-certificate no; set net:max-retries 5; set net:timeout 30; set ftp:passive-mode true; mirror -R --verbose --parallel=4 --exclude-glob .git* --exclude-glob .env ./backend-build/ /atsense.in/api/; bye" ftp://$FTP_SERVER:21
