@@ -610,7 +610,7 @@ function AdminDashboard() {
         setRunningDomainNotice(true);
         setDomainNoticeResult(null);
         try {
-            const params = new URLSearchParams({ limit: '50' });
+            const params = new URLSearchParams({ limit: '100' });
             if (opts.dryRun) params.set('dry_run', '1');
             if (opts.testEmail) params.set('test', opts.testEmail.trim());
             const res = await api.post(`/admin/domain-notice/run?${params}`, {}, {
@@ -1963,11 +1963,11 @@ function AdminDashboard() {
                                         <div className="flex items-center gap-2">
                                             <h3 className="text-sm font-bold text-slate-900">Domain Move Email Cron (atsense.online &rarr; atsense.in)</h3>
                                             <span className="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-50 text-emerald-700 border border-emerald-200">
-                                                Dec 17 – Dec 22 · Twice Daily
+                                                Dec 17 – Dec 22 · Daily 10:00 AM IST
                                             </span>
                                         </div>
                                         <p className="text-xs text-slate-400 mt-0.5">
-                                            Runs automatically Dec 17–22 twice daily (duplicate-safe). Last run:{' '}
+                                            Runs automatically Dec 17–22 once daily at 10:00 AM IST (duplicate-safe). Last run:{' '}
                                             {stats?.domain_notice_stats?.last_run_at ? (
                                                 <span className="font-semibold text-emerald-600">
                                                     {new Date(stats.domain_notice_stats.last_run_at).toLocaleString('en-GB', {
@@ -2006,7 +2006,7 @@ function AdminDashboard() {
                                             disabled={runningDomainNotice}
                                             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50"
                                         >
-                                            <Zap size={13} /> {runningDomainNotice ? 'Sending…' : 'Run Batch (50)'}
+                                            <Zap size={13} /> {runningDomainNotice ? 'Sending…' : 'Run Batch (100)'}
                                         </button>
                                     </div>
                                 </div>
@@ -2023,7 +2023,7 @@ function AdminDashboard() {
                                     <div className="col-span-2 p-3 rounded-xl bg-slate-50 border border-slate-200/70 text-left flex flex-col justify-center">
                                         <p className="text-[11px] font-bold text-slate-500">Artisan / cPanel Command</p>
                                         <code className="text-[11px] font-mono text-slate-800 truncate mt-0.5">
-                                            php artisan domain:notify-move --limit=50
+                                            php artisan domain:notify-move --limit=100
                                         </code>
                                     </div>
                                 </div>

@@ -513,7 +513,7 @@ class AdminController extends Controller
     {
         $dryRun = filter_var($request->query('dry_run', false), FILTER_VALIDATE_BOOLEAN);
         $testEmail = trim((string) $request->query('test', ''));
-        $limit = max(1, min(200, (int) $request->query('limit', 50)));
+        $limit = max(1, min(500, (int) $request->query('limit', 100)));
 
         try {
             $args = ['--limit' => $limit, '--force' => true];
