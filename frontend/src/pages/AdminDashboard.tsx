@@ -1963,11 +1963,11 @@ function AdminDashboard() {
                                         <div className="flex items-center gap-2">
                                             <h3 className="text-sm font-bold text-slate-900">Domain Move Email Cron (atsense.online &rarr; atsense.in)</h3>
                                             <span className="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-50 text-emerald-700 border border-emerald-200">
-                                                Dec 20 Notice
+                                                Dec 17 – Dec 20
                                             </span>
                                         </div>
                                         <p className="text-xs text-slate-400 mt-0.5">
-                                            Sends up to 50 un-notified customers per run without duplicates. Last run:{' '}
+                                            Runs automatically Dec 17–20 (50 customers/run, duplicate-safe). Last run:{' '}
                                             {stats?.domain_notice_stats?.last_run_at ? (
                                                 <span className="font-semibold text-emerald-600">
                                                     {new Date(stats.domain_notice_stats.last_run_at).toLocaleString('en-GB', {

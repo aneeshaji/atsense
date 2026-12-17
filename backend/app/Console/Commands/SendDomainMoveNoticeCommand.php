@@ -13,12 +13,16 @@ use Illuminate\Support\Facades\Schema;
 
 class SendDomainMoveNoticeCommand extends Command
 {
+    public const CAMPAIGN_START_IST = '2026-12-17 00:00:00';
+    public const CAMPAIGN_END_IST   = '2026-12-20 23:59:59';
+
     protected $signature = 'domain:notify-move
         {--dry-run : Preview pending customers without sending emails}
         {--test= : Send a single test domain migration email}
-        {--limit=50 : Maximum unique customers to notify per cron run}';
+        {--limit=50 : Maximum unique customers to notify per cron run}
+        {--force : Run even outside the Dec 17 – Dec 20 campaign window}';
 
-    protected $description = 'Notify existing customers in safe batches about moving from atsense.online to atsense.in on December 20';
+    protected $description = 'Notify existing customers in safe batches about moving from atsense.online to atsense.in (active Dec 17 – Dec 20)';
 
     public static function ensureTrackingColumn(): void
     {
@@ -48,6 +52,7 @@ class SendDomainMoveNoticeCommand extends Command
 
         $testEmail = trim((string) $this->option('test'));
         $dryRun    = (bool) $this->option('dry-run');
+        $force     = (bool) $this->option('force');
         $limit     = max(1, (int) $this->option('limit'));
 
         if ($testEmail !== '') {
@@ -63,8 +68,17 @@ class SendDomainMoveNoticeCommand extends Command
         }
 
         $now = Carbon::now();
-        $istTime = $now->copy()->setTimezone('Asia/Kolkata')->format('Y-m-d H:i:s');
+        $istNow = $now->copy()->setTimezone('Asia/Kolkata');
+        $istTime = $istNow->format('Y-m-d H:i:s');
         $this->info("Starting Domain Move Notice at {$istTime} IST ({$now->toDateTimeString()} UTC) (Dry Run: " . ($dryRun ? 'YES' : 'NO') . ", Limit: {$limit})");
+
+        $start = Carbon::parse(self::CAMPAIGN_START_IST, 'Asia/Kolkata');
+        $end   = Carbon::parse(self::CAMPAIGN_END_IST, 'Asia/Kolkata');
+
+        if (!$force && !$dryRun && ($istNow->lt($start) || $istNow->gt($end))) {
+            $this->info("Outside Dec 17 – Dec 20, 2026 campaign window ({$istTime} IST). Skipping send.");
+            return Command::SUCCESS;
+        }
 
         // Identify emails that have already received the notice across any lead row
         $alreadyNotifiedEmails = ResumeLead::whereNotNull('domain_move_notified_at')

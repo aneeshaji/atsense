@@ -516,7 +516,7 @@ class AdminController extends Controller
         $limit = max(1, min(200, (int) $request->query('limit', 50)));
 
         try {
-            $args = ['--limit' => $limit];
+            $args = ['--limit' => $limit, '--force' => true];
             if ($dryRun) {
                 $args['--dry-run'] = true;
             }

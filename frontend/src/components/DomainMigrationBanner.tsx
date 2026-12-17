@@ -9,14 +9,14 @@ export default function DomainMigrationBanner() {
     useEffect(() => {
         try {
             const host = window.location.hostname.toLowerCase();
-            if (host === 'atsense.in' || host.endsWith('.atsense.in')) {
+            if (host !== 'atsense.online' && host !== 'www.atsense.online') {
                 setDismissed(true);
                 return;
             }
             const saved = localStorage.getItem(DISMISS_KEY);
             setDismissed(saved === '1');
         } catch {
-            setDismissed(false);
+            setDismissed(true);
         }
     }, []);
 
