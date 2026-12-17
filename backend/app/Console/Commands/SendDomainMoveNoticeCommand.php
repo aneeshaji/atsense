@@ -14,15 +14,15 @@ use Illuminate\Support\Facades\Schema;
 class SendDomainMoveNoticeCommand extends Command
 {
     public const CAMPAIGN_START_IST = '2026-12-17 00:00:00';
-    public const CAMPAIGN_END_IST   = '2026-12-20 23:59:59';
+    public const CAMPAIGN_END_IST   = '2026-12-22 23:59:59';
 
     protected $signature = 'domain:notify-move
         {--dry-run : Preview pending customers without sending emails}
         {--test= : Send a single test domain migration email}
-        {--limit=50 : Maximum unique customers to notify per cron run}
-        {--force : Run even outside the Dec 17 – Dec 20 campaign window}';
+        {--limit=100 : Maximum unique customers to notify per cron run}
+        {--force : Run even outside the Dec 17 – Dec 22 campaign window}';
 
-    protected $description = 'Notify existing customers in safe batches about moving from atsense.online to atsense.in (active Dec 17 – Dec 20)';
+    protected $description = 'Notify existing customers in safe batches about moving from atsense.online to atsense.in (active Dec 17 – Dec 22)';
 
     public static function ensureTrackingColumn(): void
     {
@@ -76,7 +76,7 @@ class SendDomainMoveNoticeCommand extends Command
         $end   = Carbon::parse(self::CAMPAIGN_END_IST, 'Asia/Kolkata');
 
         if (!$force && !$dryRun && ($istNow->lt($start) || $istNow->gt($end))) {
-            $this->info("Outside Dec 17 – Dec 20, 2026 campaign window ({$istTime} IST). Skipping send.");
+            $this->info("Outside Dec 17 – Dec 22, 2026 campaign window ({$istTime} IST). Skipping send.");
             return Command::SUCCESS;
         }
 
