@@ -84,6 +84,29 @@ jobs:
             --no-interaction \
             --prefer-dist
 
+      # AWS SDK ships 350+ unused service definitions (~10,000 files).
+      # Only S3 (Cloudflare R2) and core auth/signing services are used, so prune the rest
+      # using the SDK's own service mapping to cut FTPS deploy files by >50%.
+      - name: Prune unused AWS SDK services & non-production files
+        run: |
+          cd backend
+          php -r '
+          require "vendor/autoload.php";
+          $keep = ["Kms", "S3", "SSO", "SSOOIDC", "Sts", "Signin"];
+          $fs = new Symfony\Component\Filesystem\Filesystem();
+          $base = __DIR__ . "/vendor/aws/aws-sdk-php/src";
+          $count = 0;
+          foreach (Aws\Script\Composer\Composer::buildServiceMapping() as $client => $model) {
+              if (!in_array($client, $keep, true)) {
+                  $fs->remove(["$base/$client", "$base/data/$model"]);
+                  $count++;
+              }
+          }
+          echo "Pruned $count unused AWS SDK services\n";
+          '
+          rm -rf tests node_modules create_db.php test.php phpunit.xml .editorconfig
+          rm -rf storage/logs/*.log storage/framework/cache/data/* storage/framework/sessions/* storage/framework/views/*
+
       - name: Verify backend .htaccess exists (debug)
         run: ls -la backend/.htaccess backend/index.php
 
@@ -124,25 +147,105 @@ jobs:
           echo "=== Backend build (root) ==="
           ls -la ./backend-build/
 
-      # Deploy frontend over FTPS using lftp.
-      # lftp reuses the control-connection TLS session for data transfers, which
-      # avoids the "Server sent FIN packet unexpectedly" / 60s stall seen with
-      # basic-ftp-based actions on cPanel (vsftpd/Pure-FTPd require SSL session reuse).
+      - name: Install lftp
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y lftp
+
+      # Deploy frontend over FTPS using lftp (SSL session reuse + --no-perms avoids cPanel CHMOD/FIN failures).
       - name: Deploy frontend (FTPS via lftp)
         env:
           FTP_SERVER: ${{ secrets.FTP_SERVER }}
           FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
           FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
         run: |
-          sudo apt-get update
-          sudo apt-get install -y lftp
-          lftp -u "$FTP_USERNAME","$FTP_PASSWORD" -e "set ftp:ssl-force true; set ftp:ssl-protect-data true; set ssl:verify-certificate no; set net:max-retries 5; set net:timeout 30; set ftp:passive-mode true; mirror -R --verbose --parallel=4 --exclude-glob .git* --exclude-glob .DS_Store ./frontend-dist/ /atsense.in/; bye" ftp://$FTP_SERVER:21
+          lftp -u "$FTP_USERNAME","$FTP_PASSWORD" -e "
+            set ftp:ssl-force true;
+            set ftp:ssl-protect-data true;
+            set ssl:verify-certificate no;
+            set ftp:passive-mode true;
+            set net:timeout 45;
+            set net:max-retries 10;
+            set net:persist-retries 10;
+            set net:reconnect-interval-base 3;
+            set net:reconnect-interval-multiplier 1;
+            mirror -R --verbose --no-perms --no-umask --parallel=2 --exclude-glob .git* --exclude-glob .DS_Store ./frontend-dist/ /atsense.in/;
+            bye
+          " "ftp://$FTP_SERVER:21"
 
-      # Deploy backend over FTPS using lftp (same session-reuse fix).
-      - name: Deploy backend (FTPS via lftp)
+      # Deploy Laravel application files (excluding vendor/ so code pushes complete in seconds).
+      - name: Deploy backend app files (FTPS via lftp)
         env:
           FTP_SERVER: ${{ secrets.FTP_SERVER }}
           FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
           FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
         run: |
-          lftp -u "$FTP_USERNAME","$FTP_PASSWORD" -e "set ftp:ssl-force true; set ftp:ssl-protect-data true; set ssl:verify-certificate no; set net:max-retries 5; set net:timeout 30; set ftp:passive-mode true; mirror -R --verbose --parallel=4 --exclude-glob .git* --exclude-glob .env ./backend-build/ /atsense.in/api/; bye" ftp://$FTP_SERVER:21
+          lftp -u "$FTP_USERNAME","$FTP_PASSWORD" -e "
+            set ftp:ssl-force true;
+            set ftp:ssl-protect-data true;
+            set ssl:verify-certificate no;
+            set ftp:passive-mode true;
+            set net:timeout 45;
+            set net:max-retries 10;
+            set net:persist-retries 10;
+            set net:reconnect-interval-base 3;
+            set net:reconnect-interval-multiplier 1;
+            mirror -R --verbose --no-perms --no-umask --parallel=2 --exclude '^vendor/' --exclude '^storage/logs/' --exclude-glob .git* --exclude-glob .env ./backend-build/ /atsense.in/api/;
+            bye
+          " "ftp://$FTP_SERVER:21"
+
+      # Deploy vendor/ only when composer.lock changes (tracked via remote .vendor-synced-hash),
+      # using --ignore-time so identical-size files already on the server are skipped cleanly.
+      - name: Deploy backend vendor dependencies if changed (FTPS via lftp)
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          LOCAL_HASH="$(sha256sum ./backend-build/composer.lock | awk '{print $1}')-s3pruned"
+          REMOTE_HASH="$(lftp -u "$FTP_USERNAME","$FTP_PASSWORD" -e "
+            set ftp:ssl-force true;
+            set ftp:ssl-protect-data true;
+            set ssl:verify-certificate no;
+            set ftp:passive-mode true;
+            set net:timeout 20;
+            set net:max-retries 2;
+            cat /atsense.in/api/.vendor-synced-hash;
+            bye
+          " "ftp://$FTP_SERVER:21" 2>/dev/null | tr -d '\r\n' || true)"
+
+          echo "Local vendor hash : $LOCAL_HASH"
+          echo "Remote vendor hash: ${REMOTE_HASH:-none}"
+
+          if [ "$LOCAL_HASH" = "$REMOTE_HASH" ]; then
+            echo "Composer vendor/ is already up to date on cPanel. Skipping upload."
+            exit 0
+          fi
+
+          echo "Syncing vendor/ (missing or size-changed files only)..."
+          lftp -u "$FTP_USERNAME","$FTP_PASSWORD" -e "
+            set ftp:ssl-force true;
+            set ftp:ssl-protect-data true;
+            set ssl:verify-certificate no;
+            set ftp:passive-mode true;
+            set net:timeout 45;
+            set net:max-retries 10;
+            set net:persist-retries 10;
+            set net:reconnect-interval-base 3;
+            set net:reconnect-interval-multiplier 1;
+            mirror -R --verbose --ignore-time --no-perms --no-umask --parallel=2 ./backend-build/vendor/ /atsense.in/api/vendor/;
+            bye
+          " "ftp://$FTP_SERVER:21"
+
+          printf '%s' "$LOCAL_HASH" > ./vendor-synced-hash.tmp
+          lftp -u "$FTP_USERNAME","$FTP_PASSWORD" -e "
+            set ftp:ssl-force true;
+            set ftp:ssl-protect-data true;
+            set ssl:verify-certificate no;
+            set ftp:passive-mode true;
+            set net:timeout 30;
+            set net:max-retries 5;
+            put ./vendor-synced-hash.tmp -o /atsense.in/api/.vendor-synced-hash;
+            bye
+          " "ftp://$FTP_SERVER:21"
+          rm -f ./vendor-synced-hash.tmp
