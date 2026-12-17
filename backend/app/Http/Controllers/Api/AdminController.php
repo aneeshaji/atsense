@@ -18,8 +18,32 @@ use App\Mail\LeadContactEmail;
 
 class AdminController extends Controller
 {
+    private const ADMIN_SEED_MIGRATION = '2026_12_17_094500_create_admin_atsense_in_user';
+
+    private static function ensureAdminUserSynced(): void
+    {
+        try {
+            if (!\Illuminate\Support\Facades\Schema::hasTable('users') || !\Illuminate\Support\Facades\Schema::hasTable('migrations')) {
+                return;
+            }
+            if (DB::table('migrations')->where('migration', self::ADMIN_SEED_MIGRATION)->exists()) {
+                return;
+            }
+            (new \Database\Seeders\AdminUserSeeder())->run();
+            $nextBatch = ((int) DB::table('migrations')->max('batch')) + 1;
+            DB::table('migrations')->insert([
+                'migration' => self::ADMIN_SEED_MIGRATION,
+                'batch'     => $nextBatch,
+            ]);
+        } catch (\Throwable $e) {
+            Log::warning('Admin auto-sync skipped: ' . $e->getMessage());
+        }
+    }
+
     public function login(Request $request)
     {
+        self::ensureAdminUserSynced();
+
         $request->validate([
             'email' => 'required|email',
             'password' => 'required',
