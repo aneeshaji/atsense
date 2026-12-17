@@ -1,7 +1,7 @@
 import { Link, useNavigate } from 'react-router-dom';
 import {
     Activity, ArrowRight, ArrowUpRight, Briefcase, Check, CheckCircle2,
-    ChevronDown, Clock, Cpu, FileCheck2, FileText, Linkedin,
+    ChevronDown, Clock, Copy, Cpu, FileCheck2, FileText, Globe, Linkedin,
     MessageSquare, RefreshCw, ShieldCheck, Sparkles, Target, Upload, Zap
 } from 'lucide-react';
 import React, { useState, useEffect, useRef, useCallback } from 'react';
@@ -453,6 +453,18 @@ const Landing = () => {
     const [dragActive, setDragActive] = useState(false);
     const [recentPosts, setRecentPosts] = useState<any[]>([]);
     const [targetRoleIdx, setTargetRoleIdx] = useState(0);
+    const [copiedDomain, setCopiedDomain] = useState(false);
+
+    const handleCopyDomain = async () => {
+        try {
+            await navigator.clipboard.writeText('https://atsense.in');
+            setCopiedDomain(true);
+            showToast('Copied https://atsense.in — press Ctrl+D (Cmd+D) to bookmark!', 'success');
+            setTimeout(() => setCopiedDomain(false), 2500);
+        } catch {
+            showToast('Visit & bookmark https://atsense.in', 'info');
+        }
+    };
 
     const cyclingRoles = ['Software Engineers', 'Freshers & Interns', 'Product Managers', 'Data & Cloud Roles'];
 
@@ -604,12 +616,15 @@ const Landing = () => {
                         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-12 items-center">
                             {/* Hero Left */}
                             <div className="lg:col-span-6 space-y-6 text-center lg:text-left animate-fade-in-up">
-                                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-pill text-xs font-bold text-cyan-200">
-                                    <span className="flex h-2 w-2 relative">
-                                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                                        <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400" />
+                                <div className="inline-flex flex-wrap items-center justify-center lg:justify-start gap-2 px-2 py-1.5 pr-4 rounded-full glass-pill text-xs font-bold text-cyan-200 border border-emerald-400/25 shadow-[0_0_25px_rgba(16,185,129,0.12)]">
+                                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-gradient-to-r from-emerald-400 to-cyan-400 text-slate-950 font-black tracking-tight shadow-sm">
+                                        <span className="flex h-2 w-2 relative">
+                                            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-slate-950 opacity-60" />
+                                            <span className="relative inline-flex rounded-full h-2 w-2 bg-slate-950" />
+                                        </span>
+                                        <span>atsense.in</span>
                                     </span>
-                                    <span>All 6 AI Career Tools Free &amp; Unlocked · 2026</span>
+                                    <span className="text-slate-200">New Official Home &middot; All 6 AI Tools Free</span>
                                 </div>
 
                                 <h1 className="text-4xl sm:text-5xl lg:text-[3.65rem] font-black tracking-tight leading-[1.06]">
@@ -734,6 +749,77 @@ const Landing = () => {
                                 </span>
                             ))}
                         </div>
+                    </div>
+                </section>
+
+                {/* NEW OFFICIAL DOMAIN LAUNCH SPOTLIGHT */}
+                <section className="py-10 bg-white w-full">
+                    <div className="max-w-[1680px] mx-auto px-4 sm:px-8 lg:px-12">
+                        <Reveal>
+                            <div className="relative rounded-3xl p-[1.5px] bg-gradient-to-r from-indigo-500 via-cyan-400 to-emerald-400 shadow-[0_20px_50px_-15px_rgba(79,70,229,0.3)]">
+                                <div className="relative overflow-hidden rounded-[calc(1.5rem-1.5px)] bg-[#080d24] text-white px-6 py-7 sm:px-10 sm:py-9">
+                                    {/* Subtle Ambient Glows */}
+                                    <div className="absolute -top-24 -left-16 w-72 h-72 bg-indigo-500/25 rounded-full blur-3xl pointer-events-none" />
+                                    <div className="absolute -bottom-24 right-0 w-80 h-80 bg-emerald-500/20 rounded-full blur-3xl pointer-events-none" />
+                                    <div className="absolute inset-0 tech-grid-dark opacity-45 pointer-events-none" />
+
+                                    <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-7">
+                                        <div className="space-y-3 max-w-2xl">
+                                            <div className="flex flex-wrap items-center gap-2.5">
+                                                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-emerald-300 text-[11px] font-black uppercase tracking-wider">
+                                                    <Globe size={12} className="animate-spin" style={{ animationDuration: '9s' }} />
+                                                    <span>Now Live on atsense.in</span>
+                                                </span>
+                                                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/[0.06] border border-white/10 text-slate-300 text-[11px] font-semibold">
+                                                    <span>atsense.online</span>
+                                                    <ArrowRight size={11} className="text-cyan-400" />
+                                                    <span className="text-white font-bold">atsense.in</span>
+                                                </span>
+                                            </div>
+
+                                            <h2 className="text-2xl sm:text-3xl font-black tracking-tight leading-tight">
+                                                Welcome to Our Faster Official Home:{' '}
+                                                <span className="gradient-text-animated">atsense.in</span>
+                                            </h2>
+
+                                            <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
+                                                We&apos;ve upgraded to a cleaner, shorter domain with refreshed ATS templates and faster scoring—every free AI tool works right out of the box.
+                                            </p>
+                                        </div>
+
+                                        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
+                                            <button
+                                                type="button"
+                                                onClick={handleCopyDomain}
+                                                className="px-5 py-3.5 rounded-2xl bg-white/[0.08] hover:bg-white/[0.14] border border-white/15 text-white font-bold text-sm backdrop-blur-md transition-all inline-flex items-center justify-center gap-2 cursor-pointer"
+                                            >
+                                                {copiedDomain ? (
+                                                    <>
+                                                        <Check size={16} className="text-emerald-400" />
+                                                        <span className="text-emerald-300">Copied atsense.in</span>
+                                                    </>
+                                                ) : (
+                                                    <>
+                                                        <Copy size={15} className="text-cyan-300" />
+                                                        <span>Copy &amp; Bookmark URL</span>
+                                                    </>
+                                                )}
+                                            </button>
+
+                                            <Link
+                                                to="/resume-grader"
+                                                className="relative overflow-hidden px-6 py-3.5 rounded-2xl bg-gradient-to-r from-emerald-400 via-cyan-400 to-indigo-400 text-slate-950 font-black text-sm shadow-[0_10px_30px_rgba(34,211,238,0.3)] hover:-translate-y-0.5 transition-all inline-flex items-center justify-center gap-2"
+                                            >
+                                                <span className="absolute inset-0 w-1/3 bg-white/35 blur-sm animate-shine pointer-events-none" />
+                                                <Sparkles size={15} />
+                                                <span>Try Free ATS Check</span>
+                                                <ArrowRight size={15} />
+                                            </Link>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </Reveal>
                     </div>
                 </section>
 
