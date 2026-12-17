@@ -56,7 +56,7 @@ const BlogDetails = () => {
         return () => window.removeEventListener('scroll', onScroll);
     }, []);
 
-    const shareUrl = typeof window !== 'undefined' ? window.location.href : 'https://atsense.online/blogs';
+    const shareUrl = typeof window !== 'undefined' ? window.location.href : 'https://atsense.in/blogs';
     const shareTitle = post?.title || 'ATSense Career Guide';
 
     const handleCopyLink = async () => {
@@ -118,7 +118,7 @@ const BlogDetails = () => {
             <SEO
                 title={post.meta_title || post.title}
                 description={post.meta_description || post.excerpt}
-                url={`https://atsense.online/blogs/${post.slug || post.id}`}
+                url={`https://atsense.in/blogs/${post.slug || post.id}`}
                 type="article"
             />
 

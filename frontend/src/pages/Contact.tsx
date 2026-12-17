@@ -49,7 +49,7 @@ const Contact = () => {
                 showAlert('Delivery Notice', result.message, 'warning');
             }
         } catch {
-            const mailto = `mailto:support@atsense.online?subject=${encodeURIComponent('[Inquiry] ' + (formData.subject || formData.name))}&body=${encodeURIComponent(formData.message)}`;
+            const mailto = `mailto:support@atsense.in?subject=${encodeURIComponent('[Inquiry] ' + (formData.subject || formData.name))}&body=${encodeURIComponent(formData.message)}`;
             setErrorMessage('Could not establish connection to the mail server. You can click below to send via your local email client.');
             setFallbackMailto(mailto);
         } finally {
@@ -62,7 +62,7 @@ const Contact = () => {
             <SEO
                 title="Contact ATSense — Support & Enterprise Inquiries"
                 description="Have questions regarding our AI resume optimizer or API integrations? Reach out to the ATSense team for dedicated career assistance."
-                url="https://atsense.online/contact"
+                url="https://atsense.in/contact"
             />
 
             {/* Ambient Background Aura */}
@@ -108,8 +108,8 @@ const Contact = () => {
                                     </div>
                                     <div>
                                         <h3 className="font-bold text-white text-sm">Direct Support</h3>
-                                        <a href="mailto:support@atsense.online" className="text-cyan-400 font-mono text-xs font-semibold my-0.5 block hover:underline">
-                                            support@atsense.online
+                                        <a href="mailto:support@atsense.in" className="text-cyan-400 font-mono text-xs font-semibold my-0.5 block hover:underline">
+                                            support@atsense.in
                                         </a>
                                         <p className="text-xs text-slate-400 leading-relaxed">Primary channel for account queries, bug reports, and feedback.</p>
                                     </div>

@@ -112,10 +112,10 @@ return [
     */
 
     'from' => [
-        'address' => env('MAIL_FROM_ADDRESS', 'support@atsense.online'),
+        'address' => env('MAIL_FROM_ADDRESS', 'support@atsense.in'),
         'name' => env('MAIL_FROM_NAME', 'ATSense'),
     ],
 
-    'contact_to' => env('CONTACT_MAIL_TO', env('MAIL_FROM_ADDRESS', 'support@atsense.online')),
+    'contact_to' => env('CONTACT_MAIL_TO', env('MAIL_FROM_ADDRESS', 'support@atsense.in')),
 
 ];

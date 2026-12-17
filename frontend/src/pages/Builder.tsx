@@ -1167,7 +1167,7 @@ export default function Builder() {
 
                             <div className="flex flex-col gap-3">
                                 <a 
-                                    href={`https://www.linkedin.com/sharing/share-offsite/?url=https://atsense.online&title=I just used ATSense to bypass hiring filters`}
+                                    href={`https://www.linkedin.com/sharing/share-offsite/?url=https://atsense.in&title=I just used ATSense to bypass hiring filters`}
                                     target="_blank" rel="noopener noreferrer"
                                     className="w-full py-4 bg-[#0a66c2] text-white rounded-xl font-bold flex items-center justify-center gap-2 hover:bg-[#084e96] transition-colors shadow-lg shadow-[#0a66c2]/30"
                                 >

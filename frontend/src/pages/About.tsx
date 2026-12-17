@@ -8,7 +8,7 @@ const About = () => {
             <SEO
                 title="About ATSense — Bridging Human Potential and Hiring Algorithms"
                 description="Learn the story behind ATSense. We're on a mission to empower job seekers with next-gen AI tools that beat enterprise ATS filters and land top-tier interviews."
-                url="https://atsense.online/about"
+                url="https://atsense.in/about"
             />
 
             {/* Ambient Background Aura */}

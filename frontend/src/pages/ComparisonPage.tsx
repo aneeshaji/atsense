@@ -67,7 +67,7 @@ export default function ComparisonPage() {
             <SEO
                 title={`${data.tagline} | ATSense`}
                 description={data.description}
-                canonical={`https://atsense.online/vs/${data.slug}`}
+                url={`https://atsense.in/vs/${data.slug}`}
             />
 
             <div className="max-w-[1680px] mx-auto px-4 sm:px-8 lg:px-12 pt-10 sm:pt-14 space-y-12">

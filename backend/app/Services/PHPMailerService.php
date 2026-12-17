@@ -67,7 +67,7 @@ class PHPMailerService
             $mail->isMail();
         }
 
-        $fromAddress = config('mail.from.address') ?: env('MAIL_FROM_ADDRESS', 'support@atsense.online');
+        $fromAddress = config('mail.from.address') ?: env('MAIL_FROM_ADDRESS', 'support@atsense.in');
         $fromName    = config('mail.from.name') ?: env('MAIL_FROM_NAME', 'ATSense Platform');
 
         try {
@@ -149,9 +149,9 @@ class PHPMailerService
     public function sendWelcomeAndNudgeEmail(string $name, string $email): array
     {
         $safeName    = htmlspecialchars($name ?: 'there', ENT_QUOTES, 'UTF-8');
-        $builderUrl  = 'https://atsense.online/builder';
-        $graderUrl   = 'https://atsense.online/grader';
-        $linkedinUrl = 'https://atsense.online/linkedin';
+        $builderUrl  = 'https://atsense.in/builder';
+        $graderUrl   = 'https://atsense.in/resume-grader';
+        $linkedinUrl = 'https://atsense.in/linkedin-optimizer';
 
         $html = <<<HTML
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
@@ -359,7 +359,7 @@ class PHPMailerService
           <tr>
             <td style="background-color:#0b0f19;border-top:1px solid #1e293b;padding:22px 28px;text-align:center;">
               <p style="margin:0 0 6px;font-size:13px;color:#64748b;">
-                <a href="https://atsense.online" style="color:#818cf8;text-decoration:none;font-weight:700;">ATSense.online</a>
+                <a href="https://atsense.in" style="color:#818cf8;text-decoration:none;font-weight:700;">ATSense.in</a>
                 &nbsp;&middot;&nbsp; The Intelligent Career Platform
               </p>
               <p style="margin:0;font-size:11px;color:#475569;line-height:1.5;">
@@ -393,7 +393,7 @@ HTML;
             . "Rewrite your headline and summary to attract recruiters:\n"
             . "{$linkedinUrl}\n\n"
             . "These tools are 100% free — no account required.\n\n"
-            . "– The ATSense Team\nhttps://atsense.online";
+            . "– The ATSense Team\nhttps://atsense.in";
 
         return $this->send(
             ['email' => $email, 'name' => $name],
@@ -409,7 +409,7 @@ HTML;
     public function sendCoverLetterNudgeEmail(string $name, string $email): array
     {
         $safeName = htmlspecialchars($name ?: 'there', ENT_QUOTES, 'UTF-8');
-        $url      = 'https://atsense.online/cover-letters';
+        $url      = 'https://atsense.in/cover-letters';
 
         $html = <<<HTML
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
@@ -476,7 +476,7 @@ HTML;
           <tr>
             <td style="background-color:#0b0f19;border-top:1px solid #1e293b;padding:18px 24px;text-align:center;">
               <p style="margin:0;font-size:11px;color:#475569;">
-                <a href="https://atsense.online" style="color:#818cf8;text-decoration:none;">ATSense.online</a> &middot; The Intelligent Career Platform
+                <a href="https://atsense.in" style="color:#818cf8;text-decoration:none;">ATSense.in</a> &middot; The Intelligent Career Platform
               </p>
             </td>
           </tr>
@@ -508,7 +508,7 @@ HTML;
     public function sendInterviewPrepNudgeEmail(string $name, string $email): array
     {
         $safeName = htmlspecialchars($name ?: 'there', ENT_QUOTES, 'UTF-8');
-        $url      = 'https://atsense.online/interview-prep';
+        $url      = 'https://atsense.in/interview-prep';
 
         $html = <<<HTML
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
@@ -575,7 +575,7 @@ HTML;
           <tr>
             <td style="background-color:#0b0f19;border-top:1px solid #1e293b;padding:18px 24px;text-align:center;">
               <p style="margin:0;font-size:11px;color:#475569;">
-                <a href="https://atsense.online" style="color:#818cf8;text-decoration:none;">ATSense.online</a> &middot; The Intelligent Career Platform
+                <a href="https://atsense.in" style="color:#818cf8;text-decoration:none;">ATSense.in</a> &middot; The Intelligent Career Platform
               </p>
             </td>
           </tr>
@@ -607,7 +607,7 @@ HTML;
     public function sendLinkedInNudgeEmail(string $name, string $email): array
     {
         $safeName = htmlspecialchars($name ?: 'there', ENT_QUOTES, 'UTF-8');
-        $url      = 'https://atsense.online/linkedin-optimizer';
+        $url      = 'https://atsense.in/linkedin-optimizer';
 
         $html = <<<HTML
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
@@ -674,7 +674,7 @@ HTML;
           <tr>
             <td style="background-color:#0b0f19;border-top:1px solid #1e293b;padding:18px 24px;text-align:center;">
               <p style="margin:0;font-size:11px;color:#475569;">
-                <a href="https://atsense.online" style="color:#818cf8;text-decoration:none;">ATSense.online</a> &middot; The Intelligent Career Platform
+                <a href="https://atsense.in" style="color:#818cf8;text-decoration:none;">ATSense.in</a> &middot; The Intelligent Career Platform
               </p>
             </td>
           </tr>
@@ -705,8 +705,8 @@ HTML;
      */
     public function sendNewsletterWelcomeEmail(string $email): array
     {
-        $builderUrl = 'https://atsense.online/builder';
-        $graderUrl  = 'https://atsense.online/resume-grader';
+        $builderUrl = 'https://atsense.in/builder';
+        $graderUrl  = 'https://atsense.in/resume-grader';
 
         $html = <<<HTML
 <!DOCTYPE html>
@@ -743,7 +743,7 @@ HTML;
           </tr>
           <tr>
             <td style="background-color:#0b0f19;border-top:1px solid #1e293b;padding:16px 24px;text-align:center;font-size:11px;color:#64748b;">
-              <a href="https://atsense.online" style="color:#818cf8;text-decoration:none;">ATSense.online</a> &middot; Intelligent Career Platform
+              <a href="https://atsense.in" style="color:#818cf8;text-decoration:none;">ATSense.in</a> &middot; Intelligent Career Platform
             </td>
           </tr>
         </table>
@@ -804,7 +804,7 @@ HTML;
           </tr>
           <tr>
             <td style="background-color:#0b0f19;border-top:1px solid #1e293b;padding:16px 24px;text-align:center;font-size:11px;color:#64748b;">
-              <a href="https://atsense.online" style="color:#818cf8;text-decoration:none;">ATSense.online</a> &middot; Support Team
+              <a href="https://atsense.in" style="color:#818cf8;text-decoration:none;">ATSense.in</a> &middot; Support Team
             </td>
           </tr>
         </table>
@@ -857,7 +857,7 @@ HTML;
           </tr>
           <tr>
             <td style="background-color:#0b0f19;border-top:1px solid #1e293b;padding:16px 24px;text-align:center;font-size:11px;color:#64748b;">
-              <a href="https://atsense.online" style="color:#818cf8;text-decoration:none;">ATSense.online</a> &middot; <a href="https://atsense.online/builder" style="color:#94a3b8;text-decoration:none;">Resume Builder</a>
+              <a href="https://atsense.in" style="color:#818cf8;text-decoration:none;">ATSense.in</a> &middot; <a href="https://atsense.in/builder" style="color:#94a3b8;text-decoration:none;">Resume Builder</a>
             </td>
           </tr>
         </table>
@@ -920,7 +920,7 @@ HTML;
               <table cellpadding="0" cellspacing="0" border="0">
                 <tr>
                   <td style="border-radius:10px;background-color:#4f46e5;">
-                    <a href="https://atsense.online/builder" style="display:inline-block;padding:12px 22px;color:#ffffff;text-decoration:none;font-size:13px;font-weight:700;">
+                    <a href="https://atsense.in/builder" style="display:inline-block;padding:12px 22px;color:#ffffff;text-decoration:none;font-size:13px;font-weight:700;">
                       Open AI Resume Builder &rarr;
                     </a>
                   </td>
@@ -950,7 +950,7 @@ HTML;
             . "- All free AI tools (Resume Builder, ATS Grader, Job Matcher, Cover Letters, LinkedIn Optimizer, Interview Prep) remain unlocked.\n"
             . "- Existing atsense.online links will redirect automatically.\n"
             . "- Tip: Export any active browser resume draft as a PDF before December 20.\n\n"
-            . "Open Resume Builder: https://atsense.online/builder\n\n"
+            . "Open Resume Builder: https://atsense.in/builder\n\n"
             . "– The ATSense Team";
 
         return $this->send(

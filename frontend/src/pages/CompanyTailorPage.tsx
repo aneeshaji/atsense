@@ -32,7 +32,7 @@ export const CompanyTailorPage: React.FC = () => {
             <SEO
                 title={`${preset.headline} | ATSense`}
                 description={preset.metaDescription}
-                canonical={`https://atsense.online/tailor/${preset.slug}`}
+                url={`https://atsense.in/tailor/${preset.slug}`}
             />
 
             <div className="relative max-w-[1680px] mx-auto px-4 sm:px-8 lg:px-12 pt-10 sm:pt-14">

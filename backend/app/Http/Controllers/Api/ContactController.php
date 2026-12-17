@@ -58,8 +58,8 @@ class ContactController extends Controller
         $cleanSubject = str_replace(["\r", "\n"], '', $subject);
 
         // Determine destination and sender email addresses
-        $toEmail   = config('mail.contact_to') ?: env('CONTACT_MAIL_TO') ?: config('mail.from.address') ?: env('MAIL_FROM_ADDRESS', 'support@atsense.online');
-        $fromEmail = config('mail.from.address') ?: env('MAIL_FROM_ADDRESS', 'support@atsense.online');
+        $toEmail   = config('mail.contact_to') ?: env('CONTACT_MAIL_TO') ?: config('mail.from.address') ?: env('MAIL_FROM_ADDRESS', 'support@atsense.in');
+        $fromEmail = config('mail.from.address') ?: env('MAIL_FROM_ADDRESS', 'support@atsense.in');
         $fromName  = config('mail.from.name') ?: env('MAIL_FROM_NAME', 'ATSense Platform');
 
         if ($type === 'newsletter') {
@@ -157,7 +157,7 @@ class ContactController extends Controller
 
     <!-- Footer -->
     <div style="background-color:#0f172a; border-top:1px solid #334155; padding:16px 24px; text-align:center; font-size:12px; color:#64748b;">
-      Sent securely via ATSense Platform &bull; <a href="https://atsense.online" style="color:#94a3b8; text-decoration:none;">atsense.online</a>
+      Sent securely via ATSense Platform &bull; <a href="https://atsense.in" style="color:#94a3b8; text-decoration:none;">atsense.in</a>
     </div>
 
   </div>
@@ -293,7 +293,7 @@ HTML;
 
         return response()->json([
             'success' => false,
-            'message' => 'Unable to send your message right now. Please email us directly at support@atsense.online.'
+            'message' => 'Unable to send your message right now. Please email us directly at support@atsense.in.'
         ], 502);
     }
 }

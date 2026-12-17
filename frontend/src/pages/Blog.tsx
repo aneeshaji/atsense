@@ -154,7 +154,7 @@ const Blog = () => {
                 title="Career & ATS Playbook — Resume Tips, Naukri/Workday Guides & Interview Prep"
                 description="Actionable guides on beating ATS filters, Naukri & LinkedIn optimization, cover letter formulas, and interview prep. Updated for 2026."
                 keywords="resume tips 2026, how to beat ats, naukri ats resume, linkedin optimization, interview prep"
-                url="https://atsense.online/blogs"
+                url="https://atsense.in/blogs"
                 schemas={[faqSchema]}
             />
 

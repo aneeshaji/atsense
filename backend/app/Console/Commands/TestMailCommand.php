@@ -26,7 +26,7 @@ class TestMailCommand extends Command
      */
     public function handle(PHPMailerService $mailerService)
     {
-        $recipient = $this->argument('email') ?: env('CONTACT_MAIL_TO', env('MAIL_FROM_ADDRESS', 'support@atsense.online'));
+        $recipient = $this->argument('email') ?: env('CONTACT_MAIL_TO', env('MAIL_FROM_ADDRESS', 'support@atsense.in'));
 
         $this->info("=========================================");
         $this->info(" ATSense PHPMailer Diagnostic & Test Tool ");
@@ -36,7 +36,7 @@ class TestMailCommand extends Command
         $this->line("SMTP Port      : " . env('MAIL_PORT', 587));
         $this->line("SMTP Encryption: " . (env('MAIL_ENCRYPTION') ?: 'none'));
         $this->line("SMTP Username  : " . (env('MAIL_USERNAME') ? substr(env('MAIL_USERNAME'), 0, 4) . '***' : 'None'));
-        $this->line("From Address   : " . env('MAIL_FROM_ADDRESS', 'support@atsense.online'));
+        $this->line("From Address   : " . env('MAIL_FROM_ADDRESS', 'support@atsense.in'));
         $this->line("Target Recipient: {$recipient}");
         $this->newLine();
 

@@ -261,7 +261,7 @@ function AdminDashboard() {
     const [domainNoticeTestEmail, setDomainNoticeTestEmail] = useState('');
     const [showBroadcastModal, setShowBroadcastModal] = useState(false);
     const [broadcastSubject, setBroadcastSubject] = useState('ATSense Weekly Career & Resume Tips');
-    const [broadcastBody, setBroadcastBody] = useState('Hi {name},\n\nHere are this week\'s top ATS resume tips from ATSense:\n\n1. Tailor your bullet points to match exact job description keywords.\n2. Quantify your achievements with clear metrics.\n\nTry Deep Tailor free at https://atsense.online/builder');
+    const [broadcastBody, setBroadcastBody] = useState('Hi {name},\n\nHere are this week\'s top ATS resume tips from ATSense:\n\n1. Tailor your bullet points to match exact job description keywords.\n2. Quantify your achievements with clear metrics.\n\nTry Deep Tailor free at https://atsense.in/builder');
     const [sendingBroadcast, setSendingBroadcast] = useState(false);
     const [broadcastMsg, setBroadcastMsg] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
 
@@ -2081,7 +2081,7 @@ function AdminDashboard() {
                                 <div className="space-y-3">
                                     <div className="flex items-center justify-between py-3 px-4 bg-slate-50 rounded-xl border border-slate-100">
                                         <span className="text-xs font-semibold text-slate-500">Email</span>
-                                        <span className="font-bold text-slate-800 text-sm">{localStorage.getItem('admin_email') || 'admin@atsense.online'}</span>
+                                        <span className="font-bold text-slate-800 text-sm">{localStorage.getItem('admin_email') || 'admin@atsense.in'}</span>
                                     </div>
                                     <div className="flex items-center justify-between py-3 px-4 bg-slate-50 rounded-xl border border-slate-100">
                                         <span className="text-xs font-semibold text-slate-500">Role</span>

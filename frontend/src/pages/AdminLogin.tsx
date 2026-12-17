@@ -56,7 +56,7 @@ function AdminLogin() {
                                     type="email"
                                     required
                                     className="w-full pl-10 pr-4 py-3 text-sm font-medium bg-slate-50 border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 focus:bg-white transition-all"
-                                    placeholder="admin@atsense.online"
+                                    placeholder="admin@atsense.in"
                                     value={email}
                                     onChange={e => setEmail(e.target.value)}
                                 />
