@@ -152,26 +152,15 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y lftp
 
-      # Deploy frontend over FTPS using lftp (SSL session reuse + --no-perms avoids cPanel CHMOD/FIN failures).
+      # Deploy frontend over FTPS using lftp (single-line -e matching verified cPanel session behavior).
       - name: Deploy frontend (FTPS via lftp)
         env:
           FTP_SERVER: ${{ secrets.FTP_SERVER }}
           FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
           FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
         run: |
-          lftp -u "$FTP_USERNAME","$FTP_PASSWORD" -e "
-            set ftp:ssl-force true;
-            set ftp:ssl-protect-data true;
-            set ssl:verify-certificate no;
-            set ftp:passive-mode true;
-            set net:timeout 45;
-            set net:max-retries 10;
-            set net:persist-retries 10;
-            set net:reconnect-interval-base 3;
-            set net:reconnect-interval-multiplier 1;
-            mirror -R --verbose --no-perms --no-umask --parallel=2 --exclude-glob .git* --exclude-glob .DS_Store ./frontend-dist/ /atsense.in/;
-            bye
-          " "ftp://$FTP_SERVER:21"
+          test -n "$FTP_SERVER" || { echo "FTP_SERVER secret is empty"; exit 1; }
+          lftp -u "$FTP_USERNAME","$FTP_PASSWORD" -e "set ftp:ssl-force true; set ftp:ssl-protect-data true; set ssl:verify-certificate no; set ftp:passive-mode true; set net:timeout 45; set net:max-retries 8; mirror -R --verbose --no-perms --no-umask --parallel=2 --exclude-glob .git* --exclude-glob .DS_Store ./frontend-dist/ /atsense.in/; bye" ftp://$FTP_SERVER:21
 
       # Deploy Laravel application files (excluding vendor/ so code pushes complete in seconds).
       - name: Deploy backend app files (FTPS via lftp)
@@ -180,19 +169,7 @@ jobs:
           FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
           FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
         run: |
-          lftp -u "$FTP_USERNAME","$FTP_PASSWORD" -e "
-            set ftp:ssl-force true;
-            set ftp:ssl-protect-data true;
-            set ssl:verify-certificate no;
-            set ftp:passive-mode true;
-            set net:timeout 45;
-            set net:max-retries 10;
-            set net:persist-retries 10;
-            set net:reconnect-interval-base 3;
-            set net:reconnect-interval-multiplier 1;
-            mirror -R --verbose --no-perms --no-umask --parallel=2 --exclude '^vendor/' --exclude '^storage/logs/' --exclude-glob .git* --exclude-glob .env ./backend-build/ /atsense.in/api/;
-            bye
-          " "ftp://$FTP_SERVER:21"
+          lftp -u "$FTP_USERNAME","$FTP_PASSWORD" -e "set ftp:ssl-force true; set ftp:ssl-protect-data true; set ssl:verify-certificate no; set ftp:passive-mode true; set net:timeout 45; set net:max-retries 8; mirror -R --verbose --no-perms --no-umask --parallel=2 --exclude '^vendor/' --exclude '^storage/logs/' --exclude-glob .git* --exclude-glob .env ./backend-build/ /atsense.in/api/; bye" ftp://$FTP_SERVER:21
 
       # Deploy vendor/ only when composer.lock changes (tracked via remote .vendor-synced-hash),
       # using --ignore-time so identical-size files already on the server are skipped cleanly.
@@ -203,16 +180,7 @@ jobs:
           FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
         run: |
           LOCAL_HASH="$(sha256sum ./backend-build/composer.lock | awk '{print $1}')-s3pruned"
-          REMOTE_HASH="$(lftp -u "$FTP_USERNAME","$FTP_PASSWORD" -e "
-            set ftp:ssl-force true;
-            set ftp:ssl-protect-data true;
-            set ssl:verify-certificate no;
-            set ftp:passive-mode true;
-            set net:timeout 20;
-            set net:max-retries 2;
-            cat /atsense.in/api/.vendor-synced-hash;
-            bye
-          " "ftp://$FTP_SERVER:21" 2>/dev/null | tr -d '\r\n' || true)"
+          REMOTE_HASH="$(lftp -u "$FTP_USERNAME","$FTP_PASSWORD" -e "set ftp:ssl-force true; set ftp:ssl-protect-data true; set ssl:verify-certificate no; set ftp:passive-mode true; set net:timeout 20; set net:max-retries 2; cat /atsense.in/api/.vendor-synced-hash; bye" ftp://$FTP_SERVER:21 2>/dev/null | tr -d '\r\n' || true)"
 
           echo "Local vendor hash : $LOCAL_HASH"
           echo "Remote vendor hash: ${REMOTE_HASH:-none}"
@@ -223,29 +191,8 @@ jobs:
           fi
 
           echo "Syncing vendor/ (missing or size-changed files only)..."
-          lftp -u "$FTP_USERNAME","$FTP_PASSWORD" -e "
-            set ftp:ssl-force true;
-            set ftp:ssl-protect-data true;
-            set ssl:verify-certificate no;
-            set ftp:passive-mode true;
-            set net:timeout 45;
-            set net:max-retries 10;
-            set net:persist-retries 10;
-            set net:reconnect-interval-base 3;
-            set net:reconnect-interval-multiplier 1;
-            mirror -R --verbose --ignore-time --no-perms --no-umask --parallel=2 ./backend-build/vendor/ /atsense.in/api/vendor/;
-            bye
-          " "ftp://$FTP_SERVER:21"
+          lftp -u "$FTP_USERNAME","$FTP_PASSWORD" -e "set ftp:ssl-force true; set ftp:ssl-protect-data true; set ssl:verify-certificate no; set ftp:passive-mode true; set net:timeout 45; set net:max-retries 8; mirror -R --verbose --ignore-time --no-perms --no-umask --parallel=2 ./backend-build/vendor/ /atsense.in/api/vendor/; bye" ftp://$FTP_SERVER:21
 
           printf '%s' "$LOCAL_HASH" > ./vendor-synced-hash.tmp
-          lftp -u "$FTP_USERNAME","$FTP_PASSWORD" -e "
-            set ftp:ssl-force true;
-            set ftp:ssl-protect-data true;
-            set ssl:verify-certificate no;
-            set ftp:passive-mode true;
-            set net:timeout 30;
-            set net:max-retries 5;
-            put ./vendor-synced-hash.tmp -o /atsense.in/api/.vendor-synced-hash;
-            bye
-          " "ftp://$FTP_SERVER:21"
+          lftp -u "$FTP_USERNAME","$FTP_PASSWORD" -e "set ftp:ssl-force true; set ftp:ssl-protect-data true; set ssl:verify-certificate no; set ftp:passive-mode true; set net:timeout 30; set net:max-retries 5; put ./vendor-synced-hash.tmp -o /atsense.in/api/.vendor-synced-hash; bye" ftp://$FTP_SERVER:21
           rm -f ./vendor-synced-hash.tmp
