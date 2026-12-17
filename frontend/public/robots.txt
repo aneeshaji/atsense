@@ -5,3 +5,4 @@ Disallow: /login
 Disallow: /preview/
 
 Sitemap: https://atsense.in/sitemap.xml
+Sitemap: https://atsense.in/api/sitemap.xml

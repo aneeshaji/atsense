@@ -5,6 +5,7 @@ import { useToast } from '../context/ToastContext';
 import { ATS_TEMPLATES, ResumeTemplateRenderer } from '../templates/templateRegistry';
 import { User, Briefcase, GraduationCap, Code, Shield, Download, Plus, Trash2, ArrowLeft, FileText, Award, Globe } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import SEO from '../components/SEO';
 
 const emptyResume = {
     personalInfo: { fullName: '', email: '', phone: '', location: '', linkedin: '', portfolio: '' },
@@ -92,6 +93,12 @@ export default function TemplateBuilder() {
 
     return (
         <div className="min-h-screen bg-gray-50 flex flex-col font-sans">
+            <SEO
+                title="Classic ATS Resume Template Builder"
+                description="Create clean, single-column Harvard and ATS-friendly resumes online with instant PDF export and zero formatting errors."
+                keywords="classic resume builder, Harvard resume template, ATS resume editor, free PDF resume maker"
+                url="https://atsense.in/template-builder"
+            />
             {/* Header */}
             <div className="bg-white border-b border-gray-200 px-6 py-3 flex items-center justify-between sticky top-0 z-40 shadow-sm">
                 <div className="flex items-center gap-4">

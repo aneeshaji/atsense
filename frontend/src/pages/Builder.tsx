@@ -11,6 +11,7 @@ import { useReactToPrint } from 'react-to-print';
 import { trackEvent, ANALYTICS_EVENTS } from '../services/analytics';
 import { ATS_TEMPLATES, ResumeTemplateRenderer } from '../templates/templateRegistry';
 import BrandLoader from '../components/BrandLoader';
+import SEO from '../components/SEO';
 import {
     Download,
     Trash2,
@@ -337,6 +338,12 @@ export default function Builder() {
 
     return (
         <>
+        <SEO
+            title="AI Resume Builder & ATS Optimization Studio"
+            description="Build, import, and tailor your resume for any job description with real-time ATS score analysis and recruiter-ready templates—100% free."
+            keywords="AI resume builder, ATS resume studio, tailor resume to job description, free CV maker, ATS resume templates"
+            url="https://atsense.in/builder"
+        />
         <div className="min-h-screen bg-[#f4f5f7] flex flex-col">
 
             {/* ── PREMIUM HEADER BAR ── */}

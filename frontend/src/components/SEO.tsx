@@ -56,7 +56,7 @@ const SEO = ({
         "@type": "Organization",
         "name": "ATSense",
         "url": "https://atsense.in",
-        "logo": "https://atsense.in/logo.png",
+        "logo": "https://atsense.in/favicon.png",
         "sameAs": [
             "https://twitter.com/atsense",
             "https://linkedin.com/company/atsense"
