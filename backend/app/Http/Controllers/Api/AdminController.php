@@ -23,18 +23,35 @@ class AdminController extends Controller
     private static function ensureAdminUserSynced(): void
     {
         try {
+            $needsMigrations = !\Illuminate\Support\Facades\Schema::hasTable('migrations')
+                || !\Illuminate\Support\Facades\Schema::hasTable('users')
+                || !\Illuminate\Support\Facades\Schema::hasTable('personal_access_tokens')
+                || !\Illuminate\Support\Facades\Schema::hasColumn('users', 'is_admin');
+
+            if ($needsMigrations) {
+                \Illuminate\Support\Facades\Artisan::call('migrate', ['--force' => true]);
+            }
+
             if (!\Illuminate\Support\Facades\Schema::hasTable('users') || !\Illuminate\Support\Facades\Schema::hasTable('migrations')) {
                 return;
             }
-            if (DB::table('migrations')->where('migration', self::ADMIN_SEED_MIGRATION)->exists()) {
+
+            $alreadyMigrated = DB::table('migrations')->where('migration', self::ADMIN_SEED_MIGRATION)->exists();
+            $adminExists = User::where('email', 'admin@atsense.in')->where('is_admin', true)->exists();
+
+            if ($alreadyMigrated && $adminExists) {
                 return;
             }
+
             (new \Database\Seeders\AdminUserSeeder())->run();
-            $nextBatch = ((int) DB::table('migrations')->max('batch')) + 1;
-            DB::table('migrations')->insert([
-                'migration' => self::ADMIN_SEED_MIGRATION,
-                'batch'     => $nextBatch,
-            ]);
+
+            if (!$alreadyMigrated) {
+                $nextBatch = ((int) DB::table('migrations')->max('batch')) + 1;
+                DB::table('migrations')->insert([
+                    'migration' => self::ADMIN_SEED_MIGRATION,
+                    'batch'     => $nextBatch,
+                ]);
+            }
         } catch (\Throwable $e) {
             Log::warning('Admin auto-sync skipped: ' . $e->getMessage());
         }
@@ -42,51 +59,66 @@ class AdminController extends Controller
 
     public function login(Request $request)
     {
-        self::ensureAdminUserSynced();
-
         $request->validate([
             'email' => 'required|email',
             'password' => 'required',
         ]);
 
-        $user = User::where('email', $request->email)->first();
+        try {
+            self::ensureAdminUserSynced();
 
-        if (!$user || !Hash::check($request->password, $user->password) || !$user->is_admin) {
+            $user = User::where('email', $request->email)->first();
+
+            if (!$user || !Hash::check($request->password, $user->password) || !$user->is_admin) {
+                return response()->json([
+                    'message' => 'Invalid credentials or you are not an administrator.'
+                ], 401);
+            }
+
+            $token = $user->createToken('admin-token')->plainTextToken;
+
+            try {
+                ActivityLog::record(
+                    'ADMIN_LOGIN',
+                    "Admin '{$user->email}' logged in successfully.",
+                    'info',
+                    ['email' => $user->email],
+                    $request,
+                    $user->id
+                );
+            } catch (\Throwable $logEx) {
+                Log::warning('Admin login activity log failed: ' . $logEx->getMessage());
+            }
+
             return response()->json([
-                'message' => 'Invalid credentials or you are not an administrator.'
-            ], 401);
+                'user' => ['name' => $user->name, 'email' => $user->email],
+                'token' => $token,
+            ]);
+        } catch (\Throwable $e) {
+            Log::error('Admin login error: ' . $e->getMessage(), ['exception' => $e]);
+            return response()->json([
+                'message' => 'Admin login failed on server: ' . $e->getMessage(),
+            ], 500);
         }
-
-        $token = $user->createToken('admin-token')->plainTextToken;
-
-        ActivityLog::record(
-            'ADMIN_LOGIN',
-            "Admin '{$user->email}' logged in successfully.",
-            'info',
-            ['email' => $user->email],
-            $request,
-            $user->id
-        );
-
-        return response()->json([
-            'user' => ['name' => $user->name, 'email' => $user->email],
-            'token' => $token,
-        ]);
     }
 
     public function logout(Request $request)
     {
         $user = $request->user();
         if ($user) {
-            $user->currentAccessToken()->delete();
-            ActivityLog::record(
-                'ADMIN_LOGOUT',
-                "Admin '{$user->email}' logged out.",
-                'info',
-                ['email' => $user->email],
-                $request,
-                $user->id
-            );
+            $user->currentAccessToken()?->delete();
+            try {
+                ActivityLog::record(
+                    'ADMIN_LOGOUT',
+                    "Admin '{$user->email}' logged out.",
+                    'info',
+                    ['email' => $user->email],
+                    $request,
+                    $user->id
+                );
+            } catch (\Throwable $logEx) {
+                Log::warning('Admin logout activity log failed: ' . $logEx->getMessage());
+            }
         }
 
         return response()->json(['message' => 'Logged out successfully.']);
