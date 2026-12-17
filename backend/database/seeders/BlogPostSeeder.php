@@ -16,6 +16,190 @@ class BlogPostSeeder extends Seeder
 
         $posts = [
             [
+                'title' => 'How Workday, Greenhouse & Taleo Actually Parse Your Resume (9 Fixes for Higher Scores)',
+                'slug' => 'workday-greenhouse-taleo-ats-resume-parsing-secrets',
+                'category' => 'ATS Tips',
+                'cover_image' => 'https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=1200&q=80',
+                'excerpt' => 'Most candidates fail Workday and Taleo autofill before a recruiter ever reads a line. Learn how enterprise ATS parsers tokenize PDFs and fix the 9 silent layout traps.',
+                'meta_title' => 'How Workday, Greenhouse & Taleo Parse Resumes | ATSense Guide',
+                'meta_description' => 'Discover how Workday, Greenhouse, and Taleo extract resume sections, dates, and skills—plus 9 formatting fixes to boost your ATS score on atsense.in.',
+                'content' => <<<'HTML'
+<p>When you upload a resume on <strong>Workday, Greenhouse, Lever, or Oracle Taleo</strong>, an automated parser converts your PDF into structured database fields—<strong>Name, Email, Job Title, Employer, Dates, and Skills</strong>—before ranking your application.</p>
+
+<h2>What Happens Inside an Enterprise ATS Parser</h2>
+<ul>
+  <li><strong>Text Layer Extraction:</strong> Parsers read the underlying PDF text stream in reading order, not visual layout. Text boxes, multi-column sidebars, and Canva SVGs frequently interleave words out of order.</li>
+  <li><strong>Section Boundary Detection:</strong> Engines look for exact standard headings like <code>Experience</code>, <code>Education</code>, and <code>Skills</code>. Creative labels like <em>"My Journey"</em> or <em>"Toolbox"</em> often drop entire sections during auto-fill.</li>
+  <li><strong>Exact + Stemmed Keyword Matching:</strong> Searching for <em>"Kubernetes"</em> or <em>"Financial Modeling"</em> checks exact string matches and years-of-experience proximity near job dates.</li>
+</ul>
+
+<h2>9 Quick Fixes That Immediately Improve ATS Parsing</h2>
+<ol>
+  <li><strong>Stick to Single-Column Layouts:</strong> Test proven parsers like <a href="/templates/harvard">Harvard Classic</a> or <a href="/templates">ATS-Verified Templates</a>.</li>
+  <li><strong>Put Contact Info in the Document Body:</strong> Never hide your email, phone, or LinkedIn inside PDF headers or footers—many parsers ignore header/footer margins completely.</li>
+  <li><strong>Use Standard Month-Year Dates:</strong> Format roles cleanly as <code>Jan 2024 – Present</code> on the right side of the role heading.</li>
+  <li><strong>Spell Out Acronyms Once:</strong> Write <code>Amazon Web Services (AWS)</code> or <code>Search Engine Optimization (SEO)</code> so both recruiter queries match.</li>
+  <li><strong>Eliminate Skill Bars &amp; Star Ratings:</strong> Graphical percentages mean zero to text extractors; list concrete tools grouped by category instead.</li>
+  <li><strong>Embed Metrics Near Action Verbs:</strong> Parsers and human recruiters scan for percentages, latency drops, and revenue saved inside the first two bullets of every role.</li>
+  <li><strong>Export Real Selectable Text PDFs:</strong> Verify you can highlight every line with your mouse—never upload scanned image PDFs.</li>
+  <li><strong>Match the Target Role Title:</strong> Align your headline and summary title naturally with the posting using our <a href="/job-matcher">AI Job Matcher</a>.</li>
+  <li><strong>Audit Before Submitting:</strong> Upload your PDF to the <a href="/resume-grader">Free ATS Resume Grader</a> or rebuild cleanly in the <a href="/builder">ATSense Resume Studio</a>.</li>
+</ol>
+HTML,
+                'is_published' => true,
+                'author_id' => $adminId,
+                'created_at' => $now->copy(),
+                'updated_at' => $now,
+            ],
+            [
+                'title' => 'Resume Bullet Points That Get Callbacks: 40+ Action Verbs & Quantification Formulas',
+                'slug' => 'action-verbs-quantified-resume-bullet-points-examples',
+                'category' => 'Resume Writing',
+                'cover_image' => 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=1200&q=80',
+                'excerpt' => 'Stop writing passive "Responsible for..." lines. Use Google\'s XYZ formula and 40+ high-impact action verbs with before-and-after examples for tech, product, and business roles.',
+                'meta_title' => 'Resume Bullet Point Formulas & 40+ Action Verbs | ATSense',
+                'meta_description' => 'Turn weak job duties into quantified achievements with Google\'s XYZ bullet formula, 40+ strong action verbs, and before/after examples.',
+                'content' => <<<'HTML'
+<p>Recruiters spend less than <strong>7 seconds</strong> on an initial resume skim. Bullets starting with <em>"Responsible for"</em> or <em>"Worked on"</em> blend into every other applicant because they describe duties, not outcomes.</p>
+
+<h2>The Proven X-Y-Z Bullet Formula</h2>
+<blockquote><strong>Formula:</strong> Accomplished <strong>[X]</strong> as measured by <strong>[Y]</strong>, by doing <strong>[Z]</strong>.</blockquote>
+<p>Even if your company didn't share revenue figures, you can always quantify <strong>time saved, error reduction, team size, ticket volume, test coverage, latency, or user count</strong>.</p>
+
+<h2>Before vs. After Examples Across Roles</h2>
+<ul>
+  <li><strong>Engineering (Weak):</strong> Worked on backend APIs and fixed database slowdowns.<br/><strong>Strong:</strong> <em>Reduced checkout API p95 latency by 42% (from 680ms to 395ms) by indexing PostgreSQL queries and introducing Redis caching.</em></li>
+  <li><strong>Product / Operations (Weak):</strong> Managed onboarding flow for new customers.<br/><strong>Strong:</strong> <em>Redesigned self-serve onboarding checklist for 12,000+ monthly signups, lifting Day-7 activation from 31% to 49%.</em></li>
+  <li><strong>Freshers / Projects (Weak):</strong> Built an e-commerce web app using React.<br/><strong>Strong:</strong> <em>Engineered a full-stack React &amp; Laravel storefront supporting 500+ products, Stripe test checkout, and a 97 Lighthouse performance score.</em></li>
+</ul>
+
+<h2>40+ High-Impact Action Verbs by Function</h2>
+<ul>
+  <li><strong>Engineering &amp; Data:</strong> Architected, Automated, Benchmarked, Consolidated, Debugged, Deployed, Migrated, Optimized, Refactored, Scaled, Streamlined.</li>
+  <li><strong>Product &amp; Growth:</strong> Accelerated, Converted, Differentiated, Launched, Monetized, Prioritized, Repositioned, Retained, Spearheaded, Validated.</li>
+  <li><strong>Leadership &amp; Ops:</strong> Aligned, Championed, Coordinated, Eliminated, Mentored, Negotiated, Standardized, Transformed, Halved.</li>
+</ul>
+
+<p>Want AI to rewrite your passive bullets while keeping your facts 100% accurate? Paste them into the <a href="/builder">ATSense AI Resume Studio</a> or check your impact score in the <a href="/resume-grader">ATS Resume Grader</a>.</p>
+HTML,
+                'is_published' => true,
+                'author_id' => $adminId,
+                'created_at' => $now->copy()->subMinutes(5),
+                'updated_at' => $now,
+            ],
+            [
+                'title' => 'Off-Campus & Campus Placement Resume Guide for Freshers: Projects, CGPA & Internships',
+                'slug' => 'indian-campus-placement-off-campus-resume-guide-freshers',
+                'category' => 'Job Search',
+                'cover_image' => 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1200&q=80',
+                'excerpt' => 'Zero full-time experience doesn\'t mean a weak resume. Structure your projects, internships, DSA/coding profiles, and coursework to clear campus and off-campus shortlists.',
+                'meta_title' => 'Fresher Campus & Off-Campus Resume Guide | ATSense',
+                'meta_description' => 'Build an ATS-friendly fresher resume for campus placements and off-campus drives. Includes ideal section order, project bullets, and CGPA rules.',
+                'content' => <<<'HTML'
+<p>Whether you are applying to <strong>campus placement drives, off-campus referral openings, or startup internships</strong>, hiring managers do not expect 3 years of corporate experience—they look for <strong>clean structure, proof of execution, and core fundamentals</strong>.</p>
+
+<h2>Ideal 1-Page Section Order for Freshers</h2>
+<ol>
+  <li><strong>Header:</strong> Name, Phone, Email, City, GitHub / Portfolio link, and LinkedIn URL (all clickable text links).</li>
+  <li><strong>Education:</strong> Degree, College, Graduation Year, and CGPA (include CGPA if ≥ 7.0/10 or required by campus rules; otherwise emphasize relevant coursework).</li>
+  <li><strong>Internships / Training (if any):</strong> Focus on features shipped, bugs resolved, or workflows automated during your stint.</li>
+  <li><strong>Technical / Capstone Projects (2–3 Strong Projects):</strong> List live demo/GitHub links, exact tech stack, and 2–3 impact bullets per project.</li>
+  <li><strong>Skills Grouped Cleanly:</strong> Languages, Frameworks, Databases, Tools—never use progress bars.</li>
+  <li><strong>Achievements &amp; Certifications:</strong> Hackathon placements, LeetCode/CodeChef highlights, AWS/Google certs, or student club leadership.</li>
+</ol>
+
+<h2>Mistakes That Disqualify Fresher Resumes Early</h2>
+<ul>
+  <li>Stretching a 0-experience resume onto 2 mostly empty pages.</li>
+  <li>Listing tutorial clones (<em>"Calculator App"</em>, <em>"To-Do List"</em>) without real complexity, auth, APIs, or deployment details.</li>
+  <li>Copying a classmate's template with broken tables or Canva graphics.</li>
+</ul>
+
+<p>Start with a clean single-column layout in <a href="/templates">ATSense Templates</a>, tailor your keywords to specific internships using the <a href="/tailor/software-engineer">Software Engineer Tailor Tool</a>, and verify your score free at <a href="/resume-grader">ATSense Grader</a>.</p>
+HTML,
+                'is_published' => true,
+                'author_id' => $adminId,
+                'created_at' => $now->copy()->subMinutes(10),
+                'updated_at' => $now,
+            ],
+            [
+                'title' => 'Referral Request & Cold Email Templates That Actually Get Replies from Hiring Managers',
+                'slug' => 'referral-request-cold-email-templates-hiring-managers',
+                'category' => 'Cover Letters',
+                'cover_image' => 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1200&q=80',
+                'excerpt' => 'Applying blindly into portals rarely beats a warm referral. Copy these concise 4-line LinkedIn DM and cold email scripts that respect the reader\'s time and win referrals.',
+                'meta_title' => 'Referral Request & Cold Email Templates That Get Replies | ATSense',
+                'meta_description' => 'Ready-to-send LinkedIn referral messages and hiring manager cold email templates that get callbacks without sounding spammy.',
+                'content' => <<<'HTML'
+<p>Up to <strong>40% of interviews</strong> at competitive tech and product companies come through employee referrals or direct outreach—yet most messages go unanswered because candidates send vague <em>"Hi sir, please refer me"</em> texts or 5-paragraph essays.</p>
+
+<h2>Rule #1: Make Saying "Yes" Effortless</h2>
+<p>Always include: (1) why you fit in <strong>one quantified sentence</strong>, (2) the exact <strong>Job ID or role link</strong>, and (3) a clean resume link ready to attach.</p>
+
+<h2>Template 1: Short LinkedIn Referral Request</h2>
+<blockquote>
+  Hi [First Name] — I noticed you lead [Team/Role] at [Company]. I&apos;m applying for <strong>[Job Title — Job ID #1234]</strong> and brought 3 years of [Primary Skill] experience, including [1 concrete achievement with metric].<br/><br/>
+  Would you be open to referring me or sharing 2 minutes of feedback? Here&apos;s my tailored resume: [Link]. Appreciate your time!
+</blockquote>
+
+<h2>Template 2: Direct Cold Email to Hiring Manager</h2>
+<blockquote>
+  <strong>Subject:</strong> [Target Role] — [Relevant Achievement] ([Your Name])<br/><br/>
+  Hi [Name],<br/>
+  Saw your opening for [Role] and noticed your team is focusing on [initiative from JD or company blog]. In my last role at [Company], I [1-sentence measurable result directly tied to that goal].<br/><br/>
+  I&apos;ve attached my 1-page ATS resume. Happy to share a 5-minute walkthrough anytime this week.
+</blockquote>
+
+<h2>Before Sending Any Outreach</h2>
+<ul>
+  <li>Polish your public headline and About section first using our <a href="/linkedin-optimizer">AI LinkedIn Optimizer</a>—employees almost always click your profile before referring you.</li>
+  <li>Generate a matching tailored cover letter in seconds with the <a href="/cover-letters">Free Cover Letter Generator</a>.</li>
+</ul>
+HTML,
+                'is_published' => true,
+                'author_id' => $adminId,
+                'created_at' => $now->copy()->subMinutes(15),
+                'updated_at' => $now,
+            ],
+            [
+                'title' => 'Final-Round Interview Prep Checklist: Behavioral STAR Stories, Tech Rounds & Questions to Ask',
+                'slug' => 'final-round-interview-prep-checklist-star-stories',
+                'category' => 'Interview Prep',
+                'cover_image' => 'https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=1200&q=80',
+                'excerpt' => 'Passed the ATS screen? Don\'t leave your offer to chance. Prepare 5 core STAR stories, audit your resume claims, and practice role-specific questions with our free simulator.',
+                'meta_title' => 'Interview Prep Checklist: STAR Stories & Role Questions | ATSense',
+                'meta_description' => 'Prepare for behavioral and technical interviews using 5 reusable STAR stories, resume deep-dive checks, and smart questions to ask interviewers.',
+                'content' => <<<'HTML'
+<p>Getting shortlisted proves your resume matched the role—but converting that interview into an offer requires delivering <strong>clear, structured answers under pressure</strong>.</p>
+
+<h2>1. Prepare 5 Modular STAR Stories</h2>
+<p>Instead of memorizing 30 scripted answers, build 5 deep stories using <strong>Situation, Task, Action, Result (STAR)</strong> that can flex to answer nearly any behavioral prompt:</p>
+<ul>
+  <li><strong>Biggest Technical/Business Win:</strong> Quantifiable business impact you drove end-to-end.</li>
+  <li><strong>Conflict or Disagreement:</strong> How you used data to align teammates or stakeholders calmly.</li>
+  <li><strong>Mistake or Missed Deadline:</strong> What broke, how you owned it fast, and what safeguard you added permanently.</li>
+  <li><strong>Tight Deadline / Ambiguity:</strong> How you scoped an MVP and delivered on time.</li>
+  <li><strong>Cross-Team Leadership / Mentoring:</strong> Helping unblock someone else or raising team standards.</li>
+</ul>
+
+<h2>2. Audit Every Line on Your Submitted Resume</h2>
+<p>Interviewers pick random bullets from your resume and ask <em>"Walk me through the architecture and tradeoffs here."</em> Review your submitted PDF carefully and never exaggerate a tool you cannot explain in depth.</p>
+
+<h2>3. Ask Sharp Questions at the End</h2>
+<ul>
+  <li><em>"What does success look like in the first 90 days for this role?"</em></li>
+  <li><em>"What is the biggest bottleneck the team is trying to solve this quarter?"</em></li>
+  <li><em>"How do engineering/product teams measure impact after a launch here?"</em></li>
+</ul>
+
+<p>Practice answering tailored interview questions specific to your resume and target job description right now in our free <a href="/interview-prep">AI Interview Simulator</a>.</p>
+HTML,
+                'is_published' => true,
+                'author_id' => $adminId,
+                'created_at' => $now->copy()->subMinutes(20),
+                'updated_at' => $now,
+            ],
+            [
                 'title' => 'How to Rank #1 in Naukri Recruiter Search: Headline & Key Skills Formula',
                 'slug' => 'naukri-profile-headline-keywords-india-recruiter-search',
                 'category' => 'Job Search',
