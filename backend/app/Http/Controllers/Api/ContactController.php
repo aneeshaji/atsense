@@ -45,16 +45,19 @@ class ContactController extends Controller
             'type'     => 'nullable|string|max:50', // 'general', 'newsletter', 'partnership', 'support'
         ]);
 
-        $name    = trim($validated['name'] ?? 'ATSense Visitor');
+        $name    = trim((string) ($validated['name'] ?? ''));
+        if ($name === '') {
+            $name = $validated['type'] === 'newsletter' ? 'Newsletter Subscriber' : 'ATSense Visitor';
+        }
         $email   = trim($validated['email']);
-        $message = trim($validated['message'] ?? '');
-        $subject = trim($validated['subject'] ?? '');
-        $phone   = trim($validated['phone'] ?? '');
-        $type    = trim($validated['type'] ?? 'general');
+        $message = trim((string) ($validated['message'] ?? ''));
+        $subject = trim((string) ($validated['subject'] ?? ''));
+        $phone   = trim((string) ($validated['phone'] ?? ''));
+        $type    = trim((string) ($validated['type'] ?? 'general')) ?: 'general';
 
-        // Prevent header injection: strip newlines from header fields
+        // Prevent header injection: strip newlines from header fields and normalize email case
         $cleanName    = str_replace(["\r", "\n"], '', $name);
-        $cleanEmail   = str_replace(["\r", "\n"], '', $email);
+        $cleanEmail   = strtolower(str_replace(["\r", "\n"], '', $email));
         $cleanSubject = str_replace(["\r", "\n"], '', $subject);
 
         // Determine destination and sender email addresses
@@ -174,8 +177,60 @@ HTML;
         $headers[] = 'X-Mailer: PHP/' . phpversion() . ' (ATSense)';
 
         $sent = false;
+        $savedToDb = false;
 
-        // 5. Primary Sending Mechanism: PHPMailer Service (Authenticated SMTP with failover)
+        // 5. Record inquiry / newsletter subscriber in Database FIRST so SMTP issues never drop leads
+        try {
+            if ($type === 'newsletter') {
+                $newsletterMode = SiteSetting::where('setting_key', 'newsletter_mode')->value('setting_value') ?: 'both';
+                $existingSub = ResumeLead::whereRaw('LOWER(TRIM(email)) = ?', [$cleanEmail])
+                    ->where('source', 'newsletter_subscriber')
+                    ->first();
+
+                $hasCustomName = !in_array($cleanName, ['', 'ATSense Visitor', 'Newsletter Subscriber', 'Blog Reader'], true);
+                $resolvedName = $hasCustomName
+                    ? $cleanName
+                    : ($existingSub?->name ?: 'Newsletter Subscriber');
+
+                $noteContext = trim(($cleanSubject ? "[{$cleanSubject}] " : '') . $message);
+
+                $attrs = [
+                    'email'         => $cleanEmail,
+                    'name'          => $resolvedName,
+                    'source'        => 'newsletter_subscriber',
+                    'status'        => $existingSub?->status ?: 'new',
+                    'email_consent' => true,
+                ];
+                if ($noteContext !== '') {
+                    $attrs['notes'] = $noteContext;
+                }
+                if (in_array($newsletterMode, ['drip', 'both'], true) && !$existingSub?->welcome_email_sent_at) {
+                    $attrs['welcome_email_sent_at'] = now();
+                }
+
+                if ($existingSub) {
+                    $existingSub->update($attrs);
+                } else {
+                    ResumeLead::create($attrs);
+                }
+            } else {
+                // Always create a new inquiry row so multiple messages and existing resume leads are preserved
+                ResumeLead::create([
+                    'email'         => $cleanEmail,
+                    'name'          => $cleanName,
+                    'phone'         => $phone ?: null,
+                    'source'        => 'contact_inquiry',
+                    'notes'         => ($cleanSubject ? "[Subject: {$cleanSubject}] " : "") . $message,
+                    'status'        => 'new',
+                    'email_consent' => true,
+                ]);
+            }
+            $savedToDb = true;
+        } catch (\Throwable $e) {
+            Log::error('Contact/Newsletter DB lead capture failed: ' . $e->getMessage());
+        }
+
+        // 6. Primary Sending Mechanism: PHPMailer Service (Authenticated SMTP with failover)
         try {
             $mailResult = $this->mailerService->send($toEmail, $mailSubject, $body, '', [
                 'replyTo'     => $cleanEmail,
@@ -218,51 +273,19 @@ HTML;
             }
         }
 
-        // 6. Record inquiry into Database (ResumeLead + ActivityLog)
+        // 7. Record Activity Log & send visitor confirmation / newsletter welcome email
         try {
-            if ($type === 'newsletter') {
-                $newsletterMode = SiteSetting::where('setting_key', 'newsletter_mode')->value('setting_value') ?: 'both';
-                $existingSub = ResumeLead::where('email', $cleanEmail)
-                    ->where('source', 'newsletter_subscriber')
-                    ->first();
-
-                $attrs = [
-                    'name'   => $cleanName !== 'ATSense Visitor' ? $cleanName : ($existingSub?->name),
-                    'status' => 'new',
-                ];
-                if (in_array($newsletterMode, ['drip', 'both'], true) && !$existingSub?->welcome_email_sent_at) {
-                    $attrs['welcome_email_sent_at'] = now();
-                }
-
-                ResumeLead::updateOrCreate(
-                    ['email' => $cleanEmail, 'source' => 'newsletter_subscriber'],
-                    $attrs
-                );
-            } else {
-                // Always create a new inquiry row so multiple messages and existing resume leads are preserved
-                ResumeLead::create([
-                    'email'  => $cleanEmail,
-                    'name'   => $cleanName,
-                    'phone'  => $phone ?: null,
-                    'source' => 'contact_inquiry',
-                    'notes'  => ($subject ? "[Subject: {$subject}] " : "") . $message,
-                    'status' => 'new',
-                ]);
-            }
-
             ActivityLog::record(
-                'CONTACT_INQUIRY',
-                "Inquiry received from '{$cleanName}' ({$cleanEmail}) [Type: {$type}].",
+                $type === 'newsletter' ? 'NEWSLETTER_SUBSCRIBE' : 'CONTACT_INQUIRY',
+                ($type === 'newsletter' ? "Newsletter subscriber captured: {$cleanEmail}" : "Inquiry received from '{$cleanName}' ({$cleanEmail}) [Type: {$type}]."),
                 'info',
-                ['email' => $cleanEmail, 'type' => $type, 'sent_email' => $sent],
+                ['email' => $cleanEmail, 'type' => $type, 'saved_to_db' => $savedToDb, 'sent_email' => $sent],
                 $request
             );
         } catch (\Throwable $e) {
-            // Non-blocking: DB downtime should never crash email inquiry
-            Log::info('Lead record skipped: ' . $e->getMessage());
+            Log::info('Activity log skipped: ' . $e->getMessage());
         }
 
-        // 7. Send confirmation / welcome email back to visitor via PHPMailer
         try {
             if ($type === 'newsletter') {
                 $this->mailerService->sendNewsletterWelcomeEmail($cleanEmail);
@@ -273,11 +296,13 @@ HTML;
             Log::warning('Visitor confirmation email skipped: ' . $confirmEx->getMessage());
         }
 
-        // 7. Response
-        if ($sent) {
+        // 8. Response: newsletter succeeds as long as subscriber is persisted (or admin email succeeded)
+        if ($sent || ($type === 'newsletter' && $savedToDb)) {
             return response()->json([
                 'success' => true,
-                'message' => 'Thank you for contacting us! The ATSense team will respond within 24 hours.'
+                'message' => $type === 'newsletter'
+                    ? "You're subscribed! Check your inbox soon."
+                    : 'Thank you for contacting us! The ATSense team will respond within 24 hours.'
             ], 200);
         }
 

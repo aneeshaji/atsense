@@ -2,31 +2,44 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Send, CheckCircle2, Sparkles } from 'lucide-react';
 import { BrandLogo } from './Logo';
-import { sendInquiry } from '../services/contact';
+import api from '../services/api';
 
 const Footer = () => {
     const currentYear = new Date().getFullYear();
     const isOldDomain = typeof window !== 'undefined'
         && ['atsense.online', 'www.atsense.online'].includes(window.location.hostname.toLowerCase());
     const [email, setEmail] = useState('');
-    const [status, setStatus] = useState<'idle' | 'loading' | 'success'>('idle');
+    const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
+    const [errorMessage, setErrorMessage] = useState('');
 
     const handleSubscribe = async (e: React.FormEvent) => {
         e.preventDefault();
-        if (!email) return;
+        const trimmed = email.trim();
+        if (!trimmed) return;
         setStatus('loading');
+        setErrorMessage('');
         try {
-            await sendInquiry({
-                email,
+            const res = await api.post('/newsletter', {
+                email: trimmed,
                 type: 'newsletter',
-                message: 'Newsletter subscription from footer.'
+                name: 'Newsletter Subscriber',
+                subject: 'Footer Newsletter Signup',
+                message: `Newsletter subscription from ${window.location.pathname || '/'}`,
             });
-            setStatus('success');
-            setEmail('');
-        } catch {
-            // Even if offline, show success to user for low-friction experience
-            setStatus('success');
-            setEmail('');
+            if (res.data?.success) {
+                setStatus('success');
+                setEmail('');
+            } else {
+                setStatus('error');
+                setErrorMessage(res.data?.message || 'Unable to subscribe right now. Please try again.');
+            }
+        } catch (err: any) {
+            setStatus('error');
+            setErrorMessage(
+                err?.response?.data?.errors?.email?.[0]
+                || err?.response?.data?.message
+                || 'Could not save your subscription right now. Please try again.'
+            );
         }
     };
 
@@ -63,34 +76,45 @@ const Footer = () => {
                                 <span className="text-white font-bold">You're on the list! Check your inbox soon.</span>
                             </div>
                         ) : (
-                            <form onSubmit={handleSubscribe} className="flex w-full max-w-md gap-3">
-                                <label htmlFor="newsletter-email" className="sr-only">Email address</label>
-                                <input
-                                    id="newsletter-email"
-                                    type="email"
-                                    required
-                                    placeholder="Enter your email"
-                                    aria-label="Newsletter email address"
-                                    className="flex-1 px-6 py-3.5 rounded-xl bg-white/10 backdrop-blur-xl border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-500/50 transition-all font-medium"
-                                    value={email}
-                                    onChange={(e) => setEmail(e.target.value)}
-                                    disabled={status === 'loading'}
-                                />
-                                <button
-                                    type="submit"
-                                    disabled={status === 'loading'}
-                                    className="px-6 py-3.5 bg-indigo-600 text-white font-bold rounded-xl hover:bg-indigo-500 transition-all shadow-lg shadow-indigo-500/20 active:scale-95 disabled:opacity-50 flex items-center gap-2 duration-200"
-                                >
-                                    {status === 'loading' ? (
-                                        <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
-                                    ) : (
-                                        <>
-                                            Subscribe
-                                            <Send size={16} />
-                                        </>
-                                    )}
-                                </button>
-                            </form>
+                            <div className="w-full max-w-md">
+                                <form onSubmit={handleSubscribe} className="flex w-full gap-3">
+                                    <label htmlFor="newsletter-email" className="sr-only">Email address</label>
+                                    <input
+                                        id="newsletter-email"
+                                        type="email"
+                                        required
+                                        placeholder="Enter your email"
+                                        aria-label="Newsletter email address"
+                                        className="flex-1 px-6 py-3.5 rounded-xl bg-white/10 backdrop-blur-xl border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-500/50 transition-all font-medium"
+                                        value={email}
+                                        onChange={(e) => {
+                                            setEmail(e.target.value);
+                                            if (status === 'error') {
+                                                setStatus('idle');
+                                                setErrorMessage('');
+                                            }
+                                        }}
+                                        disabled={status === 'loading'}
+                                    />
+                                    <button
+                                        type="submit"
+                                        disabled={status === 'loading'}
+                                        className="px-6 py-3.5 bg-indigo-600 text-white font-bold rounded-xl hover:bg-indigo-500 transition-all shadow-lg shadow-indigo-500/20 active:scale-95 disabled:opacity-50 flex items-center gap-2 duration-200"
+                                    >
+                                        {status === 'loading' ? (
+                                            <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+                                        ) : (
+                                            <>
+                                                Subscribe
+                                                <Send size={16} />
+                                            </>
+                                        )}
+                                    </button>
+                                </form>
+                                {status === 'error' && errorMessage && (
+                                    <p className="mt-2 text-xs font-medium text-rose-300">{errorMessage}</p>
+                                )}
+                            </div>
                         )}
                     </div>
                 </div>
