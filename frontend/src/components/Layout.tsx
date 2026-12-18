@@ -1,7 +1,6 @@
 import { Outlet, useLocation } from 'react-router-dom';
 import Navbar from './Navbar';
 import Footer from './Footer';
-import DomainMigrationBanner from './DomainMigrationBanner';
 import { useSettings } from '../context/SettingsContext';
 import Maintenance from '../pages/Maintenance';
 
@@ -82,7 +81,6 @@ const Layout = () => {
             <Navbar />
 
             <div className="flex-1 flex flex-col min-w-0 overflow-x-hidden pt-16">
-                <DomainMigrationBanner />
                 {renderContent()}
 
                 <Footer />
