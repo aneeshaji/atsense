@@ -185,6 +185,8 @@ function AdminDashboard() {
     const [stats, setStats] = useState<Stats | null>(null);
     const [loading, setLoading] = useState(true);
     const [refreshing, setRefreshing] = useState(false);
+    const [dashboardAutoRefresh, setDashboardAutoRefresh] = useState(true);
+    const [lastSyncedAt, setLastSyncedAt] = useState<Date | null>(null);
 
     // Lead filters
     const [search, setSearch] = useState('');
@@ -302,11 +304,12 @@ function AdminDashboard() {
         dt = dateTo,
         srt = sortBy,
         hr = hasResumeOnly,
-        dup = duplicatesOnly
+        dup = duplicatesOnly,
+        silent = false
     ) => {
         const token = getToken();
         if (!token) return;
-        setRefreshing(true);
+        if (!silent) setRefreshing(true);
         try {
             const params = new URLSearchParams({ page: String(pg), per_page: '25', sort: srt });
             if (q) params.set('search', q);
@@ -320,11 +323,12 @@ function AdminDashboard() {
                 headers: { Authorization: `Bearer ${token}` }
             });
             setLeads(res.data);
-            setSelectedIds(new Set());
+            if (!silent) setSelectedIds(new Set());
+            setLastSyncedAt(new Date());
         } catch (err: any) {
             if (err.response?.status === 401) handleLogout();
         } finally {
-            setRefreshing(false);
+            if (!silent) setRefreshing(false);
         }
     }, [search, source, statusFilter, dateFrom, dateTo, sortBy, hasResumeOnly, duplicatesOnly]);
 
@@ -336,6 +340,7 @@ function AdminDashboard() {
                 headers: { Authorization: `Bearer ${token}` }
             });
             setStats(res.data);
+            setLastSyncedAt(new Date());
         } catch (err: any) {
             if (err.response?.status === 401) handleLogout();
         }
@@ -738,11 +743,12 @@ function AdminDashboard() {
         pg = enquiryPage,
         tp = enquiryType,
         q = enquirySearch,
-        st = enquiryStatus
+        st = enquiryStatus,
+        silent = false
     ) => {
         const token = getToken();
         if (!token) return;
-        setEnquiriesLoading(true);
+        if (!silent) setEnquiriesLoading(true);
         try {
             const params = new URLSearchParams({ page: String(pg), per_page: '25', sort: 'newest' });
             if (tp !== 'all') params.set('type', tp);
@@ -752,12 +758,61 @@ function AdminDashboard() {
                 headers: { Authorization: `Bearer ${token}` }
             });
             setEnquiries(res.data);
+            setLastSyncedAt(new Date());
         } catch (err: any) {
             if (err.response?.status === 401) handleLogout();
         } finally {
-            setEnquiriesLoading(false);
+            if (!silent) setEnquiriesLoading(false);
         }
     }, [enquiryPage, enquiryType, enquirySearch, enquiryStatus]);
+
+    useEffect(() => {
+        if (!dashboardAutoRefresh) return;
+
+        const runDashboardSync = () => {
+            if (typeof document !== 'undefined' && document.visibilityState === 'hidden') {
+                return;
+            }
+            fetchStats();
+            if (view === 'overview' || view === 'leads') {
+                fetchLeads(page, search, source, statusFilter, dateFrom, dateTo, sortBy, hasResumeOnly, duplicatesOnly, true);
+            } else if (view === 'enquiries') {
+                fetchEnquiries(enquiryPage, enquiryType, enquirySearch, enquiryStatus, true);
+            }
+        };
+
+        const timer = setInterval(runDashboardSync, 30000);
+        const onVisible = () => {
+            if (document.visibilityState === 'visible') {
+                runDashboardSync();
+            }
+        };
+        document.addEventListener('visibilitychange', onVisible);
+
+        return () => {
+            clearInterval(timer);
+            document.removeEventListener('visibilitychange', onVisible);
+        };
+    }, [
+        dashboardAutoRefresh,
+        view,
+        page,
+        search,
+        source,
+        statusFilter,
+        dateFrom,
+        dateTo,
+        sortBy,
+        hasResumeOnly,
+        duplicatesOnly,
+        enquiryPage,
+        enquiryType,
+        enquirySearch,
+        enquiryStatus,
+        fetchStats,
+        fetchLeads,
+        fetchEnquiries,
+    ]);
 
     useEffect(() => {
         if (view === 'enquiries') {
@@ -939,14 +994,38 @@ function AdminDashboard() {
                     </div>
 
                     <div className="flex items-center gap-2 shrink-0">
-                        {(view === 'overview' || view === 'leads') && (
-                            <button
-                                onClick={() => { fetchLeads(page); fetchStats(); }}
-                                className="p-2 text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 rounded-xl border border-slate-200 bg-white transition-all"
-                                title="Refresh"
-                            >
-                                <RefreshCw size={14} className={refreshing ? 'animate-spin' : ''} />
-                            </button>
+                        {(view === 'overview' || view === 'leads' || view === 'enquiries' || view === 'analytics') && (
+                            <>
+                                <button
+                                    type="button"
+                                    onClick={() => setDashboardAutoRefresh(v => !v)}
+                                    title={dashboardAutoRefresh ? 'Auto-refresh every 30s enabled (click to pause)' : 'Auto-refresh paused (click to enable)'}
+                                    className={`hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-[11px] font-bold border transition-all ${
+                                        dashboardAutoRefresh
+                                            ? 'bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100'
+                                            : 'bg-slate-50 text-slate-500 border-slate-200 hover:bg-slate-100'
+                                    }`}
+                                >
+                                    <span className={`w-1.5 h-1.5 rounded-full ${dashboardAutoRefresh ? 'bg-emerald-500 animate-pulse' : 'bg-slate-400'}`} />
+                                    <span>{dashboardAutoRefresh ? 'Live · 30s' : 'Paused'}</span>
+                                    {lastSyncedAt && (
+                                        <span className="text-[10px] font-medium opacity-75">
+                                            ({lastSyncedAt.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', second: '2-digit' })})
+                                        </span>
+                                    )}
+                                </button>
+                                <button
+                                    onClick={() => {
+                                        fetchStats();
+                                        if (view === 'enquiries') fetchEnquiries(enquiryPage);
+                                        else fetchLeads(page);
+                                    }}
+                                    className="p-2 text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 rounded-xl border border-slate-200 bg-white transition-all"
+                                    title="Refresh now"
+                                >
+                                    <RefreshCw size={14} className={refreshing || enquiriesLoading ? 'animate-spin' : ''} />
+                                </button>
+                            </>
                         )}
                         {view === 'leads' && (
                             <>
