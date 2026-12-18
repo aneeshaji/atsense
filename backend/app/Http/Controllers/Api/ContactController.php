@@ -198,7 +198,7 @@ HTML;
                     'email'         => $cleanEmail,
                     'name'          => $resolvedName,
                     'source'        => 'newsletter_subscriber',
-                    'status'        => $existingSub?->status ?: 'new',
+                    'status'        => 'new',
                     'email_consent' => true,
                 ];
                 if ($noteContext !== '') {
@@ -209,7 +209,9 @@ HTML;
                 }
 
                 if ($existingSub) {
-                    $existingSub->update($attrs);
+                    $existingSub->fill($attrs);
+                    $existingSub->created_at = now();
+                    $existingSub->save();
                 } else {
                     ResumeLead::create($attrs);
                 }
